@@ -24,9 +24,9 @@ from pydantic import ValidationError
 
 from schema import PRODUCT_ADAPTER, VARIANT_ADAPTER
 
+# Data lives in one folder per batch, each with products.json and variants.json:
+#   seed/data/sample/   seed/data/phones/   seed/data/laptops/ ...
 DATA_DIR = Path(__file__).parent / "data"
-PRODUCTS_FILE = DATA_DIR / "products.json"
-VARIANTS_FILE = DATA_DIR / "variants.json"
 
 # Fixed exchange rate for this project: 1 USD = 4 PLN
 USD_TO_PLN = 4
@@ -36,8 +36,16 @@ def _load_json_list(path: Path) -> list[dict]:
     with path.open(encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, list):
-        raise SystemExit(f"{path.name}: expected a JSON list [ ... ] at the top level")
+        raise SystemExit(f"{path}: expected a JSON list [ ... ] at the top level")
     return data
+
+
+def _load_all(filename: str) -> list[tuple[str, dict]]:
+    """Read every seed/data/<folder>/<filename>. Returns (folder, item) pairs."""
+    files = sorted(DATA_DIR.glob(f"*/{filename}"))
+    if not files:
+        raise SystemExit(f"No {filename} found in {DATA_DIR}/<folder>/")
+    return [(path.parent.name, item) for path in files for item in _load_json_list(path)]
 
 
 def _describe(error: ValidationError) -> str:
@@ -53,19 +61,19 @@ def load_and_validate() -> tuple[list, list, list[str]]:
     errors: list[str] = []
     products, variants = [], []
 
-    for i, raw in enumerate(_load_json_list(PRODUCTS_FILE)):
+    for i, (folder, raw) in enumerate(_load_all("products.json")):
         label = raw.get("id", f"#{i}") if isinstance(raw, dict) else f"#{i}"
         try:
             products.append(PRODUCT_ADAPTER.validate_python(raw))
         except ValidationError as e:
-            errors.append(f"product {label}: {_describe(e)}")
+            errors.append(f"[{folder}] product {label}: {_describe(e)}")
 
-    for i, raw in enumerate(_load_json_list(VARIANTS_FILE)):
+    for i, (folder, raw) in enumerate(_load_all("variants.json")):
         label = raw.get("sku", f"#{i}") if isinstance(raw, dict) else f"#{i}"
         try:
             variants.append(VARIANT_ADAPTER.validate_python(raw))
         except ValidationError as e:
-            errors.append(f"variant {label}: {_describe(e)}")
+            errors.append(f"[{folder}] variant {label}: {_describe(e)}")
 
     # duplicates
     seen_ids: set[str] = set()

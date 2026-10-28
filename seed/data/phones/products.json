@@ -1,0 +1,418 @@
+[
+  {
+    "id": "iphone-18-pro",
+    "name": "iPhone 18 Pro",
+    "brand": "apple",
+    "category": "phones",
+    "description": "Compact pro iPhone with a 6.3-inch 120 Hz display, the 2 nm A20 Pro chip and a 48 MP main camera with variable aperture.",
+    "useCases": ["photography", "creative", "everyday"],
+    "tags": ["5g", "pro-camera", "120hz"],
+    "specs": {
+      "screenInches": 6.3,
+      "chip": "A20 Pro",
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "ios"
+    }
+  },
+  {
+    "id": "iphone-18-pro-max",
+    "name": "iPhone 18 Pro Max",
+    "brand": "apple",
+    "category": "phones",
+    "description": "Apple's largest pro iPhone with a 6.9-inch 120 Hz display, the A20 Pro chip and a 48 MP main camera with variable aperture.",
+    "useCases": ["photography", "creative", "gaming"],
+    "tags": ["5g", "pro-camera", "120hz", "large-screen"],
+    "specs": {
+      "screenInches": 6.9,
+      "chip": "A20 Pro",
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "ios"
+    }
+  },
+  {
+    "id": "iphone-duo",
+    "name": "iPhone Duo",
+    "brand": "apple",
+    "category": "phones",
+    "description": "Apple's first foldable iPhone: a 5.4-inch outer screen that opens into a 7.6-inch inner display, powered by the A20 Pro chip.",
+    "useCases": ["creative", "office", "everyday"],
+    "tags": ["5g", "foldable"],
+    "specs": {
+      "screenInches": 7.6,
+      "chip": "A20 Pro",
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "ios"
+    }
+  },
+  {
+    "id": "iphone-air",
+    "name": "iPhone Air",
+    "brand": "apple",
+    "category": "phones",
+    "description": "Ultra-thin iPhone with a 6.5-inch 120 Hz display, the A19 Pro chip and a single 48 MP camera.",
+    "useCases": ["everyday", "travel"],
+    "tags": ["5g", "thin", "lightweight"],
+    "specs": {
+      "screenInches": 6.5,
+      "chip": "A19 Pro",
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "ios"
+    }
+  },
+  {
+    "id": "iphone-17",
+    "name": "iPhone 17",
+    "brand": "apple",
+    "category": "phones",
+    "description": "Everyday iPhone with a 6.3-inch 120 Hz display, the A19 chip and dual 48 MP cameras.",
+    "useCases": ["everyday", "photography"],
+    "tags": ["5g", "120hz"],
+    "specs": {
+      "screenInches": 6.3,
+      "chip": "A19",
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "ios"
+    }
+  },
+  {
+    "id": "iphone-17e",
+    "name": "iPhone 17e",
+    "brand": "apple",
+    "category": "phones",
+    "description": "The most affordable current iPhone, with a 6.1-inch display, the A19 chip and a 48 MP camera.",
+    "useCases": ["everyday", "study"],
+    "tags": ["5g", "budget"],
+    "specs": {
+      "screenInches": 6.1,
+      "chip": "A19",
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "ios"
+    }
+  },
+  {
+    "id": "galaxy-s26",
+    "name": "Samsung Galaxy S26",
+    "brand": "samsung",
+    "category": "phones",
+    "description": "Compact Galaxy flagship with a 6.3-inch 120 Hz AMOLED display, a 50 MP main camera and Galaxy AI features.",
+    "useCases": ["everyday", "photography"],
+    "tags": ["5g", "120hz", "galaxy-ai"],
+    "specs": {
+      "screenInches": 6.3,
+      "chip": "Exynos 2600",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "galaxy-s26-plus",
+    "name": "Samsung Galaxy S26+",
+    "brand": "samsung",
+    "category": "phones",
+    "description": "Bigger Galaxy S26 with a 6.7-inch 120 Hz AMOLED display, a 50 MP main camera and a larger battery.",
+    "useCases": ["everyday", "photography", "gaming"],
+    "tags": ["5g", "120hz", "galaxy-ai", "large-screen"],
+    "specs": {
+      "screenInches": 6.7,
+      "chip": "Exynos 2600",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "galaxy-s26-ultra",
+    "name": "Samsung Galaxy S26 Ultra",
+    "brand": "samsung",
+    "category": "phones",
+    "description": "Samsung's top phone with a 6.9-inch privacy display, built-in S Pen, a 200 MP main camera and Snapdragon power.",
+    "useCases": ["photography", "creative", "office"],
+    "tags": ["5g", "s-pen", "pro-camera", "privacy-display"],
+    "specs": {
+      "screenInches": 6.9,
+      "chip": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "mainCameraMP": 200,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "galaxy-z-fold8",
+    "name": "Samsung Galaxy Z Fold8",
+    "brand": "samsung",
+    "category": "phones",
+    "description": "Book-style foldable that opens into a 7.6-inch tablet-like screen, built for multitasking with a 50 MP main camera.",
+    "useCases": ["office", "creative", "travel"],
+    "tags": ["5g", "foldable", "multitasking"],
+    "specs": {
+      "screenInches": 7.6,
+      "chip": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "galaxy-z-flip8",
+    "name": "Samsung Galaxy Z Flip8",
+    "brand": "samsung",
+    "category": "phones",
+    "description": "Flip-style foldable with a 6.9-inch main display that folds in half to fit any pocket, plus a 50 MP camera.",
+    "useCases": ["everyday", "photography"],
+    "tags": ["5g", "foldable", "compact"],
+    "specs": {
+      "screenInches": 6.9,
+      "chip": "Exynos 2600",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "galaxy-a57",
+    "name": "Samsung Galaxy A57",
+    "brand": "samsung",
+    "category": "phones",
+    "description": "Mid-range Galaxy with a large 6.7-inch AMOLED display, a 50 MP camera and long software support.",
+    "useCases": ["everyday", "study"],
+    "tags": ["5g", "mid-range"],
+    "specs": {
+      "screenInches": 6.7,
+      "chip": "Exynos 1680",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "galaxy-a37",
+    "name": "Samsung Galaxy A37",
+    "brand": "samsung",
+    "category": "phones",
+    "description": "Affordable Galaxy with a 6.7-inch AMOLED display, a 50 MP camera and all-day battery life.",
+    "useCases": ["everyday", "study"],
+    "tags": ["5g", "budget"],
+    "specs": {
+      "screenInches": 6.7,
+      "chip": "Exynos 1580",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "pixel-11",
+    "name": "Google Pixel 11",
+    "brand": "google",
+    "category": "phones",
+    "description": "Google's everyday Pixel with a 6.3-inch display, the Tensor G6 chip and Pixel's AI-powered camera features.",
+    "useCases": ["everyday", "photography"],
+    "tags": ["5g", "pixel-ai"],
+    "specs": {
+      "screenInches": 6.3,
+      "chip": "Tensor G6",
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "pixel-11-pro",
+    "name": "Google Pixel 11 Pro",
+    "brand": "google",
+    "category": "phones",
+    "description": "Compact pro Pixel with a 6.3-inch display, Tensor G6 and a 50 MP triple camera system with telephoto.",
+    "useCases": ["photography", "creative"],
+    "tags": ["5g", "pixel-ai", "pro-camera"],
+    "specs": {
+      "screenInches": 6.3,
+      "chip": "Tensor G6",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "pixel-11-pro-xl",
+    "name": "Google Pixel 11 Pro XL",
+    "brand": "google",
+    "category": "phones",
+    "description": "The largest Pixel 11, with a 6.8-inch display, Tensor G6 and a 50 MP triple camera system with telephoto.",
+    "useCases": ["photography", "creative", "gaming"],
+    "tags": ["5g", "pixel-ai", "pro-camera", "large-screen"],
+    "specs": {
+      "screenInches": 6.8,
+      "chip": "Tensor G6",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "pixel-11-pro-fold",
+    "name": "Google Pixel 11 Pro Fold",
+    "brand": "google",
+    "category": "phones",
+    "description": "Google's book-style foldable with an 8-inch inner display, a 6.4-inch cover screen and the Tensor G6 chip.",
+    "useCases": ["office", "creative", "travel"],
+    "tags": ["5g", "pixel-ai", "foldable"],
+    "specs": {
+      "screenInches": 8.0,
+      "chip": "Tensor G6",
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "pixel-10a",
+    "name": "Google Pixel 10a",
+    "brand": "google",
+    "category": "phones",
+    "description": "Affordable Pixel with a 6.3-inch display, Pixel camera processing and years of Android updates.",
+    "useCases": ["everyday", "study"],
+    "tags": ["5g", "budget", "pixel-ai"],
+    "specs": {
+      "screenInches": 6.3,
+      "chip": "Tensor G4",
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "xiaomi-17",
+    "name": "Xiaomi 17",
+    "brand": "xiaomi",
+    "category": "phones",
+    "description": "Compact Xiaomi flagship with a 6.3-inch display, Snapdragon 8 Elite Gen 5 and a 50 MP camera system.",
+    "useCases": ["photography", "everyday"],
+    "tags": ["5g", "compact", "fast-charging"],
+    "specs": {
+      "screenInches": 6.3,
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "redmi-note-15-pro",
+    "name": "Redmi Note 15 Pro",
+    "brand": "xiaomi",
+    "category": "phones",
+    "description": "Mid-range Redmi with a large 6.83-inch AMOLED display, a 200 MP main camera and a durable design.",
+    "useCases": ["everyday", "study", "photography"],
+    "tags": ["5g", "mid-range", "200mp"],
+    "specs": {
+      "screenInches": 6.83,
+      "chip": "MediaTek Dimensity 7400",
+      "mainCameraMP": 200,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "redmi-note-15-pro-plus",
+    "name": "Redmi Note 15 Pro+",
+    "brand": "xiaomi",
+    "category": "phones",
+    "description": "Top Redmi Note with a 6.83-inch AMOLED display, a 200 MP main camera and very fast wired charging.",
+    "useCases": ["everyday", "photography"],
+    "tags": ["5g", "mid-range", "200mp", "fast-charging"],
+    "specs": {
+      "screenInches": 6.83,
+      "chip": "Snapdragon 7s Gen 4",
+      "mainCameraMP": 200,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "oneplus-15",
+    "name": "OnePlus 15",
+    "brand": "oneplus",
+    "category": "phones",
+    "description": "Performance flagship with a 6.78-inch high refresh rate display, Snapdragon 8 Elite Gen 5 and a huge battery.",
+    "useCases": ["gaming", "everyday"],
+    "tags": ["5g", "165hz", "fast-charging"],
+    "specs": {
+      "screenInches": 6.78,
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "oneplus-15r",
+    "name": "OnePlus 15R",
+    "brand": "oneplus",
+    "category": "phones",
+    "description": "More affordable OnePlus with flagship-level performance, a 6.83-inch display and fast charging.",
+    "useCases": ["gaming", "everyday"],
+    "tags": ["5g", "fast-charging"],
+    "specs": {
+      "screenInches": 6.83,
+      "chip": "Snapdragon 8 Gen 5",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "motorola-edge-70",
+    "name": "Motorola Edge 70",
+    "brand": "motorola",
+    "category": "phones",
+    "description": "Slim Motorola with a 6.67-inch curved pOLED display, a 50 MP camera and a lightweight build.",
+    "useCases": ["everyday", "travel"],
+    "tags": ["5g", "thin", "mid-range"],
+    "specs": {
+      "screenInches": 6.67,
+      "chip": "Snapdragon 7 Gen 4",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "motorola-razr-70",
+    "name": "Motorola razr 70",
+    "brand": "motorola",
+    "category": "phones",
+    "description": "Flip foldable with a 6.9-inch inner display, a large external screen and a 50 MP camera.",
+    "useCases": ["everyday", "photography"],
+    "tags": ["5g", "foldable", "compact"],
+    "specs": {
+      "screenInches": 6.9,
+      "chip": "MediaTek Dimensity 7400X",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "honor-magic8-pro",
+    "name": "Honor Magic8 Pro",
+    "brand": "honor",
+    "category": "phones",
+    "description": "Honor's flagship with a 6.71-inch display, Snapdragon 8 Elite Gen 5 and a 50 MP camera system with periscope zoom.",
+    "useCases": ["photography", "gaming"],
+    "tags": ["5g", "pro-camera", "fast-charging"],
+    "specs": {
+      "screenInches": 6.71,
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  }
+]
