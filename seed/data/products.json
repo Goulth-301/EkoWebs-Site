@@ -10,7 +10,6 @@
     "specs": {
       "screenInches": 6.1,
       "chip": "A16 Bionic",
-      "ramGB": 6,
       "mainCameraMP": 48,
       "has5G": true,
       "os": "ios"
@@ -27,7 +26,6 @@
     "specs": {
       "screenInches": 6.2,
       "chip": "Exynos 2400",
-      "ramGB": 8,
       "mainCameraMP": 50,
       "has5G": true,
       "os": "android"

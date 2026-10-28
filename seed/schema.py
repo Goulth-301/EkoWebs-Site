@@ -61,7 +61,6 @@ def _no_markup(value: str) -> str:
 class PhoneSpecs(Strict):
     screenInches: float = Field(ge=4, le=8)
     chip: str = Field(min_length=2, max_length=60)
-    ramGB: RamGB
     mainCameraMP: int = Field(ge=1, le=300)
     has5G: bool
     os: Literal["ios", "android"]
@@ -208,6 +207,7 @@ class VariantBase(Strict):
 
 class PhoneVariant(VariantBase):
     category: Literal["phones"]
+    ramGB: RamGB  # some phones change RAM with storage (e.g. Galaxy S26 Ultra 1TB has 16GB)
     storageGB: StorageGB
     color: Slug
 
@@ -264,12 +264,13 @@ if __name__ == "__main__":
         "description": "6.1-inch Liquid Retina display, A13 Bionic chip and a dual 12 MP camera system.",
         "useCases": ["everyday", "photography"],
         "tags": ["ios", "dual-camera"],
-        "specs": {"screenInches": 6.1, "chip": "A13 Bionic", "ramGB": 4, "mainCameraMP": 12, "has5G": False, "os": "ios"},
+        "specs": {"screenInches": 6.1, "chip": "A13 Bionic", "mainCameraMP": 12, "has5G": False, "os": "ios"},
     })
     variant = VARIANT_ADAPTER.validate_python({
         "sku": "APL-IP11-128-BLK",
         "productId": "iphone-11",
         "category": "phones",
+        "ramGB": 4,
         "storageGB": 128,
         "color": "black",
         "priceUSD": 54900,
