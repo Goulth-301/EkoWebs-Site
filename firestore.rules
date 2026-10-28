@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Firestore security rules for the e-commerce project.
+//
+// These rules apply to browsers and apps that talk to Firestore directly
+// (Firebase client SDK). Server code using the Admin SDK (our Python seed
+// scripts and backend) is not limited by them; it is authorized through
+// Google Cloud IAM instead.
+//
+// Default: anything not matched below is denied.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Catalog products: public and read-only. Only active items are visible.
+    // Queries must filter on active == true, or Firestore rejects them.
+    match /products/{productId} {
+      allow get, list: if resource.data.active == true;
+      allow create, update, delete: if false;
+    }
+
+    // Purchasable variants: same policy as products.
+    match /variants/{sku} {
+      allow get, list: if resource.data.active == true;
+      allow create, update, delete: if false;
+    }
+
+    // users, orders, config, agentLogs: closed until we design them.
+  }
+}
