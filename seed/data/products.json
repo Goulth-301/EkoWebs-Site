@@ -1,0 +1,130 @@
+[
+  {
+    "id": "iphone-15",
+    "name": "iPhone 15",
+    "brand": "apple",
+    "category": "phones",
+    "description": "6.1-inch Super Retina XDR display with Dynamic Island, A16 Bionic chip, 48 MP main camera and USB-C charging.",
+    "useCases": ["everyday", "photography"],
+    "tags": ["ios", "5g", "usb-c"],
+    "specs": {
+      "screenInches": 6.1,
+      "chip": "A16 Bionic",
+      "ramGB": 6,
+      "mainCameraMP": 48,
+      "has5G": true,
+      "os": "ios"
+    }
+  },
+  {
+    "id": "galaxy-s24",
+    "name": "Samsung Galaxy S24",
+    "brand": "samsung",
+    "category": "phones",
+    "description": "Compact 6.2-inch Dynamic AMOLED 2X display at 120 Hz, 50 MP triple camera and Galaxy AI features.",
+    "useCases": ["everyday", "photography"],
+    "tags": ["android", "5g", "120hz"],
+    "specs": {
+      "screenInches": 6.2,
+      "chip": "Exynos 2400",
+      "ramGB": 8,
+      "mainCameraMP": 50,
+      "has5G": true,
+      "os": "android"
+    }
+  },
+  {
+    "id": "macbook-air-13-m3",
+    "name": "MacBook Air 13\" M3",
+    "brand": "apple",
+    "category": "laptops",
+    "description": "Thin and fanless 13.6-inch laptop with the Apple M3 chip, Liquid Retina display and up to 18 hours of battery life.",
+    "useCases": ["study", "office", "travel"],
+    "tags": ["macos", "fanless", "lightweight"],
+    "specs": {
+      "screenInches": 13.6,
+      "cpu": "Apple M3",
+      "gpu": "Apple M3 integrated GPU",
+      "weightKg": 1.24,
+      "os": "macos"
+    }
+  },
+  {
+    "id": "sony-wh-1000xm5",
+    "name": "Sony WH-1000XM5",
+    "brand": "sony",
+    "category": "audio",
+    "description": "Over-ear wireless headphones with industry-leading noise cancelling, 30 hours of battery and clear hands-free calls.",
+    "useCases": ["travel", "office", "music"],
+    "tags": ["bluetooth", "anc", "over-ear"],
+    "specs": {
+      "connection": "wireless",
+      "formFactor": "over-ear",
+      "noiseCancelling": true,
+      "batteryHours": 30,
+      "connector": null
+    }
+  },
+  {
+    "id": "sennheiser-ie-100-pro",
+    "name": "Sennheiser IE 100 Pro",
+    "brand": "sennheiser",
+    "category": "audio",
+    "description": "Wired in-ear monitors with a detachable cable and accurate, detailed sound for musicians and careful listeners.",
+    "useCases": ["music", "creative"],
+    "tags": ["in-ear", "studio", "detachable-cable"],
+    "specs": {
+      "connection": "wired",
+      "formFactor": "in-ear",
+      "noiseCancelling": false,
+      "batteryHours": null,
+      "connector": "3.5mm"
+    }
+  },
+  {
+    "id": "logitech-mx-master-3s",
+    "name": "Logitech MX Master 3S",
+    "brand": "logitech",
+    "category": "peripherals",
+    "description": "Ergonomic wireless mouse with quiet clicks, an 8000 DPI sensor and a fast electromagnetic scroll wheel.",
+    "useCases": ["office", "creative"],
+    "tags": ["ergonomic", "bluetooth", "multi-device"],
+    "specs": {
+      "type": "mouse",
+      "connection": "wireless",
+      "screenInches": null,
+      "resolution": null,
+      "refreshHz": null
+    }
+  },
+  {
+    "id": "dell-s2722dc",
+    "name": "Dell 27 USB-C Monitor S2722DC",
+    "brand": "dell",
+    "category": "peripherals",
+    "description": "27-inch QHD monitor with a 75 Hz IPS panel and USB-C that charges your laptop while it displays.",
+    "useCases": ["office", "study", "home"],
+    "tags": ["qhd", "usb-c", "ips"],
+    "specs": {
+      "type": "monitor",
+      "connection": "wired",
+      "screenInches": 27,
+      "resolution": "2560x1440",
+      "refreshHz": 75
+    }
+  },
+  {
+    "id": "anker-735-charger",
+    "name": "Anker 735 Charger (65W)",
+    "brand": "anker",
+    "category": "accessories",
+    "description": "Compact 65 W charger with three ports that can power a laptop, a phone and earbuds at the same time.",
+    "useCases": ["travel", "everyday"],
+    "tags": ["usb-c", "gan", "fast-charging"],
+    "specs": {
+      "type": "charger",
+      "compatibleWith": ["usb-c laptops", "iphone", "android phones"],
+      "watts": 65
+    }
+  }
+]

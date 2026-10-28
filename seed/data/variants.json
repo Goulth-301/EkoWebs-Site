@@ -1,0 +1,99 @@
+[
+  {
+    "sku": "APL-IP15-128-BLK",
+    "productId": "iphone-15",
+    "category": "phones",
+    "storageGB": 128,
+    "color": "black",
+    "priceUSD": 69900,
+    "pricePLN": 279600,
+    "stock": 25
+  },
+  {
+    "sku": "APL-IP15-256-BLK",
+    "productId": "iphone-15",
+    "category": "phones",
+    "storageGB": 256,
+    "color": "black",
+    "priceUSD": 79900,
+    "pricePLN": 319600,
+    "stock": 12
+  },
+  {
+    "sku": "SAM-S24-256-GRY",
+    "productId": "galaxy-s24",
+    "category": "phones",
+    "storageGB": 256,
+    "color": "marble-grey",
+    "priceUSD": 79900,
+    "pricePLN": 319600,
+    "stock": 18
+  },
+  {
+    "sku": "APL-MBA13M3-16-256-MID",
+    "productId": "macbook-air-13-m3",
+    "category": "laptops",
+    "ramGB": 16,
+    "storageGB": 256,
+    "color": "midnight",
+    "priceUSD": 109900,
+    "pricePLN": 439600,
+    "stock": 8
+  },
+  {
+    "sku": "APL-MBA13M3-24-512-MID",
+    "productId": "macbook-air-13-m3",
+    "category": "laptops",
+    "ramGB": 24,
+    "storageGB": 512,
+    "color": "midnight",
+    "priceUSD": 149900,
+    "pricePLN": 599600,
+    "stock": 4
+  },
+  {
+    "sku": "SNY-WH1000XM5-BLK",
+    "productId": "sony-wh-1000xm5",
+    "category": "audio",
+    "color": "black",
+    "priceUSD": 34900,
+    "pricePLN": 139600,
+    "stock": 30
+  },
+  {
+    "sku": "SEN-IE100PRO-BLK",
+    "productId": "sennheiser-ie-100-pro",
+    "category": "audio",
+    "color": "black",
+    "priceUSD": 9900,
+    "pricePLN": 39600,
+    "stock": 20
+  },
+  {
+    "sku": "LOG-MXM3S-GPH",
+    "productId": "logitech-mx-master-3s",
+    "category": "peripherals",
+    "color": "graphite",
+    "priceUSD": 9900,
+    "pricePLN": 39600,
+    "stock": 40
+  },
+  {
+    "sku": "DEL-S2722DC-BLK",
+    "productId": "dell-s2722dc",
+    "category": "peripherals",
+    "color": "black",
+    "priceUSD": 29900,
+    "pricePLN": 119600,
+    "stock": 10
+  },
+  {
+    "sku": "ANK-735-65W-BLK",
+    "productId": "anker-735-charger",
+    "category": "accessories",
+    "color": "black",
+    "priceUSD": 4900,
+    "pricePLN": 19600,
+    "stock": 50
+  }
+]
