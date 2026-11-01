@@ -20,7 +20,7 @@
     "name": "Samsung Galaxy S24",
     "brand": "samsung",
     "category": "phones",
-    "description": "Compact 6.2-inch Dynamic AMOLED 2X display at 120 Hz, 50 MP triple camera and Galaxy AI features.",
+    "description": "Compact 6.2-inch Dynamic AMOLED 2X display at 120 Hz with a 50 MP triple camera.",
     "useCases": ["everyday", "photography"],
     "tags": ["android", "5g", "120hz"],
     "specs": {

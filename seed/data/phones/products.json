@@ -100,9 +100,9 @@
     "name": "Samsung Galaxy S26",
     "brand": "samsung",
     "category": "phones",
-    "description": "Compact Galaxy flagship with a 6.3-inch 120 Hz AMOLED display, a 50 MP main camera and Galaxy AI features.",
+    "description": "Compact Galaxy flagship with a 6.3-inch 120 Hz AMOLED display and a 50 MP main camera.",
     "useCases": ["everyday", "photography"],
-    "tags": ["5g", "120hz", "galaxy-ai"],
+    "tags": ["5g", "120hz"],
     "specs": {
       "screenInches": 6.3,
       "chip": "Exynos 2600",
@@ -118,7 +118,7 @@
     "category": "phones",
     "description": "Bigger Galaxy S26 with a 6.7-inch 120 Hz AMOLED display, a 50 MP main camera and a larger battery.",
     "useCases": ["everyday", "photography", "gaming"],
-    "tags": ["5g", "120hz", "galaxy-ai", "large-screen"],
+    "tags": ["5g", "120hz", "large-screen"],
     "specs": {
       "screenInches": 6.7,
       "chip": "Exynos 2600",
@@ -212,9 +212,9 @@
     "name": "Google Pixel 11",
     "brand": "google",
     "category": "phones",
-    "description": "Google's everyday Pixel with a 6.3-inch display, the Tensor G6 chip and Pixel's AI-powered camera features.",
+    "description": "Google's everyday Pixel with a 6.3-inch display, the Tensor G6 chip and a 48 MP main camera.",
     "useCases": ["everyday", "photography"],
-    "tags": ["5g", "pixel-ai"],
+    "tags": ["5g"],
     "specs": {
       "screenInches": 6.3,
       "chip": "Tensor G6",
@@ -230,7 +230,7 @@
     "category": "phones",
     "description": "Compact pro Pixel with a 6.3-inch display, Tensor G6 and a 50 MP triple camera system with telephoto.",
     "useCases": ["photography", "creative"],
-    "tags": ["5g", "pixel-ai", "pro-camera"],
+    "tags": ["5g", "pro-camera"],
     "specs": {
       "screenInches": 6.3,
       "chip": "Tensor G6",
@@ -246,7 +246,7 @@
     "category": "phones",
     "description": "The largest Pixel 11, with a 6.8-inch display, Tensor G6 and a 50 MP triple camera system with telephoto.",
     "useCases": ["photography", "creative", "gaming"],
-    "tags": ["5g", "pixel-ai", "pro-camera", "large-screen"],
+    "tags": ["5g", "pro-camera", "large-screen"],
     "specs": {
       "screenInches": 6.8,
       "chip": "Tensor G6",
@@ -262,7 +262,7 @@
     "category": "phones",
     "description": "Google's book-style foldable with an 8-inch inner display, a 6.4-inch cover screen and the Tensor G6 chip.",
     "useCases": ["office", "creative", "travel"],
-    "tags": ["5g", "pixel-ai", "foldable"],
+    "tags": ["5g", "foldable"],
     "specs": {
       "screenInches": 8.0,
       "chip": "Tensor G6",
@@ -278,7 +278,7 @@
     "category": "phones",
     "description": "Affordable Pixel with a 6.3-inch display, Pixel camera processing and years of Android updates.",
     "useCases": ["everyday", "study"],
-    "tags": ["5g", "budget", "pixel-ai"],
+    "tags": ["5g", "budget"],
     "specs": {
       "screenInches": 6.3,
       "chip": "Tensor G4",
