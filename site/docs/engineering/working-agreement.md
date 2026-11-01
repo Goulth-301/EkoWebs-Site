@@ -15,11 +15,11 @@ This is a local student prototype. These rules describe the current baseline and
 ## Change workflow
 
 1. State the requirement and its acceptance criteria before implementing a security-relevant feature.
-2. Identify affected assets, threats, and trust boundaries in the threat model before adding agent or order functionality.
+2. Identify affected assets, threats, and trust boundaries before adding authentication, order, or payment functionality.
 3. Make a focused change and review the diff for unrelated files, unsafe rendering, secrets, and generated artifacts.
 4. Verify behavior with a documented method. Add automated checks when the course verification plan is established; this prototype does not yet have an automated test suite or CI pipeline.
 5. Record findings, fixes, and remaining risk in the relevant project documentation.
 
 ## Current limitations
 
-The catalog is in-memory synthetic data. The chat endpoint is a fixed placeholder. There is no authentication, authorization, database, real checkout, agent, model, automated test suite, scanner configuration, SBOM, or CI workflow yet. These are planned evidence items, not implemented controls.
+The catalog is in-memory synthetic data. There is no authentication, authorization, order database, real checkout, automated test suite, scanner configuration, SBOM, or CI workflow yet. These are planned evidence items, not implemented controls.

@@ -2,7 +2,7 @@
 
 Firestore itself accepts any field, so the structure of our data lives here.
 The seed scripts validate every item against these models before uploading,
-and the backend (and later the AI assistant) can reuse them to read data.
+and the backend can reuse them to read data.
 
 Collections:
     products/{id}   one document per model, e.g. "iphone-11"
@@ -48,7 +48,7 @@ class Strict(BaseModel):
 
 
 def _no_markup(value: str) -> str:
-    """Reject HTML-like text. Product text is shown on the site and read by the AI assistant."""
+    """Reject HTML-like text before product descriptions are stored or displayed."""
     if "<" in value or ">" in value:
         raise ValueError("must not contain '<' or '>'")
     return value.strip()

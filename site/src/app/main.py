@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException, Query, Request, Response
 from starlette.middleware.base import RequestResponseEndpoint
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from src.app.catalog import Category, Product, find_product, search_products
 
@@ -38,16 +38,8 @@ async def add_security_headers(
     return response
 
 
-class ChatRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=500, strip_whitespace=True)
-
-
 class ProductList(BaseModel):
     products: list[Product]
-
-
-class ChatResponse(BaseModel):
-    reply: str
 
 
 @app.get("/", include_in_schema=False)
@@ -127,11 +119,3 @@ async def get_product(product_id: str) -> Product:
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
     return product
-
-
-@app.post("/api/chat", response_model=ChatResponse)
-async def chat(payload: ChatRequest) -> ChatResponse:
-    # Placeholder only. A future agent must treat product text and model output as untrusted.
-    return ChatResponse(
-        reply="The shop guide is still being built. For now, try the search and category filters above."
-    )

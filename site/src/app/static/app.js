@@ -341,34 +341,9 @@ function setupContact() {
   });
 }
 
-function setupChat() {
-  const form = document.querySelector("#chat-form");
-  if (!form) return;
-  const input = document.querySelector("#chat-input");
-  const responseNode = document.querySelector("#chat-response");
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    responseNode.textContent = "One moment…";
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input.value }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error("Guide unavailable");
-      responseNode.textContent = data.reply;
-      input.value = "";
-    } catch {
-      responseNode.textContent = "The shop guide isn't available just now. Try the collection search instead.";
-    }
-  });
-}
-
 updateBagCount();
 setupShop();
 setupProductDetail();
 setupBag();
 setupCheckout();
 setupContact();
-setupChat();
