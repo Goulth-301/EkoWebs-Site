@@ -15,6 +15,7 @@ Course project repository containing Firestore catalog data and validation/uploa
 - `seed/upload.py` — validates and uploads catalog data to Firestore.
 - `site/` — independent FastAPI storefront prototype; see its [README](site/README.md) for local setup.
 - `firestore.rules`, `firestore.indexes.json`, `firebase.json` — Firestore and Firebase configuration.
+- `site/items-pictures` - pictures from items to sell
 
 ## Validate catalog data
 
