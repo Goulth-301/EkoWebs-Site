@@ -7,15 +7,16 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
-from src.app.catalog import Category, Product, find_product, search_products
+from src.app.catalog import PHOTO_DIRECTORY, PRODUCTS, Product, find_product, search_products
 
 
 APP_DIR = Path(__file__).parent
 STATIC_DIR = APP_DIR / "static"
 TEMPLATES = Jinja2Templates(directory=APP_DIR / "templates")
 
-app = FastAPI(title="Morrow Supply Demo", version="0.2.0")
+app = FastAPI(title="Ecommerce Hub Demo", version="0.3.0")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/product-images", StaticFiles(directory=PHOTO_DIRECTORY), name="product-images")
 
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
@@ -44,12 +45,27 @@ class ProductList(BaseModel):
 
 @app.get("/", include_in_schema=False)
 async def home(request: Request):
-    return TEMPLATES.TemplateResponse(request=request, name="index.html", context={"active_page": "home"})
+    featured = find_product("iphone-17e") or PRODUCTS[0]
+    featured_prices = [variant.pricePLN for variant in featured.variants]
+    return TEMPLATES.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={
+            "active_page": "home",
+            "featured": featured,
+            "featured_min_pln": f"{min(featured_prices) / 100:,.2f}".replace(",", " "),
+        },
+    )
 
 
 @app.get("/shop", include_in_schema=False)
 async def shop(request: Request):
-    return TEMPLATES.TemplateResponse(request=request, name="shop.html", context={"active_page": "shop"})
+    brands = sorted({product.brand for product in PRODUCTS})
+    return TEMPLATES.TemplateResponse(
+        request=request,
+        name="shop.html",
+        context={"active_page": "shop", "brands": brands, "product_count": len(PRODUCTS)},
+    )
 
 
 @app.get("/product/{product_id}", include_in_schema=False)
@@ -57,10 +73,39 @@ async def product_detail(request: Request, product_id: str):
     product = find_product(product_id)
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found")
+    initial_variant = next((variant for variant in product.variants if variant.stock > 0), None)
+    specifications = []
+    labels = {
+        "screenInches": "Display",
+        "chip": "Processor",
+        "mainCameraMP": "Main camera",
+        "has5G": "5G connectivity",
+        "os": "Operating system",
+    }
+    for key, value in product.specs.items():
+        if key == "screenInches":
+            value = f"{value:g}-inch"
+        elif key == "mainCameraMP":
+            value = f"{value} MP"
+        elif key == "has5G":
+            value = "Yes" if value else "No"
+        elif key == "os":
+            value = str(value).upper()
+        specifications.append((labels.get(key, key), value))
     return TEMPLATES.TemplateResponse(
         request=request,
         name="product.html",
-        context={"active_page": "shop", "product": product},
+        context={
+            "active_page": "shop",
+            "product": product,
+            "initial_variant": initial_variant,
+            "initial_price_pln": (
+                f"{initial_variant.pricePLN / 100:,.2f}".replace(",", " ")
+                if initial_variant
+                else None
+            ),
+            "specifications": specifications,
+        },
     )
 
 
@@ -108,9 +153,9 @@ async def privacy(request: Request):
 @app.get("/api/products", response_model=ProductList)
 async def list_products(
     q: Annotated[str, Query(max_length=100)] = "",
-    category: Category | None = None,
+    brand: Annotated[str | None, Query(max_length=40)] = None,
 ):
-    return {"products": search_products(q, category)}
+    return {"products": search_products(q, brand)}
 
 
 @app.get("/api/products/{product_id}", response_model=Product)

@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Privacy note — Morrow Supply{% endblock %}
-{% block meta_description %}How this local storefront demo handles browser data and form input.{% endblock %}
+{% block title %}Privacy — Ecommerce Hub{% endblock %}
+{% block meta_description %}How this local shopping demo handles searches, the shopping bag, and form input.{% endblock %}
 {% block content %}
-  <section class="page-intro" aria-labelledby="privacy-title"><p class="kicker">Plain-language project note</p><h1 id="privacy-title">Privacy, for this demo.</h1><p>This is a local student prototype, not an operating store.</p></section>
+  <section class="page-intro" aria-labelledby="privacy-title"><p class="eyebrow">Plain-language project note</p><h1 id="privacy-title">Privacy in this demo.</h1><p>This is a local student prototype, not an operating store.</p></section>
   <section class="privacy-content">
-    <article><h2>What the site sends locally</h2><p>Product search terms are sent to the FastAPI service running on your computer at <code>127.0.0.1</code>. The current app does not save them to a database. The development server may print request URLs, including product search terms, in its terminal access log; use synthetic text only.</p></article>
-    <article><h2>What stays in your browser</h2><p>The demo bag stores synthetic product IDs and quantities in this browser’s local storage so it survives a refresh. You can clear it from the bag page or clear this site’s browser storage.</p></article>
-    <article><h2>Contact and checkout</h2><p>The contact form clears after its local preview and does not send or persist the entered text. Checkout has no address or payment fields and does not create a real order.</p></article>
-    <article><h2>Use synthetic details only</h2><p>Do not enter real names, email addresses, order information, payment details, or other personal data. The catalog data is synthetic.</p></article>
-    <p class="privacy-updated">Project note · Last updated 21 October 2026</p>
+    <article><h2>Search and catalog</h2><p>Search requests go to the FastAPI service on your computer at <code>127.0.0.1</code>. The app does not save search terms to a database. The development server may print request URLs in its terminal log, so use sample text only.</p></article>
+    <article><h2>Shopping bag</h2><p>The bag stores product variant identifiers and quantities in this browser’s local storage so it survives a refresh. Clear items from the bag page or clear this site’s browser storage.</p></article>
+    <article><h2>Contact and checkout</h2><p>The contact form clears its preview and does not send or store messages. Checkout has no address or payment fields and does not create a real order.</p></article>
+    <article><h2>Sample data only</h2><p>Prices and stock are included for demonstration and are not live offers. Do not enter real names, email addresses, payment details, or other personal information.</p></article>
+    <p class="privacy-updated">Project note · Updated 13 November 2026</p>
   </section>
 {% endblock %}
