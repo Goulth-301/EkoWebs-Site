@@ -1,19 +1,39 @@
 {% extends "base.html" %}
-{% block title %}{{ product.name }} — Morrow Supply{% endblock %}
-{% block meta_description %}{{ product.description }}{% endblock %}
+{% block title %}{{ product.name }} — Ecommerce Hub{% endblock %}
+{% block meta_description %}{{ product.description }} Compare {{ product.name }} storage, color, and pricing.{% endblock %}
 {% block content %}
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/shop">Shop</a><span aria-hidden="true">/</span><span aria-current="page">{{ product.name }}</span></nav>
-  <section class="product-detail" aria-labelledby="product-title">
-    <div class="detail-art" data-product-art="{{ product.id }}"><svg viewBox="0 0 120 120" aria-hidden="true"></svg></div>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/shop">Smartphones</a><span aria-hidden="true">/</span><span aria-current="page">{{ product.name }}</span></nav>
+  <section class="product-detail" aria-labelledby="product-title" data-product-id="{{ product.id }}">
+    <div class="detail-gallery">
+      <div class="detail-image-frame">
+        {% if product.imageUrl %}<img class="detail-image" src="{{ product.imageUrl }}" alt="{{ product.name }} smartphone" fetchpriority="high">{% else %}<div class="image-placeholder"><span>{{ product.brand|upper }}</span><strong>{{ product.name }}</strong></div>{% endif %}
+      </div>
+      <p class="image-caption">Product image from the project catalog</p>
+    </div>
     <div class="detail-copy">
-      <p class="kicker">{{ product.category }} · Morrow everyday</p>
+      <p class="eyebrow">{{ product.brand|title }} · Smartphone</p>
       <h1 id="product-title">{{ product.name }}</h1>
-      <p class="detail-price">${{ '%.2f'|format(product.price) }}</p>
       <p class="detail-description">{{ product.description }}</p>
-      <button class="button button-dark detail-add" type="button" data-add-product="{{ product.id }}">Add to bag <span aria-hidden="true">↗</span></button>
-      <p class="detail-note" id="detail-feedback" role="status" aria-live="polite">A useful everyday piece. Synthetic item in a local student demo.</p>
-      <div class="detail-specs"><p><span>Availability</span><span>In stock for demo</span></p><p><span>Delivery</span><span>Free local demo delivery</span></p><p><span>Returns</span><span>No real orders are placed</span></p></div>
+      <div class="price-block"><strong id="detail-price">{% if initial_price_pln %}{{ initial_price_pln }} zł{% else %}Unavailable{% endif %}</strong><span>Configuration price</span></div>
+      <label class="variant-label" for="variant-select">Configuration</label>
+      <select id="variant-select" class="variant-select" aria-describedby="stock-note">
+        {% for variant in product.variants %}
+        <option value="{{ variant.sku }}" data-price-pln="{{ variant.pricePLN }}" data-stock="{{ variant.stock }}" {% if variant.sku == initial_variant.sku %}selected{% endif %} {% if variant.stock < 1 %}disabled{% endif %}>
+          {{ variant.storageGB }} GB · {{ variant.ramGB }} GB RAM · {{ variant.color|replace('-', ' ')|title }} · {{ (variant.pricePLN / 100)|round(2) }} zł{% if variant.stock < 1 %} · Out of stock{% endif %}
+        </option>
+        {% endfor %}
+      </select>
+      <p class="stock-note" id="stock-note" aria-live="polite">{% if initial_variant %}{{ initial_variant.stock }} in stock for this demo configuration.{% else %}No configurations available.{% endif %}</p>
+      <button class="button button-primary detail-add" type="button" data-add-variant {% if not initial_variant %}disabled{% endif %}>
+        Add to bag <span aria-hidden="true">→</span>
+      </button>
+      <p class="detail-feedback" id="detail-feedback" role="status" aria-live="polite"></p>
+      <dl class="spec-list">
+        {% for label, value in specifications %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+        <div><dt>Available colors</dt><dd>{{ product.variants|map(attribute='color')|unique|list|length }} options</dd></div>
+      </dl>
+      <p class="demo-disclaimer">Student project demo. Adding an item saves it in this browser; checkout does not take payment or create a real order.</p>
     </div>
   </section>
-  <section class="related-section"><div><p class="kicker">More to explore</p><h2>Good company.</h2></div><a class="text-link" href="/shop">Back to the collection <span aria-hidden="true">↗</span></a></section>
+  <section class="related-section"><div><p class="eyebrow">Need another option?</p><h2>Compare the full range.</h2></div><a class="text-link" href="/shop">Back to all smartphones <span aria-hidden="true">→</span></a></section>
 {% endblock %}
