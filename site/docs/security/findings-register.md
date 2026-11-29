@@ -6,6 +6,8 @@ One row per finding from any tool, review, or test. Status: Open / Fixed / Accep
 |----|------|----------|---------|----------|--------|--------------|
 | F-001 | 2026-11-29 | pip-audit (SCA) | `opentelemetry-api` 1.45.1 has a known vulnerability (CVE-2026-126360); it is pulled in by `fastapi` and `firebase-admin` dependencies | Medium | Fixed | Pinned `opentelemetry-api==1.45.2` in `requirements.lock`; re-audit clean, 7 tests pass |
 | F-002 | 2026-11-29 | Bandit (SAST) | Baseline scan of `site/src` and `seed`: no findings at medium or higher | – | Closed | Baseline recorded; CI runs it on every pull request |
+| F-003 | 2026-11-29 | Self-review | FastAPI interactive docs (`/docs`, `/openapi.json`) were public and listed every API route | Low | Fixed | Disabled unless `ENABLE_DOCS=1`; covered by `test_api_docs_are_off` |
+| F-004 | 2026-11-29 | Self-review | No login or roles; any unknown path was reachable | Medium | Fixed | Deny-by-default access control and customer/admin roles (see `login-design.md`) |
 
 ## How scans run
 GitHub Actions (`.github/workflows/ci.yml`) on every pull request: tests, Bandit, pip-audit, gitleaks, and a CycloneDX SBOM saved as a build artifact.

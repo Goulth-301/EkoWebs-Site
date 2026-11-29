@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in — Ecommerce Hub{% endblock %}
+{% block content %}
+  <section class="page-intro" aria-labelledby="login-title"><p class="eyebrow">Account</p><h1 id="login-title">Sign in.</h1><p>Sign in to place orders and follow them.</p></section>
+  <section class="contact-layout">
+    <div class="contact-copy"><h2>New here?</h2><p>Create a free account in less than a minute.</p><a class="button button-outline" href="/register">Create account</a></div>
+    <form class="contact-form" method="post" action="/login">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+      <label for="login-email">Email</label><input id="login-email" name="email" type="email" maxlength="254" autocomplete="username" required>
+      <label for="login-password">Password</label><input id="login-password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
+      <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+{% endblock %}

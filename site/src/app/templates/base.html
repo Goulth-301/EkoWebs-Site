@@ -17,6 +17,12 @@
         <a href="/shop" {% if active_page == 'shop' %}aria-current="page"{% endif %}>Shop</a>
         <a href="/approach" {% if active_page == 'approach' %}aria-current="page"{% endif %}>About</a>
         <a href="/contact" {% if active_page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+        {% if request.state.user %}
+          {% if request.state.user.role == 'admin' %}<a href="/admin" {% if active_page == 'admin' %}aria-current="page"{% endif %}>Admin</a>{% endif %}
+          <a href="/account" {% if active_page == 'account' %}aria-current="page"{% endif %}>Account</a>
+        {% else %}
+          <a href="/login" {% if active_page in ('login', 'register') %}aria-current="page"{% endif %}>Sign in</a>
+        {% endif %}
       </nav>
       <a class="bag-link" href="/bag" aria-label="Shopping bag, 0 items" {% if active_page == 'bag' %}aria-current="page"{% endif %}>Bag <span id="bag-count">0</span></a>
     </header>

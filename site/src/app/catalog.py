@@ -5,7 +5,6 @@ variable CATALOG_SOURCE=firestore to read it from Firestore instead (see README)
 If Firestore cannot be reached, the site falls back to the JSON files and logs why.
 """
 
-import base64
 import json
 import logging
 import os
@@ -71,19 +70,11 @@ def _firestore_client():
     On your computer, leave it unset and log in once with:
         gcloud auth application-default login
     """
-    import firebase_admin
-    from firebase_admin import credentials, firestore
+    from firebase_admin import firestore
 
-    try:
-        firebase_admin.get_app()
-    except ValueError:
-        options = {"projectId": os.environ.get("FIREBASE_PROJECT_ID", "ecommerce-wsb")}
-        encoded = os.environ.get("FIREBASE_SERVICE_ACCOUNT_B64")
-        if encoded:
-            account = json.loads(base64.b64decode(encoded))
-            firebase_admin.initialize_app(credentials.Certificate(account), options)
-        else:
-            firebase_admin.initialize_app(options=options)
+    from src.app.firebase_app import ensure_app
+
+    ensure_app()
     return firestore.client()
 
 

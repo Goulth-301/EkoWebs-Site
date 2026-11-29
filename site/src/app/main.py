@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from typing import Annotated
 
@@ -7,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
+from src.app import account, auth
 from src.app.catalog import PHOTO_DIRECTORY, PRODUCTS, Product, find_product, search_products
 
 
@@ -14,7 +16,14 @@ APP_DIR = Path(__file__).parent
 STATIC_DIR = APP_DIR / "static"
 TEMPLATES = Jinja2Templates(directory=APP_DIR / "templates")
 
-app = FastAPI(title="Ecommerce Hub Demo", version="0.3.0")
+# The interactive API docs are off in production (set ENABLE_DOCS=1 on your computer to use them).
+_docs = os.environ.get("ENABLE_DOCS") == "1"
+app = FastAPI(
+    title="Ecommerce Hub Demo", version="0.4.0",
+    docs_url="/docs" if _docs else None,
+    redoc_url=None,
+    openapi_url="/openapi.json" if _docs else None,
+)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.mount("/product-images", StaticFiles(directory=PHOTO_DIRECTORY), name="product-images")
 
@@ -22,12 +31,19 @@ SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; style-src 'self'; script-src 'self'; "
         "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
-        "base-uri 'self'; frame-ancestors 'none'"
+        "base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
     ),
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
 }
+
+
+# Order matters: the last middleware added runs first. Headers must wrap the login check
+# so that redirects and 403 pages also get the security headers.
+app.middleware("http")(auth.authorize)
+app.include_router(account.router)
 
 
 @app.middleware("http")
