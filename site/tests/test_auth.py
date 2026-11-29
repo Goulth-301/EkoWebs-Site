@@ -152,3 +152,8 @@ def test_security_headers_also_on_redirects(client):
     assert response.status_code == 303
     assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
     assert "strict-transport-security" in response.headers
+
+
+def test_static_files_are_revalidated_after_deploys(client):
+    for path in ("/static/app.js", "/static/style.css"):
+        assert client.get(path).headers["cache-control"] == "no-cache"
