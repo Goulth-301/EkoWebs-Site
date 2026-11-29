@@ -1,13 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Privacy — Ecommerce Hub{% endblock %}
+{% block title %}Privacy — Eko-Webs{% endblock %}
 {% block meta_description %}How this local shopping demo handles searches, the shopping bag, and form input.{% endblock %}
 {% block content %}
   <section class="page-intro" aria-labelledby="privacy-title"><p class="eyebrow">Plain-language project note</p><h1 id="privacy-title">Privacy in this demo.</h1><p>This is a local student prototype, not an operating store.</p></section>
   <section class="privacy-content">
-    <article><h2>Search and catalog</h2><p>Search requests go to the FastAPI service on your computer at <code>127.0.0.1</code>. The app does not save search terms to a database. The development server may print request URLs in its terminal log, so use sample text only.</p></article>
-    <article><h2>Shopping bag</h2><p>The bag stores product variant identifiers and quantities in this browser’s local storage so it survives a refresh. Clear items from the bag page or clear this site’s browser storage.</p></article>
-    <article><h2>Contact and checkout</h2><p>The contact form clears its preview and does not send or store messages. Checkout has no address or payment fields and does not create a real order.</p></article>
-    <article><h2>Sample data only</h2><p>Prices and stock are included for demonstration and are not live offers. Do not enter real names, email addresses, payment details, or other personal information.</p></article>
-    <p class="privacy-updated">Project note · Updated 13 November 2026</p>
+    <article><h2>Accounts</h2><p>Sign-in is handled by Firebase Authentication. We never see or store your password. The browser only keeps a protected session cookie that expires after 2 hours. Security events are logged with a hashed email, never the plain address.</p></article>
+    <article><h2>Orders</h2><p>An order stores your anonymous account id, the products, quantities and the total. It has no name, address or payment data. Each order is also recorded in a tamper-evident ledger so changes can be detected. No payment is taken and nothing is shipped.</p></article>
+    <article><h2>Shopping bag and search</h2><p>The bag keeps product identifiers and quantities in this browser’s local storage. Search terms are not saved to a database.</p></article>
+    <article><h2>EkoAgent (AI assistant)</h2><p>Common questions are answered from our own FAQ. Other questions are sent to Google Gemini, a free-tier AI service that may use prompts to improve its products. Before sending, emails, card numbers and long numbers are replaced with placeholders. EkoAgent can only read your own orders and cannot change anything. Please do not type personal details into the chat.</p></article>
+    <article><h2>Sample data only</h2><p>Prices and stock are for demonstration and are not live offers. Do not enter real payment details or other sensitive personal information.</p></article>
+    <p class="privacy-updated">Project note · Updated 29 November 2026</p>
   </section>
 {% endblock %}

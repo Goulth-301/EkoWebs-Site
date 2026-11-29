@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Order {{ order.id }} — Ecommerce Hub{% endblock %}
+{% block title %}Order {{ order.id }} — Eko-Webs{% endblock %}
 {% block content %}
-  <section class="page-intro compact-intro" aria-labelledby="order-title"><p class="eyebrow">Order</p><h1 id="order-title">{{ order.id }}</h1><p>Status: <strong>{{ order.status }}</strong> · placed {{ order.createdAt }}</p></section>
+  <section class="page-intro compact-intro" aria-labelledby="order-title"><p class="eyebrow">Order</p><h1 id="order-title">{{ order.id }}</h1><p>Status: <strong>{{ order.status }}</strong> · placed {{ order.createdAt | nicedate }}</p></section>
   <section class="checkout-layout">
     <div class="checkout-card">
       {% for line in order["items"] %}

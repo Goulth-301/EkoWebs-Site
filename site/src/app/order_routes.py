@@ -16,7 +16,19 @@ def money(cents: int) -> str:
     return f"{cents / 100:,.2f}".replace(",", " ").replace(".", ",") + " zł"
 
 
+def nicedate(iso: str) -> str:
+    """2026-11-29T19:35:01+00:00 -> 29 Nov 2026, 19:35 UTC (falls back to the raw text)."""
+    from datetime import datetime, timezone
+
+    try:
+        moment = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except (ValueError, AttributeError):
+        return str(iso)
+    return f"{moment.day} {moment:%b %Y, %H:%M} UTC"
+
+
 TEMPLATES.env.filters["money"] = money
+TEMPLATES.env.filters["nicedate"] = nicedate
 
 
 async def read_json(request: Request):
