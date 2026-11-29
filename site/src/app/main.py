@@ -53,6 +53,10 @@ async def add_security_headers(
 ) -> Response:
     response = await call_next(request)
     response.headers.update(SECURITY_HEADERS)
+    if request.url.path.startswith("/static/"):
+        # Browsers must re-check our scripts and styles after every deploy
+        # (304 Not Modified keeps it cheap), otherwise old JS runs with new pages.
+        response.headers["Cache-Control"] = "no-cache"
     return response
 
 
