@@ -293,3 +293,10 @@ h1, h2, h3, p { margin-top: 0; }
 .chat-form input { flex: 1; min-width: 0; height: 43px; padding: 0 12px; border: 1px solid #d6ded8; border-radius: 7px; font-size: 12px; outline-color: var(--green); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 560px) { .chat-form { flex-wrap: wrap; } .chat-form .button { flex: 1; } }
+
+/* Floating EkoAgent button (bottom right) */
+.agent-fab { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: #fff; box-shadow: 0 6px 18px rgba(23, 34, 31, .28); transition: transform .15s ease, background .15s ease; }
+.agent-fab:hover { background: var(--green-dark); transform: translateY(-2px); }
+.agent-fab:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.agent-fab img { width: 32px; height: 32px; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .agent-fab { transition: none; } }
