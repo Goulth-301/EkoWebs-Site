@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
-from src.app import account, auth, order_routes
+from src.app import account, auth, chat_routes, order_routes
 from src.app.catalog import PHOTO_DIRECTORY, PRODUCTS, Product, find_product, search_products
 
 
@@ -45,6 +45,7 @@ SECURITY_HEADERS = {
 app.middleware("http")(auth.authorize)
 app.include_router(account.router)
 app.include_router(order_routes.router)
+app.include_router(chat_routes.router)
 
 
 @app.middleware("http")

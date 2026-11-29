@@ -27,6 +27,7 @@ from fastapi import Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse
 
 from src.app.firebase_app import ensure_app
+from src.app.net import tls_context
 
 log = logging.getLogger("uvicorn.error")
 
@@ -103,7 +104,7 @@ def firebase_sign_in(email: str, password: str) -> str | None:
     if not api_key:
         raise AuthUnavailable("FIREBASE_WEB_API_KEY is not set")
     payload = json.dumps({"email": email, "password": password, "returnSecureToken": True})
-    conn = http.client.HTTPSConnection("identitytoolkit.googleapis.com", timeout=8)
+    conn = http.client.HTTPSConnection("identitytoolkit.googleapis.com", timeout=8, context=tls_context())
     try:
         conn.request(
             "POST", f"/v1/accounts:signInWithPassword?key={quote(api_key)}", payload,

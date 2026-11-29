@@ -15,6 +15,7 @@ htmlcov/
 
 # Local data and model artifacts
 data/
+!src/app/data/
 *.pt
 *.pth
 *.safetensors
