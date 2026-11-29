@@ -14,6 +14,16 @@ from src.app.catalog import find_variant
 MAX_LINES = 10
 MAX_QTY = 20
 ORDER_ID_PATTERN = r"^[0-9a-f]{16}$"
+
+# Order life cycle. Anything not listed here is refused.
+STATUSES = ("placed", "paid", "shipped", "delivered", "cancelled")
+TRANSITIONS = {
+    "placed": {"paid", "cancelled"},
+    "paid": {"shipped", "cancelled"},
+    "shipped": {"delivered"},
+    "delivered": set(),
+    "cancelled": set(),
+}
 ORDER_LIMIT_PER_USER = auth.RateLimiter(limit=10, window_seconds=3600)
 
 
@@ -81,6 +91,32 @@ def build_order(uid: str, payload) -> dict:
             "status": "placed", "createdAt": created, "updatedAt": created}
 
 
+# --- changing the status --------------------------------------------------
+
+def check_transition(order: dict, new_status: str, actor: "auth.User") -> None:
+    """Raise OrderError unless this person may move this order to new_status.
+
+    Admins follow the life cycle above. A customer may only cancel their OWN order,
+    and only while it is still "placed".
+    """
+    if actor.role != "admin" and order["uid"] != actor.uid:
+        raise OrderError(404, "Order not found")  # same answer as "does not exist"
+    if new_status not in STATUSES:
+        raise OrderError(422, "Unknown status.")
+    current = order["status"]
+    if new_status not in TRANSITIONS.get(current, set()):
+        raise OrderError(409, f"An order that is {current} cannot become {new_status}.")
+    if actor.role != "admin":
+        if new_status != "cancelled":
+            raise OrderError(403, "Only the shop can change this status.")
+        if current != "placed":
+            raise OrderError(409, "This order can no longer be cancelled online.")
+
+
+def apply_transition(order: dict, new_status: str, at: str) -> dict:
+    return {**order, "status": new_status, "updatedAt": at}
+
+
 # --- storage --------------------------------------------------------------
 
 class MemoryRepo:
@@ -98,6 +134,20 @@ class MemoryRepo:
         self.entries.append(entry)
         self.head_value = {"seq": entry["seq"], "hash": entry["hash"]}
         return entry
+
+    def transition(self, order_id: str, new_status: str, actor, secret: str, at: str):
+        order = self.orders.get(order_id)
+        if order is None:
+            raise OrderError(404, "Order not found")
+        check_transition(order, new_status, actor)
+        updated = apply_transition(order, new_status, at)
+        prev_seq, prev_hash = (self.head_value["seq"], self.head_value["hash"]) if self.head_value else (0, ledger.GENESIS)
+        entry = ledger.make_entry(secret, prev_seq, prev_hash,
+                                  ledger.make_record(updated, f"status:{new_status}", at))
+        self.orders[order_id] = updated
+        self.entries.append(entry)
+        self.head_value = {"seq": entry["seq"], "hash": entry["hash"]}
+        return updated, entry
 
     def get(self, order_id: str):
         return self.orders.get(order_id)
@@ -141,6 +191,33 @@ class FirestoreRepo:
             transaction.set(db.collection("ledger").document(f"{entry['seq']:010d}"), entry)
             transaction.set(head_ref, {"seq": entry["seq"], "hash": entry["hash"]})
             return entry
+
+        return write(db.transaction())
+
+    def transition(self, order_id: str, new_status: str, actor, secret: str, at: str):
+        """Status change and ledger entry in ONE transaction (reads first, then writes)."""
+        from firebase_admin import firestore
+
+        db = self.db
+        order_ref = db.collection("orders").document(order_id)
+        head_ref = db.collection("config").document("ledgerHead")
+
+        @firestore.transactional
+        def write(transaction):
+            order_snap = order_ref.get(transaction=transaction)
+            head_snap = head_ref.get(transaction=transaction)
+            if not order_snap.exists:
+                raise OrderError(404, "Order not found")
+            order = order_snap.to_dict()
+            check_transition(order, new_status, actor)
+            updated = apply_transition(order, new_status, at)
+            prev_seq, prev_hash = (head_snap.get("seq"), head_snap.get("hash")) if head_snap.exists else (0, ledger.GENESIS)
+            entry = ledger.make_entry(secret, prev_seq, prev_hash,
+                                      ledger.make_record(updated, f"status:{new_status}", at))
+            transaction.set(order_ref, updated)
+            transaction.set(db.collection("ledger").document(f"{entry['seq']:010d}"), entry)
+            transaction.set(head_ref, {"seq": entry["seq"], "hash": entry["hash"]})
+            return updated, entry
 
         return write(db.transaction())
 
@@ -195,6 +272,18 @@ def place_order(user: "auth.User", payload) -> dict:
     entry = repo().create(order, secret)
     auth.log.info("LEDGER appended seq=%s hash=%s", entry["seq"], entry["hash"])  # external anchor
     return order
+
+
+def change_status(actor: "auth.User", order_id: str, new_status: str) -> dict:
+    """Move an order to a new status (rules in check_transition). Returns the updated order."""
+    import re
+
+    if not re.match(ORDER_ID_PATTERN, order_id or ""):
+        raise OrderError(404, "Order not found")
+    secret = ledger_secret()  # fail closed
+    updated, entry = repo().transition(order_id, new_status, actor, secret, now_iso())
+    auth.log.info("LEDGER appended seq=%s hash=%s", entry["seq"], entry["hash"])
+    return updated
 
 
 def verify_ledger() -> dict:
