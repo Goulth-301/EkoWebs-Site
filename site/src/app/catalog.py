@@ -1,6 +1,14 @@
-"""Read the checked-in phone catalog and local product photos."""
+"""Read the phone catalog (local JSON files or Firestore) and local product photos.
 
+The catalog comes from the checked-in JSON files by default. Set the environment
+variable CATALOG_SOURCE=firestore to read it from Firestore instead (see README).
+If Firestore cannot be reached, the site falls back to the JSON files and logs why.
+"""
+
+import base64
 import json
+import logging
+import os
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +19,11 @@ APP_FILE = Path(__file__).resolve()
 REPOSITORY_ROOT = APP_FILE.parents[3]
 PRODUCT_DATA = REPOSITORY_ROOT / "seed" / "data" / "phones"
 PHOTO_DIRECTORY = APP_FILE.parents[2] / "items-pictures"
+
+logger = logging.getLogger("uvicorn.error")  # shows up in the Azure log stream
+CATALOG_CATEGORY = "phones"
+# Fields Firestore adds or that this site does not use; dropped without a warning.
+BOOKKEEPING_FIELDS = {"active", "createdAt", "updatedAt"}
 
 
 class Variant(BaseModel):
@@ -51,9 +64,61 @@ def _read_json(path: Path) -> list[dict[str, Any]]:
     return value
 
 
-def _load_products() -> tuple[Product, ...]:
-    product_rows = _read_json(PRODUCT_DATA / "products.json")
-    variant_rows = _read_json(PRODUCT_DATA / "variants.json")
+def _firestore_client():
+    """Connect to Firestore with the Admin SDK (server side only).
+
+    On Azure, set FIREBASE_SERVICE_ACCOUNT_B64 (base64 of the service account JSON).
+    On your computer, leave it unset and log in once with:
+        gcloud auth application-default login
+    """
+    import firebase_admin
+    from firebase_admin import credentials, firestore
+
+    try:
+        firebase_admin.get_app()
+    except ValueError:
+        options = {"projectId": os.environ.get("FIREBASE_PROJECT_ID", "ecommerce-wsb")}
+        encoded = os.environ.get("FIREBASE_SERVICE_ACCOUNT_B64")
+        if encoded:
+            account = json.loads(base64.b64decode(encoded))
+            firebase_admin.initialize_app(credentials.Certificate(account), options)
+        else:
+            firebase_admin.initialize_app(options=options)
+    return firestore.client()
+
+
+def _fetch_collection(db, name: str, allowed: set[str]) -> list[dict[str, Any]]:
+    """Read the active phone documents of one collection, keeping only known fields."""
+    from google.cloud.firestore_v1.base_query import FieldFilter
+
+    query = (
+        db.collection(name)
+        .where(filter=FieldFilter("category", "==", CATALOG_CATEGORY))
+        .where(filter=FieldFilter("active", "==", True))
+    )
+    rows: list[dict[str, Any]] = []
+    for snapshot in query.stream():
+        data = snapshot.to_dict() or {}
+        unknown = set(data) - allowed - BOOKKEEPING_FIELDS
+        if unknown:
+            logger.warning("Firestore %s/%s: ignoring unknown fields %s", name, snapshot.id, sorted(unknown))
+        rows.append({key: value for key, value in data.items() if key in allowed})
+    return rows
+
+
+def _read_firestore() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    db = _firestore_client()
+    products = _fetch_collection(db, "products", set(Product.model_fields) - {"variants", "imageUrl"})
+    variants = _fetch_collection(db, "variants", set(Variant.model_fields))
+    if not products:
+        raise ValueError("Firestore returned no active phone products")
+    # Firestore returns documents sorted by id; keep the display order of products.json.
+    order = {row["id"]: index for index, row in enumerate(_read_json(PRODUCT_DATA / "products.json"))}
+    products.sort(key=lambda row: (order.get(row["id"], len(order)), row["id"]))
+    return products, variants
+
+
+def _build_products(product_rows: list[dict[str, Any]], variant_rows: list[dict[str, Any]]) -> tuple[Product, ...]:
     variants_by_product: dict[str, list[Variant]] = {}
 
     for row in variant_rows:
@@ -75,7 +140,24 @@ def _load_products() -> tuple[Product, ...]:
     return tuple(products)
 
 
-PRODUCTS = _load_products()
+def _load_products() -> tuple[tuple[Product, ...], str]:
+    """Return the products and where they came from: "firestore" or "json"."""
+    if os.environ.get("CATALOG_SOURCE", "json").strip().lower() == "firestore":
+        try:
+            products = _build_products(*_read_firestore())
+            logger.info("Catalog loaded from Firestore: %d products", len(products))
+            return products, "firestore"
+        except Exception:
+            logger.exception("Could not load the catalog from Firestore; using the local JSON files instead")
+
+    products = _build_products(
+        _read_json(PRODUCT_DATA / "products.json"),
+        _read_json(PRODUCT_DATA / "variants.json"),
+    )
+    return products, "json"
+
+
+PRODUCTS, CATALOG_SOURCE_USED = _load_products()
 PRODUCTS_BY_ID = {product.id: product for product in PRODUCTS}
 VARIANTS_BY_SKU = {
     variant.sku: (product, variant)

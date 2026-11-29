@@ -18,6 +18,22 @@ Open <http://127.0.0.1:8000>. Stop the server with `Ctrl+C`. Keep it bound to `1
 
 `requirements.txt` lists direct dependencies. `requirements.lock` pins the local dependency set.
 
+## Catalog source: JSON or Firestore
+
+By default the site reads `../seed/data/phones/*.json`, so it runs without any login. To read the catalog from Firestore instead, set `CATALOG_SOURCE=firestore` before starting it:
+
+```sh
+gcloud auth application-default login        # once, uses your own Google login
+CATALOG_SOURCE=firestore uvicorn src.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+- The server reads only active documents of category `phones`. Browsers never talk to Firestore; the Firestore rules still apply to direct client access.
+- The catalog is read once when the server starts. After changing data in Firestore, restart the server to see it.
+- If Firestore cannot be reached, the site falls back to the JSON files and writes the reason to the log. Look for "Catalog loaded from Firestore" at startup to confirm which source is in use.
+- Fields the site does not know are ignored with a warning in the log, so a new field in Firestore does not break the site.
+- On Azure, set `FIREBASE_SERVICE_ACCOUNT_B64` (base64 of a service account key) as an app setting. Never commit key files; keep them outside the repo.
+- Run the checks with `pip install pytest` and then `python -m pytest tests -q` from `site/`.
+
 ## Storefront behavior and limits
 
 - Browse, search, and filter 26 phone models; view photos, descriptions, specifications, and storage/color configurations.
@@ -32,7 +48,8 @@ Use sample information only. Do not enter real account, order, contact, or payme
 ## Source layout
 
 - `src/app/main.py` — FastAPI application, page/API routes, and response security headers.
-- `src/app/catalog.py` — typed catalog loading, variant mapping, image paths, and search.
+- `src/app/catalog.py` — typed catalog loading (JSON or Firestore), variant mapping, image paths, and search.
+- `tests/` — checks that the Firestore source matches the JSON catalog.
 - `src/app/templates/` — server-rendered storefront pages.
 - `src/app/static/` — browser JavaScript and CSS.
 - `items-pictures/` — product photos matched by model ID.
