@@ -18,7 +18,8 @@ UNAVAILABLE = "Sign-in is temporarily unavailable. Please try again later."
 
 def render(request: Request, name: str, status: int = 200, **context):
     token = auth.csrf_token_for(request)
-    context.update(csrf_token=token, active_page=name.split(".")[0])
+    context["csrf_token"] = token
+    context.setdefault("active_page", name.split(".")[0])
     response = TEMPLATES.TemplateResponse(
         request=request, name=name, context=context, status_code=status
     )
