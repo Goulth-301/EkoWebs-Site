@@ -277,3 +277,6 @@ h1, h2, h3, p { margin-top: 0; }
   .site-footer > p:first-of-type { order: 3; width: 100%; }
   .site-footer nav { gap: 11px; }
 }
+
+/* Account forms */
+.form-error { margin: 0 0 4px; padding: 9px 11px; border: 1px solid #e6b8b8; border-radius: 6px; background: #fdf1f1; color: #8a1f1f; font-size: 11px; }

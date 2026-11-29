@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Your account — Ecommerce Hub{% endblock %}
+{% block content %}
+  <section class="page-intro" aria-labelledby="account-title"><p class="eyebrow">Account</p><h1 id="account-title">Your account.</h1><p>Signed in as <strong>{{ user.email }}</strong> ({{ user.role }}).</p></section>
+  <section class="contact-layout">
+    <div class="contact-copy"><h2>Your orders</h2><p>Your order history will appear here.</p></div>
+    <form class="contact-form" method="post" action="/logout">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="button button-outline" type="submit">Sign out</button>
+    </form>
+  </section>
+{% endblock %}
