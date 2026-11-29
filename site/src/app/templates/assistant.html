@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}EkoAgent — Ecommerce Hub{% endblock %}
+{% block content %}
+  <section class="page-intro compact-intro" aria-labelledby="assistant-title"><p class="eyebrow">AI assistant</p><h1 id="assistant-title">EkoAgent.</h1><p>Ask about phones, the shop or your orders.</p></section>
+  <section class="chat-layout">
+    <div class="chat-card">
+      <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation"></div>
+      <form id="chat-form" class="chat-form" data-csrf="{{ csrf_token }}">
+        <label class="visually-hidden" for="chat-input">Your message</label>
+        <input id="chat-input" name="message" maxlength="500" autocomplete="off" placeholder="For example: where is my latest order?" required>
+        <button id="chat-send" class="button button-primary" type="submit">Send</button>
+        <button id="chat-reset" class="button button-outline" type="button">New chat</button>
+      </form>
+      <p class="demo-disclaimer">EkoAgent is an AI (Google Gemini) and can make mistakes. It can only read your own orders and cannot change anything. Please don't share personal details: emails, phone and card numbers are hidden before your message is sent to the AI.</p>
+    </div>
+  </section>
+{% endblock %}

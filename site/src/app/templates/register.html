@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create account — Ecommerce Hub{% endblock %}
+{% block content %}
+  <section class="page-intro" aria-labelledby="register-title"><p class="eyebrow">Account</p><h1 id="register-title">Create your account.</h1><p>Use a password of at least 10 characters.</p></section>
+  <section class="contact-layout">
+    <div class="contact-copy"><h2>Already registered?</h2><p>Sign in instead.</p><a class="button button-outline" href="/login">Sign in</a></div>
+    <form class="contact-form" method="post" action="/register">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+      <label for="reg-email">Email</label><input id="reg-email" name="email" type="email" maxlength="254" autocomplete="username" required>
+      <label for="reg-password">Password</label><input id="reg-password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+      <label for="reg-password2">Repeat password</label><input id="reg-password2" name="password2" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+      <button class="button button-primary" type="submit">Create account <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+{% endblock %}

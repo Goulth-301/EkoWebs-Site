@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Order ledger — Ecommerce Hub{% endblock %}
+{% block content %}
+  <section class="page-intro compact-intro" aria-labelledby="ledger-title"><p class="eyebrow">Admin</p><h1 id="ledger-title">Order ledger check.</h1></section>
+  <section class="checkout-layout">
+    <div class="checkout-card">
+      {% if result.ok %}
+        <p><strong>Ledger intact.</strong> {{ result.entries }} entries checked; every order matches its record.</p>
+      {% else %}
+        <p class="form-error" role="alert"><strong>Problems found ({{ result.problems | length }}).</strong></p>
+        <ul>{% for problem in result.problems %}<li>{{ problem }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if result.head %}<p class="demo-disclaimer">Latest entry: #{{ result.head.seq }}, hash {{ result.head.hash[:16] }}…</p>{% endif %}
+      <a class="text-link" href="/admin">Back to admin <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+{% endblock %}

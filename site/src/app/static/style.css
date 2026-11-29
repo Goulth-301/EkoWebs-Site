@@ -277,3 +277,19 @@ h1, h2, h3, p { margin-top: 0; }
   .site-footer > p:first-of-type { order: 3; width: 100%; }
   .site-footer nav { gap: 11px; }
 }
+
+/* Account forms */
+.form-error { margin: 0 0 4px; padding: 9px 11px; border: 1px solid #e6b8b8; border-radius: 6px; background: #fdf1f1; color: #8a1f1f; font-size: 11px; }
+
+/* EkoAgent chat */
+.chat-layout { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+.chat-card { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.chat-log { height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 12px; }
+.chat-bubble { max-width: 85%; margin: 0; padding: 10px 13px; border-radius: 12px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-bot { align-self: flex-start; background: #eef2ef; color: var(--ink); }
+.chat-user { align-self: flex-end; background: var(--green); color: #fff; }
+.chat-tools { color: var(--muted); font-size: 10px; }
+.chat-form { display: flex; gap: 8px; margin-top: 10px; }
+.chat-form input { flex: 1; min-width: 0; height: 43px; padding: 0 12px; border: 1px solid #d6ded8; border-radius: 7px; font-size: 12px; outline-color: var(--green); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) { .chat-form { flex-wrap: wrap; } .chat-form .button { flex: 1; } }

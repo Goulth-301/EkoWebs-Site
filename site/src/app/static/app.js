@@ -377,17 +377,43 @@ async function setupCheckout() {
     }
     if (totalNode) totalNode.textContent = moneyFromCents(total);
     if (placeButton) placeButton.disabled = total === 0;
-    placeButton?.addEventListener("click", () => {
-      bag = {};
-      saveBag();
-      container.replaceChildren();
-      if (confirmation) {
-        confirmation.textContent = "Demo checkout finished. Your browser bag has been cleared; no order or payment was sent.";
+    placeButton?.addEventListener("click", async () => {
+      placeButton.disabled = true;
+      const items = Object.entries(bag).map(([sku, qty]) => ({ sku, qty }));
+      const show = (text, link) => {
+        if (!confirmation) return;
+        confirmation.textContent = text;
+        if (link) {
+          const anchor = document.createElement("a");
+          anchor.href = link;
+          anchor.textContent = " View your order";
+          confirmation.append(anchor);
+        }
         confirmation.hidden = false;
+      };
+      try {
+        const response = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": placeButton.dataset.csrf || "" },
+          body: JSON.stringify({ items }),
+        });
+        if (response.status === 401) { window.location.href = "/login"; return; }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          show(data.detail || "The order could not be placed. Please try again.");
+          placeButton.disabled = false;
+          return;
+        }
+        bag = {};
+        saveBag();
+        container.replaceChildren();
+        if (totalNode) totalNode.textContent = moneyFromCents(0);
+        show(`Order ${data.id} placed. Total ${moneyFromCents(data.totalPLN)}.`, `/orders/${data.id}`);
+      } catch {
+        show("The order could not be sent. Check your connection and try again.");
+        placeButton.disabled = false;
       }
-      if (placeButton) placeButton.disabled = true;
-      if (totalNode) totalNode.textContent = moneyFromCents(0);
-    }, { once: true });
+    });
   } catch {
     container.textContent = "Checkout could not load. Refresh the page to try again.";
     if (placeButton) placeButton.disabled = true;
@@ -405,9 +431,64 @@ function setupContact() {
 }
 
 updateBagCount();
+function setupAssistant() {
+  const form = document.querySelector("#chat-form");
+  if (!form) return;
+  const log = document.querySelector("#chat-log");
+  const input = document.querySelector("#chat-input");
+  const send = document.querySelector("#chat-send");
+  const reset = document.querySelector("#chat-reset");
+  const csrf = form.dataset.csrf || "";
+  const add = (who, text) => {
+    const bubble = document.createElement("p");
+    bubble.className = `chat-bubble chat-${who}`;
+    bubble.textContent = text;
+    log.append(bubble);
+    log.scrollTop = log.scrollHeight;
+    return bubble;
+  };
+  const post = (url, body) => fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+    body: JSON.stringify(body),
+  });
+  add("bot", "Hi, I'm EkoAgent. Ask me about phones, the shop or your orders.");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    input.value = "";
+    add("user", message);
+    const waiting = add("bot", "Thinking…");
+    send.disabled = true;
+    try {
+      const response = await post("/api/chat", { message });
+      const data = await response.json().catch(() => ({}));
+      waiting.textContent = response.ok ? data.reply : (data.detail || "Something went wrong. Please try again.");
+      if (response.ok && data.tools && data.tools.length) {
+        const note = document.createElement("span");
+        note.className = "chat-tools";
+        note.textContent = ` (looked up: ${[...new Set(data.tools)].join(", ")})`;
+        waiting.append(note);
+      }
+    } catch {
+      waiting.textContent = "I could not reach the server. Please try again.";
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  });
+  reset?.addEventListener("click", async () => {
+    await post("/api/chat/reset", {}).catch(() => {});
+    log.replaceChildren();
+    add("bot", "Conversation cleared. What would you like to know?");
+  });
+}
+
 setupHome();
 setupShop();
 setupProductDetail();
 setupBag();
 setupCheckout();
 setupContact();
+setupAssistant();
