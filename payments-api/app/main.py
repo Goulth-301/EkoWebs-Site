@@ -1,16 +1,30 @@
 """Payments API: simulated card payments with tamper-evident logs (ISO 8583 style)."""
 
+import secrets
+import string
+import uuid
+from datetime import datetime, timezone
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.models import PaymentRequest
+from app.models import PaymentRequest, PaymentResponse
+from app.simulator import APPROVED, decide
 
 app = FastAPI(
     title="Payments API",
     description="Simulated card payment service for the Ecommerce Hub WSB project.",
-    version="0.1.0",
+    version="0.2.0",
 )
+
+MESSAGES = {"00": "Approved", "51": "Insufficient funds", "54": "Expired card"}
+AUTH_CODE_CHARS = string.ascii_uppercase + string.digits
+
+
+def new_auth_code() -> str:
+    """Six-character authorization code (ISO 8583 field 38), e.g. "Q5XIBS"."""
+    return "".join(secrets.choice(AUTH_CODE_CHARS) for _ in range(6))
 
 
 @app.exception_handler(RequestValidationError)
@@ -34,15 +48,24 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.post("/payments/preview")
-def preview_payment(payment: PaymentRequest) -> dict[str, str | int]:
-    """TEMPORARY: shows how a payment request is validated and masked.
+@app.post("/payments", response_model=PaymentResponse)
+def create_payment(payment: PaymentRequest) -> PaymentResponse:
+    """Decide a simulated card payment.
 
-    It decides nothing and saves nothing. It will be replaced by POST /payments in step 3.
+    The full card number and CVV are only used here to decide.
+    They are never returned, saved, or logged.
     """
-    return {
-        "orderId": payment.orderId,
-        "amount": payment.amount,
-        "currency": payment.currency,
-        "panMasked": payment.masked_pan(),
-    }
+    now = datetime.now(timezone.utc)
+    code = decide(payment, now.date())
+    approved = code == APPROVED
+    return PaymentResponse(
+        transactionId=str(uuid.uuid4()),
+        approved=approved,
+        responseCode=code,
+        message=MESSAGES[code],
+        authCode=new_auth_code() if approved else None,
+        panMasked=payment.masked_pan(),
+        amount=payment.amount,
+        currency=payment.currency,
+        transmittedAt=now,
+    )
