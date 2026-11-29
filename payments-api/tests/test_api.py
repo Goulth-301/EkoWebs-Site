@@ -40,6 +40,14 @@ def test_invalid_card_is_rejected_without_echoing_it():
     assert "cvv" in fields
     assert "abcs" not in response.text
 
+def test_usd_is_rejected_only_pln_allowed():
+    usd_payment = {**VALID_PAYMENT, "currency": "USD"}
+
+    response = client.post("/payments/preview", json=usd_payment)
+
+    assert response.status_code == 422
+    fields = [error["field"] for error in response.json()["detail"]]
+    assert "currency" in fields
     
 
     
