@@ -247,3 +247,11 @@ def test_ledger_head_is_logged_as_an_anchor(caplog):
     order(signed_in("ana@example.test"), [{"sku": variant.sku, "qty": 1}])
     assert "LEDGER appended seq=1 hash=" in caplog.text
     assert "ana@example.test" not in caplog.text
+
+
+def test_nicedate_formats_iso_and_survives_bad_input():
+    from src.app.order_routes import nicedate
+
+    assert nicedate("2026-11-29T19:35:01+00:00") == "29 Nov 2026, 19:35 UTC"
+    assert nicedate("2026-11-29T20:35:01+01:00") == "29 Nov 2026, 19:35 UTC"
+    assert nicedate("not a date") == "not a date"

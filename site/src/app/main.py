@@ -19,7 +19,7 @@ TEMPLATES = Jinja2Templates(directory=APP_DIR / "templates")
 # The interactive API docs are off in production (set ENABLE_DOCS=1 on your computer to use them).
 _docs = os.environ.get("ENABLE_DOCS") == "1"
 app = FastAPI(
-    title="Ecommerce Hub Demo", version="0.4.0",
+    title="Eko-Webs Demo", version="0.4.0",
     docs_url="/docs" if _docs else None,
     redoc_url=None,
     openapi_url="/openapi.json" if _docs else None,

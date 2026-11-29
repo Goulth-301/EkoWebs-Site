@@ -370,6 +370,7 @@ async function setupCheckout() {
       row.append(description, price);
       container.append(row);
     }
+    if (!container.childElementCount) container.textContent = "Your bag is empty. Add a phone from the shop first.";
     if (container.childElementCount === 0) {
       const note = document.createElement("p");
       note.textContent = "Your bag is empty. Add a phone before checking out.";
@@ -464,6 +465,14 @@ function setupAssistant() {
     try {
       const response = await post("/api/chat", { message });
       const data = await response.json().catch(() => ({}));
+      if (response.status === 401) {
+        waiting.textContent = "Your session expired. ";
+        const link = document.createElement("a");
+        link.href = "/login";
+        link.textContent = "Sign in again";
+        waiting.append(link);
+        return;
+      }
       waiting.textContent = response.ok ? data.reply : (data.detail || "Something went wrong. Please try again.");
       if (response.ok && data.tools && data.tools.length) {
         const note = document.createElement("span");
