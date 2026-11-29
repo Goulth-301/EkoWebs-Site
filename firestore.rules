@@ -31,6 +31,9 @@ service cloud.firestore {
     match /ledger/{entryId} { allow read, write: if false; }
     match /config/{docId}   { allow read, write: if false; }
 
+    // FAQ knowledge base for EkoAgent: read by our backend only.
+    match /faq/{faqId} { allow read, write: if false; }
+
     // users, agentLogs: closed until we design them.
   }
 }

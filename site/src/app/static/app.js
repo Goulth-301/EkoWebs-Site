@@ -431,9 +431,64 @@ function setupContact() {
 }
 
 updateBagCount();
+function setupAssistant() {
+  const form = document.querySelector("#chat-form");
+  if (!form) return;
+  const log = document.querySelector("#chat-log");
+  const input = document.querySelector("#chat-input");
+  const send = document.querySelector("#chat-send");
+  const reset = document.querySelector("#chat-reset");
+  const csrf = form.dataset.csrf || "";
+  const add = (who, text) => {
+    const bubble = document.createElement("p");
+    bubble.className = `chat-bubble chat-${who}`;
+    bubble.textContent = text;
+    log.append(bubble);
+    log.scrollTop = log.scrollHeight;
+    return bubble;
+  };
+  const post = (url, body) => fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+    body: JSON.stringify(body),
+  });
+  add("bot", "Hi, I'm EkoAgent. Ask me about phones, the shop or your orders.");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    input.value = "";
+    add("user", message);
+    const waiting = add("bot", "Thinking…");
+    send.disabled = true;
+    try {
+      const response = await post("/api/chat", { message });
+      const data = await response.json().catch(() => ({}));
+      waiting.textContent = response.ok ? data.reply : (data.detail || "Something went wrong. Please try again.");
+      if (response.ok && data.tools && data.tools.length) {
+        const note = document.createElement("span");
+        note.className = "chat-tools";
+        note.textContent = ` (looked up: ${[...new Set(data.tools)].join(", ")})`;
+        waiting.append(note);
+      }
+    } catch {
+      waiting.textContent = "I could not reach the server. Please try again.";
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  });
+  reset?.addEventListener("click", async () => {
+    await post("/api/chat/reset", {}).catch(() => {});
+    log.replaceChildren();
+    add("bot", "Conversation cleared. What would you like to know?");
+  });
+}
+
 setupHome();
 setupShop();
 setupProductDetail();
 setupBag();
 setupCheckout();
 setupContact();
+setupAssistant();

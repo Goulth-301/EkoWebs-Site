@@ -17,6 +17,7 @@
         <a href="/shop" {% if active_page == 'shop' %}aria-current="page"{% endif %}>Shop</a>
         <a href="/approach" {% if active_page == 'approach' %}aria-current="page"{% endif %}>About</a>
         <a href="/contact" {% if active_page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+        <a href="/assistant" {% if active_page == 'assistant' %}aria-current="page"{% endif %}>EkoAgent</a>
         {% if request.state.user %}
           {% if request.state.user.role == 'admin' %}<a href="/admin" {% if active_page == 'admin' %}aria-current="page"{% endif %}>Admin</a>{% endif %}
           <a href="/account" {% if active_page == 'account' %}aria-current="page"{% endif %}>Account</a>
