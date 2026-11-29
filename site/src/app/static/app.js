@@ -377,17 +377,43 @@ async function setupCheckout() {
     }
     if (totalNode) totalNode.textContent = moneyFromCents(total);
     if (placeButton) placeButton.disabled = total === 0;
-    placeButton?.addEventListener("click", () => {
-      bag = {};
-      saveBag();
-      container.replaceChildren();
-      if (confirmation) {
-        confirmation.textContent = "Demo checkout finished. Your browser bag has been cleared; no order or payment was sent.";
+    placeButton?.addEventListener("click", async () => {
+      placeButton.disabled = true;
+      const items = Object.entries(bag).map(([sku, qty]) => ({ sku, qty }));
+      const show = (text, link) => {
+        if (!confirmation) return;
+        confirmation.textContent = text;
+        if (link) {
+          const anchor = document.createElement("a");
+          anchor.href = link;
+          anchor.textContent = " View your order";
+          confirmation.append(anchor);
+        }
         confirmation.hidden = false;
+      };
+      try {
+        const response = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": placeButton.dataset.csrf || "" },
+          body: JSON.stringify({ items }),
+        });
+        if (response.status === 401) { window.location.href = "/login"; return; }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          show(data.detail || "The order could not be placed. Please try again.");
+          placeButton.disabled = false;
+          return;
+        }
+        bag = {};
+        saveBag();
+        container.replaceChildren();
+        if (totalNode) totalNode.textContent = moneyFromCents(0);
+        show(`Order ${data.id} placed. Total ${moneyFromCents(data.totalPLN)}.`, `/orders/${data.id}`);
+      } catch {
+        show("The order could not be sent. Check your connection and try again.");
+        placeButton.disabled = false;
       }
-      if (placeButton) placeButton.disabled = true;
-      if (totalNode) totalNode.textContent = moneyFromCents(0);
-    }, { once: true });
+    });
   } catch {
     container.textContent = "Checkout could not load. Refresh the page to try again.";
     if (placeButton) placeButton.disabled = true;
