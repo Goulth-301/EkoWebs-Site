@@ -1,13 +1,73 @@
 {% extends "base.html" %}
-{% block title %}Demo checkout — Ecommerce Hub{% endblock %}
+{% block title %}Checkout — Ecommerce Hub{% endblock %}
 {% block content %}
-  <section class="page-intro compact-intro" aria-labelledby="checkout-title"><p class="eyebrow">Review your bag</p><h1 id="checkout-title">Checkout</h1><p>No payment or address is collected. Your order is saved to your account.</p></section>
-  <section class="checkout-layout">
-    <div class="checkout-card"><p class="eyebrow">Order summary</p><div id="checkout-items" class="checkout-items" aria-live="polite"></div><div class="summary-total"><span>Total</span><strong id="checkout-total">0,00 zł</strong></div>
-      <button class="button button-primary" id="place-demo-order" type="button" data-csrf="{{ csrf_token }}">Place order <span aria-hidden="true">→</span></button>
-      <p class="demo-disclaimer">Student project: no real payment is taken and nothing is shipped. Prices are checked on our server when you place the order.</p>
-      <div class="order-confirmation" id="order-confirmation" role="status" aria-live="polite" hidden></div>
+  <div id="checkout-view">
+    <section class="page-intro compact-intro" aria-labelledby="checkout-title"><p class="eyebrow">Secure checkout</p><h1 id="checkout-title">Confirm and pay.</h1><p>Check your phones, enter a card and confirm. You are charged in Polish złoty.</p></section>
+    <section class="pay-layout">
+      <div class="pay-items">
+        <p class="eyebrow">Your phones</p>
+        <div id="checkout-items" class="pay-item-list" aria-live="polite"></div>
+        <div class="pay-totals">
+          <div class="summary-line"><span>Subtotal</span><span id="checkout-subtotal">0,00 zł</span></div>
+          <div class="summary-line"><span>Delivery</span><span>Free</span></div>
+          <div class="summary-total"><span>Total to pay</span><strong id="checkout-total">0,00 zł</strong></div>
+        </div>
+      </div>
+
+      <form class="pay-card" id="payment-form" novalidate>
+        <div class="pay-card-head">
+          <p class="eyebrow">Card payment</p>
+          <span class="secure-badge"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Secure</span>
+        </div>
+        <div class="field"><label for="card-number">Card number</label><input id="card-number" name="card-number" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="4111 1111 1111 1111" required></div>
+        <div class="field-row">
+          <div class="field"><label for="card-month">Month</label><input id="card-month" name="card-month" inputmode="numeric" autocomplete="cc-exp-month" maxlength="2" placeholder="MM" required></div>
+          <div class="field"><label for="card-year">Year</label><input id="card-year" name="card-year" inputmode="numeric" autocomplete="cc-exp-year" maxlength="4" placeholder="YYYY" required></div>
+          <div class="field"><label for="card-cvv">CVV</label><input id="card-cvv" name="card-cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" required></div>
+        </div>
+        <button class="button button-primary pay-button" id="pay-button" type="submit" data-csrf="{{ csrf_token }}" disabled>Pay <span id="pay-amount">0,00 zł</span> <span aria-hidden="true">→</span></button>
+        <p class="payment-message" id="payment-message" role="alert" hidden></p>
+        <p class="demo-disclaimer">Your card number and CVV are used only to decide this payment. We keep only a masked number, like 411111******1111.</p>
+        <div class="test-cards">
+          <strong>Demo test cards</strong>
+          <span>4111 1111 1111 1111 → approved</span>
+          <span>4000 0000 0000 0002 → declined, insufficient funds</span>
+          <span>Any past expiry date → declined, expired card</span>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <section class="result-panel" id="payment-approved" aria-labelledby="approved-title" hidden>
+    <span class="result-icon result-icon-approved"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+    <p class="eyebrow">Payment approved</p>
+    <h1 id="approved-title">Thank you. Your order is paid.</h1>
+    <p class="result-lead">Keep the authorization code as your payment reference.</p>
+    <div class="result-grid">
+      <div><span>Order number</span><strong id="approved-order"></strong></div>
+      <div><span>Authorization code</span><strong id="approved-auth"></strong></div>
+      <div><span>Card</span><strong id="approved-card"></strong></div>
+      <div><span>Amount paid</span><strong id="approved-amount"></strong></div>
     </div>
-    <aside class="checkout-aside"><p class="eyebrow">Secure orders</p><h2>Your order is protected.</h2><p>Only item codes and quantities leave your browser. We save the order under your account, with no personal details, and record it in a tamper-evident ledger.</p><a class="text-link" href="/privacy">Read the privacy note <span aria-hidden="true">→</span></a></aside>
+    <div class="result-actions">
+      <a class="button button-primary" id="approved-order-link" href="/orders">View your order <span aria-hidden="true">→</span></a>
+      <a class="button button-outline" href="/shop">Continue shopping</a>
+    </div>
+  </section>
+
+  <section class="result-panel" id="payment-declined" aria-labelledby="declined-title" hidden>
+    <span class="result-icon result-icon-declined"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6"></path><path d="M12 17h.01"></path></svg></span>
+    <p class="eyebrow eyebrow-declined">Payment declined</p>
+    <h1 id="declined-title">Your card was not charged.</h1>
+    <p class="result-lead">Your order is saved. You can try again with another card.</p>
+    <div class="result-reason"><strong id="declined-reason"></strong><span id="declined-code"></span></div>
+    <div class="result-grid">
+      <div><span>Card</span><strong id="declined-card"></strong></div>
+      <div><span>Amount</span><strong id="declined-amount"></strong></div>
+    </div>
+    <div class="result-actions">
+      <button class="button button-primary" id="retry-payment" type="button">Try another card <span aria-hidden="true">→</span></button>
+      <a class="button button-outline" href="/orders">See my orders</a>
+    </div>
   </section>
 {% endblock %}

@@ -1,11 +1,12 @@
 """Payments API: simulated card payments with tamper-evident logs (ISO 8583 style)."""
 
 import logging
+import os
 import secrets
 import uuid
 from datetime import datetime, timezone
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
@@ -18,7 +19,7 @@ logger = logging.getLogger("payments-api")
 app = FastAPI(
     title="Payments API",
     description="Simulated card payment service for the Ecommerce Hub WSB project.",
-    version="0.3.0",
+    version="0.4.0",
 )
 
 MESSAGES = {"00": "Approved", "51": "Insufficient funds", "54": "Expired card"}
@@ -32,6 +33,18 @@ def new_auth_code() -> str:
 def get_log_store():
     """The real log store (Firestore). The tests replace it with MemoryLogStore."""
     return FirestoreLogStore()
+
+
+def require_api_key(x_api_key: str = Header(default="")) -> None:
+    """Only our own store may call this service.
+
+    The store sends the shared key in the X-Api-Key header. The key lives in the
+    PAYMENTS_API_KEY environment variable of BOTH services, never in the code.
+    No key configured = nobody gets in (fail closed).
+    """
+    expected = os.environ.get("PAYMENTS_API_KEY", "")
+    if not expected or not secrets.compare_digest(x_api_key, expected):
+        raise HTTPException(status_code=401, detail="Unauthorized")
 
 
 @app.exception_handler(RequestValidationError)
@@ -55,13 +68,22 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.post("/payments", response_model=PaymentResponse)
+@app.post("/payments", response_model=PaymentResponse, dependencies=[Depends(require_api_key)])
 def create_payment(payment: PaymentRequest, log_store=Depends(get_log_store)) -> PaymentResponse:
     """Decide a simulated card payment and save it in the transaction log.
 
     The full card number and CVV are only used here to decide.
     They are never returned, saved, or logged.
     """
+    # An order can be paid only once.
+    try:
+        already_paid = log_store.has_approved(payment.orderId)
+    except Exception:
+        logger.exception("Could not read the transaction log")
+        raise HTTPException(status_code=503, detail="Payment service temporarily unavailable")
+    if already_paid:
+        raise HTTPException(status_code=409, detail="This order is already paid")
+
     now = datetime.now(timezone.utc)
     code = decide(payment, now.date())
     approved = code == APPROVED

@@ -3,10 +3,13 @@
 FirestoreLogStore  the real one: collection "transactions" in Firestore.
 MemoryLogStore     a fake one for tests: a Python list, no internet needed.
 
-Both have the same method: save(order_id, response) -> TransactionLog
+Both have the same methods:
+    save(order_id, response) -> TransactionLog
+    has_approved(order_id) -> bool   (is this order already paid?)
 """
 
 from google.cloud import firestore
+from google.cloud.firestore_v1.base_query import FieldFilter
 
 from app.firebase_app import get_db
 from app.models import PaymentResponse, TransactionLog
@@ -30,6 +33,13 @@ class MemoryLogStore:
         self.entries.append(entry)
         return entry
 
+    def has_approved(self, order_id: str) -> bool:
+        """True if this order already has an approved payment."""
+        for entry in self.entries:
+            if entry.orderId == order_id and entry.responseCode == "00":
+                return True
+        return False
+
 
 class FirestoreLogStore:
     """Real log store. Saves each entry in the "transactions" collection."""
@@ -38,6 +48,15 @@ class FirestoreLogStore:
         db = get_db()
         transaction = db.transaction()
         return _save_in_transaction(transaction, db, order_id, response)
+
+    def has_approved(self, order_id: str) -> bool:
+        """True if this order already has an approved payment."""
+        db = get_db()
+        query = db.collection("transactions").where(filter=FieldFilter("orderId", "==", order_id))
+        for snapshot in query.stream():
+            if snapshot.get("responseCode") == "00":
+                return True
+        return False
 
 
 @firestore.transactional

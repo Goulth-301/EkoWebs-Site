@@ -28,8 +28,9 @@ CURRENCY_NUMERIC: dict[str, str] = {"PLN": "985"}
 # Between 0.01 and 100,000.00
 Amount = Annotated[int, Field(gt=0, le=10_000_000)]
 
-# Order ids created by the store, e.g. "ORD-7F3K9Q2A"
-OrderId = Annotated[str, Field(pattern=r"^ORD-[A-Z0-9]{6,20}$")]
+# Order ids created by the store: 16 hex characters, e.g. "a3f09c1b2d4e5f67"
+# (the format of site/src/app/orders.py). "ORD-..." ids are still accepted for tests.
+OrderId = Annotated[str, Field(pattern=r"^([0-9a-f]{16}|ORD-[A-Z0-9]{6,20})$")]
 
 
 class Strict(BaseModel):
