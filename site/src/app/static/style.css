@@ -300,3 +300,7 @@ h1, h2, h3, p { margin-top: 0; }
 .agent-fab:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .agent-fab img { width: 32px; height: 32px; object-fit: contain; }
 @media (prefers-reduced-motion: reduce) { .agent-fab { transition: none; } }
+
+/* Order status forms */
+.status-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
+.status-form select { height: 40px; padding: 0 10px; border: 1px solid #d6ded8; border-radius: 7px; font: inherit; }

@@ -6,7 +6,7 @@
     <div class="checkout-card">
       {% if orders %}
         {% for order in orders %}
-          <div class="checkout-item"><span><a class="text-link" href="/orders/{{ order.id }}">Order {{ order.id }}</a> · {{ order.createdAt | nicedate }} · {{ order.status }}</span><strong>{{ order.totalPLN | money }}</strong></div>
+          <div class="checkout-item"><span><a class="text-link" href="/orders/{{ order.id }}">Order {{ order.id }}</a> · {{ order.createdAt | nicedate }} · {{ order.status | capitalize }}</span><strong>{{ order.totalPLN | money }}</strong></div>
         {% endfor %}
       {% else %}
         <p>You have no orders yet. <a class="text-link" href="/shop">Browse the shop</a>.</p>
