@@ -117,7 +117,7 @@ class TransactionLog(Strict):
     panMasked: str = Field(pattern=r"^[0-9]{6}\*{3,9}[0-9]{4}$")  # field 2, masked
     processingCode: Literal["000000"]  # field 3: purchase
     amount: Amount  # field 4
-    currency: Literal["985"]  # field 49: PLN or USD
+    currency: Literal["985"]  # field 49: ISO 4217 numeric code for PLN
     responseCode: str = Field(pattern=r"^[0-9A-Z]{2}$")  # field 39
     authCode: str | None = Field(default=None, pattern=r"^[0-9A-Z]{6}$")  # field 38
     orderId: OrderId

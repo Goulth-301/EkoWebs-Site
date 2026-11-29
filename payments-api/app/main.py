@@ -1,30 +1,37 @@
 """Payments API: simulated card payments with tamper-evident logs (ISO 8583 style)."""
 
+import logging
 import secrets
-import string
 import uuid
 from datetime import datetime, timezone
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.log_store import FirestoreLogStore
 from app.models import PaymentRequest, PaymentResponse
 from app.simulator import APPROVED, decide
+
+logger = logging.getLogger("payments-api")
 
 app = FastAPI(
     title="Payments API",
     description="Simulated card payment service for the Ecommerce Hub WSB project.",
-    version="0.2.0",
+    version="0.3.0",
 )
 
 MESSAGES = {"00": "Approved", "51": "Insufficient funds", "54": "Expired card"}
-AUTH_CODE_CHARS = string.ascii_uppercase + string.digits
 
 
 def new_auth_code() -> str:
-    """Six-character authorization code (ISO 8583 field 38), e.g. "Q5XIBS"."""
-    return "".join(secrets.choice(AUTH_CODE_CHARS) for _ in range(6))
+    """Six-character authorization code (ISO 8583 field 38), e.g. "6DF92B"."""
+    return secrets.token_hex(3).upper()  # 3 random bytes = 6 characters
+
+
+def get_log_store():
+    """The real log store (Firestore). The tests replace it with MemoryLogStore."""
+    return FirestoreLogStore()
 
 
 @app.exception_handler(RequestValidationError)
@@ -35,10 +42,10 @@ async def safe_validation_error(request: Request, exc: RequestValidationError) -
     Here that value could be a card number or a CVV, so we only return
     which field failed and why.
     """
-    errors = [
-        {"field": ".".join(str(part) for part in error["loc"][1:]), "message": error["msg"]}
-        for error in exc.errors()
-    ]
+    errors = []
+    for error in exc.errors():
+        field = str(error["loc"][-1])  # the last part is the field name, e.g. "cardNumber"
+        errors.append({"field": field, "message": error["msg"]})
     return JSONResponse(status_code=422, content={"detail": errors})
 
 
@@ -49,8 +56,8 @@ def health() -> dict[str, str]:
 
 
 @app.post("/payments", response_model=PaymentResponse)
-def create_payment(payment: PaymentRequest) -> PaymentResponse:
-    """Decide a simulated card payment.
+def create_payment(payment: PaymentRequest, log_store=Depends(get_log_store)) -> PaymentResponse:
+    """Decide a simulated card payment and save it in the transaction log.
 
     The full card number and CVV are only used here to decide.
     They are never returned, saved, or logged.
@@ -58,7 +65,7 @@ def create_payment(payment: PaymentRequest) -> PaymentResponse:
     now = datetime.now(timezone.utc)
     code = decide(payment, now.date())
     approved = code == APPROVED
-    return PaymentResponse(
+    response = PaymentResponse(
         transactionId=str(uuid.uuid4()),
         approved=approved,
         responseCode=code,
@@ -69,3 +76,12 @@ def create_payment(payment: PaymentRequest) -> PaymentResponse:
         currency=payment.currency,
         transmittedAt=now,
     )
+
+    # No log, no payment: if we cannot record it, we do not confirm it.
+    try:
+        log_store.save(payment.orderId, response)
+    except Exception:
+        logger.exception("Could not save the transaction log")
+        raise HTTPException(status_code=503, detail="Payment service temporarily unavailable")
+
+    return response
