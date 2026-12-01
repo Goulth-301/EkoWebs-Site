@@ -6,13 +6,14 @@
     <meta name="theme-color" content="#f5f5f2">
     <meta name="description" content="{% block meta_description %}Compare smartphones, storage, colors, and prices in the Eko-Webs demo shop.{% endblock %}">
     <title>{% block title %}Eko-Webs — Smartphones{% endblock %}</title>
+    <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/static/style.css">
     <script src="/static/app.js" defer></script>
   </head>
   <body class="{% block body_class %}{% endblock %}">
     <div class="announcement">Smartphones for work and everyday life <span aria-hidden="true">·</span> Student demo shop, no real payments</div>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Eko-Webs home"><span class="wordmark-mark">EW</span> eko<span class="wordmark-light">webs</span></a>
+      <a class="wordmark" href="/" aria-label="Eko-Webs home"><span class="wordmark-mark"><img src="/static/logo.svg" alt="" width="30" height="30"></span> eko<span class="wordmark-light">webs</span></a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="/shop" {% if active_page == 'shop' %}aria-current="page"{% endif %}>Shop</a>
         <a href="/approach" {% if active_page == 'approach' %}aria-current="page"{% endif %}>About</a>
