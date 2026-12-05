@@ -3,10 +3,12 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi.responses import JSONResponse
 from starlette.middleware.base import RequestResponseEndpoint
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from src.app import account, auth, chat_routes, order_routes, payment_routes
 from src.app.catalog import PHOTO_DIRECTORY, PRODUCTS, Product, find_product, search_products
@@ -38,6 +40,31 @@ SECURITY_HEADERS = {
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
 }
+
+
+ERROR_TEXT = {
+    404: ("Page not found", "That page doesn't exist, or it has moved. Let's get you back to the phones."),
+    405: ("That doesn't work here", "This page can't be used that way."),
+}
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_error(request: Request, exc: StarletteHTTPException) -> Response:
+    """Browsers get a friendly page; scripts and /api/ calls keep the short JSON answer.
+
+    The text is fixed: it never repeats the address or any internal detail.
+    """
+    wants_page = (request.method == "GET" and not request.url.path.startswith("/api/")
+                  and "text/html" in request.headers.get("accept", ""))
+    if not wants_page:
+        return JSONResponse({"detail": exc.detail}, status_code=exc.status_code, headers=exc.headers)
+    title, message = ERROR_TEXT.get(exc.status_code, ("Something went wrong", "Please try again in a moment."))
+    response = TEMPLATES.TemplateResponse(
+        request=request, name="error.html", status_code=exc.status_code,
+        context={"active_page": "error", "code": exc.status_code, "title": title, "message": message},
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 # Order matters: the last middleware added runs first. Headers must wrap the login check

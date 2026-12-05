@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Eko-Webs — Find your next phone{% endblock %}
+{% block title %}Eko-Webs — Phones, without the sales pitch{% endblock %}
 {% block content %}
   <section class="hero-shop" aria-labelledby="hero-title">
     <div class="hero-shop-copy">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> Eko-Webs · Smartphone store</p>
-      <h1 id="hero-title">A better phone<br>starts with <em>the right fit.</em></h1>
-      <p>Compare real catalog photos, storage options, colors, and prices. Find a model that works for you without digging through spec sheets.</p>
-      <div class="hero-actions"><a class="button button-primary" href="/shop">Explore smartphones <span aria-hidden="true">→</span></a><span class="hero-note">26 models · multiple configurations</span></div>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Eko-Webs · Made by students</p>
+      <h1 id="hero-title">Phones, without<br>the <em>sales pitch.</em></h1>
+      <p>We built this shop to make picking a phone less annoying. Real photos, prices in zloty, every color and storage size. Stuck? Ask EkoAgent.</p>
+      <div class="hero-actions"><a class="button button-primary" href="/shop">Show me phones <span aria-hidden="true">→</span></a><span class="hero-note">26 phones, no spam</span></div>
     </div>
     <a class="hero-feature" href="/product/{{ featured.id }}" aria-label="View {{ featured.name }}">
       {% if featured.imageUrl %}<img src="{{ featured.imageUrl }}" alt="{{ featured.name }} smartphone" fetchpriority="high">{% endif %}
@@ -16,17 +16,17 @@
   </section>
 
   <section class="home-benefits" aria-label="Shop features">
-    <article><span class="benefit-number">01</span><div><h2>Compare clearly</h2><p>Specs, colors, and configurations in one place.</p></div></article>
-    <article><span class="benefit-number">02</span><div><h2>Choose your setup</h2><p>Pick storage and color before adding to your bag.</p></div></article>
-    <article><span class="benefit-number">03</span><div><h2>Try the flow</h2><p>The checkout uses a payment simulator with test cards, so no real money is involved.</p></div></article>
+    <article><span class="benefit-number">01</span><div><h2>Look around</h2><p>Specs, colors and storage side by side.</p></div></article>
+    <article><span class="benefit-number">02</span><div><h2>Pick your storage and color</h2><p>Decide before it goes in your bag.</p></div></article>
+    <article><span class="benefit-number">03</span><div><h2>Test the checkout</h2><p>Pay with a test card. No real money moves.</p></div></article>
   </section>
 
   <section class="shop-section home-featured" aria-labelledby="featured-title">
     <div class="shop-heading">
-      <div><p class="eyebrow">Browse the catalog</p><h2 id="featured-title">Popular smartphones</h2></div>
-      <a class="text-link" href="/shop">View all models <span aria-hidden="true">→</span></a>
+      <div><p class="eyebrow">The shelf</p><h2 id="featured-title">Popular right now</h2></div>
+      <a class="text-link" href="/shop">See all phones <span aria-hidden="true">→</span></a>
     </div>
     <div class="product-grid" id="home-featured" data-product-limit="4" aria-live="polite"></div>
-    <p class="empty-state" id="home-error" hidden>The catalog could not load. Refresh to try again.</p>
+    <p class="empty-state" id="home-error" hidden>The phones didn't load. Refresh and try again.</p>
   </section>
 {% endblock %}

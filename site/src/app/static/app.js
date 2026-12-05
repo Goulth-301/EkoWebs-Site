@@ -81,7 +81,7 @@ function addToBag(variant, feedbackNode = null) {
   }
   bag[variant.sku] = current + 1;
   saveBag();
-  if (feedbackNode) feedbackNode.textContent = "Added to your bag. Checkout is a demo and will not submit an order.";
+  if (feedbackNode) feedbackNode.textContent = "Added to your bag.";
   return true;
 }
 
@@ -556,7 +556,7 @@ function setupAssistant() {
     headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
     body: JSON.stringify(body),
   });
-  add("bot", "Hi, I'm EkoAgent. Ask me about phones, the shop or your orders.");
+  add("bot", "Hi, I'm EkoAgent. Ask me about phones, how the shop works or where your order is.");
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const message = input.value.trim();

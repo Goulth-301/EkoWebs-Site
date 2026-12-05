@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Eko-Webs{% endblock %}
+{% block content %}
+  <section class="page-intro" aria-labelledby="error-title">
+    <p class="eyebrow">Error {{ code }}</p>
+    <h1 id="error-title">{{ title }}</h1>
+    <p>{{ message }}</p>
+    <p><a class="button button-primary" href="/shop">Show me phones <span aria-hidden="true">→</span></a> <a class="button button-outline" href="/">Home</a></p>
+  </section>
+{% endblock %}
