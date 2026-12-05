@@ -345,12 +345,94 @@ async function setupBag() {
   }
 }
 
+function makePayRow(product, variant, quantity) {
+  const row = document.createElement("article");
+  row.className = "pay-item";
+  const photo = productPhoto(product, "pay-item-photo");
+  const details = document.createElement("div");
+  details.className = "pay-item-detail";
+  const brand = document.createElement("p");
+  brand.className = "pay-item-brand";
+  brand.textContent = product.brand;
+  const name = document.createElement("p");
+  name.className = "pay-item-name";
+  name.textContent = product.name;
+  const config = document.createElement("p");
+  config.className = "pay-item-config";
+  config.textContent = `${configurationLabel(variant)} · Qty ${quantity}`;
+  details.append(brand, name, config);
+  const price = document.createElement("strong");
+  price.className = "pay-item-price";
+  price.textContent = moneyFromCents(variant.pricePLN * quantity);
+  row.append(photo, details, price);
+  return row;
+}
+
+async function postJson(url, body, csrfToken) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken || "" },
+    body: JSON.stringify(body),
+  });
+  if (response.status === 401) {
+    window.location.href = "/login";
+    return null;
+  }
+  const data = await response.json().catch(() => ({}));
+  return { ok: response.ok, status: response.status, data };
+}
+
+function readCardForm() {
+  const value = (id) => (document.querySelector(id)?.value || "").trim();
+  const card = {
+    cardNumber: value("#card-number"),
+    expiryMonth: Number.parseInt(value("#card-month"), 10),
+    expiryYear: Number.parseInt(value("#card-year"), 10),
+    cvv: value("#card-cvv"),
+  };
+  const digits = card.cardNumber.replaceAll(" ", "");
+  if (!/^[0-9]{13,19}$/.test(digits)) return { error: "Enter a card number with 13 to 19 digits." };
+  if (!(card.expiryMonth >= 1 && card.expiryMonth <= 12)) return { error: "Enter the expiry month as a number from 1 to 12." };
+  if (!(card.expiryYear >= 2000 && card.expiryYear <= 2099)) return { error: "Enter the expiry year with four digits, for example 2030." };
+  if (!/^[0-9]{3,4}$/.test(card.cvv)) return { error: "Enter the 3 or 4 digit CVV." };
+  return { card };
+}
+
+function clearCardForm() {
+  for (const id of ["#card-number", "#card-month", "#card-year", "#card-cvv"]) {
+    const input = document.querySelector(id);
+    if (input) input.value = "";
+  }
+}
+
+function setText(id, text) {
+  const node = document.querySelector(id);
+  if (node) node.textContent = text;
+}
+
 async function setupCheckout() {
   const container = document.querySelector("#checkout-items");
   if (!container) return;
-  const totalNode = document.querySelector("#checkout-total");
-  const placeButton = document.querySelector("#place-demo-order");
-  const confirmation = document.querySelector("#order-confirmation");
+  const form = document.querySelector("#payment-form");
+  const payButton = document.querySelector("#pay-button");
+  const message = document.querySelector("#payment-message");
+  const checkoutView = document.querySelector("#checkout-view");
+  const approvedPanel = document.querySelector("#payment-approved");
+  const declinedPanel = document.querySelector("#payment-declined");
+  let orderId = null; // created once; a declined order can be paid again with another card
+
+  const showMessage = (text) => {
+    if (!message) return;
+    message.textContent = text;
+    message.hidden = !text;
+  };
+  const showView = (view) => {
+    if (checkoutView) checkoutView.hidden = view !== "checkout";
+    if (approvedPanel) approvedPanel.hidden = view !== "approved";
+    if (declinedPanel) declinedPanel.hidden = view !== "declined";
+    window.scrollTo({ top: 0 });
+  };
+
   try {
     const products = await getCatalog();
     normalizeBag(products);
@@ -361,64 +443,85 @@ async function setupCheckout() {
       const entry = variants.get(sku);
       if (!entry) continue;
       total += entry.variant.pricePLN * quantity;
-      const row = document.createElement("div");
-      row.className = "checkout-item";
-      const description = document.createElement("span");
-      description.textContent = `${entry.product.name} · ${configurationLabel(entry.variant)} × ${quantity}`;
-      const price = document.createElement("strong");
-      price.textContent = moneyFromCents(entry.variant.pricePLN * quantity);
-      row.append(description, price);
-      container.append(row);
+      container.append(makePayRow(entry.product, entry.variant, quantity));
     }
     if (!container.childElementCount) container.textContent = "Your bag is empty. Add a phone from the shop first.";
     if (container.childElementCount === 0) {
       const note = document.createElement("p");
+      note.className = "pay-empty";
       note.textContent = "Your bag is empty. Add a phone before checking out.";
       container.append(note);
     }
-    if (totalNode) totalNode.textContent = moneyFromCents(total);
-    if (placeButton) placeButton.disabled = total === 0;
-    placeButton?.addEventListener("click", async () => {
-      placeButton.disabled = true;
-      const items = Object.entries(bag).map(([sku, qty]) => ({ sku, qty }));
-      const show = (text, link) => {
-        if (!confirmation) return;
-        confirmation.textContent = text;
-        if (link) {
-          const anchor = document.createElement("a");
-          anchor.href = link;
-          anchor.textContent = " View your order";
-          confirmation.append(anchor);
-        }
-        confirmation.hidden = false;
-      };
-      try {
-        const response = await fetch("/api/orders", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-CSRF-Token": placeButton.dataset.csrf || "" },
-          body: JSON.stringify({ items }),
-        });
-        if (response.status === 401) { window.location.href = "/login"; return; }
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          show(data.detail || "The order could not be placed. Please try again.");
-          placeButton.disabled = false;
-          return;
-        }
-        bag = {};
-        saveBag();
-        container.replaceChildren();
-        if (totalNode) totalNode.textContent = moneyFromCents(0);
-        show(`Order ${data.id} placed. Total ${moneyFromCents(data.totalPLN)}.`, `/orders/${data.id}`);
-      } catch {
-        show("The order could not be sent. Check your connection and try again.");
-        placeButton.disabled = false;
-      }
-    });
+    setText("#checkout-subtotal", moneyFromCents(total));
+    setText("#checkout-total", moneyFromCents(total));
+    setText("#pay-amount", moneyFromCents(total));
+    if (payButton) payButton.disabled = total === 0;
   } catch {
     container.textContent = "Checkout could not load. Refresh the page to try again.";
-    if (placeButton) placeButton.disabled = true;
+    if (payButton) payButton.disabled = true;
+    return;
   }
+
+  document.querySelector("#retry-payment")?.addEventListener("click", () => {
+    showMessage("");
+    showView("checkout");
+    document.querySelector("#card-number")?.focus();
+  });
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const { card, error } = readCardForm();
+    if (error) {
+      showMessage(error);
+      return;
+    }
+    showMessage("");
+    payButton.disabled = true;
+    const csrfToken = payButton.dataset.csrf;
+    try {
+      // 1. Create the order once (Juan's endpoint). The server checks the prices.
+      if (!orderId) {
+        const items = Object.entries(bag).map(([sku, qty]) => ({ sku, qty }));
+        const placed = await postJson("/api/orders", { items }, csrfToken);
+        if (!placed) return;
+        if (!placed.ok) {
+          showMessage(placed.data.detail || "The order could not be placed. Please try again.");
+          return;
+        }
+        orderId = placed.data.id;
+        bag = {}; // the order is saved, so the bag is no longer needed
+        saveBag();
+      }
+
+      // 2. Pay the order. The amount comes from the saved order on the server.
+      const paid = await postJson(`/api/orders/${encodeURIComponent(orderId)}/pay`, card, csrfToken);
+      if (!paid) return;
+      if (!paid.ok) {
+        showMessage(paid.data.detail || "The payment could not be processed. Please try again.");
+        return;
+      }
+      const result = paid.data;
+      if (result.approved) {
+        setText("#approved-order", orderId);
+        setText("#approved-auth", result.authCode || "");
+        setText("#approved-card", result.panMasked || "");
+        setText("#approved-amount", moneyFromCents(result.amount || 0));
+        document.querySelector("#approved-order-link")?.setAttribute("href", `/orders/${encodeURIComponent(orderId)}`);
+        showView("approved");
+      } else {
+        setText("#declined-reason", result.message || "Payment declined");
+        setText("#declined-code", `Response code ${result.responseCode || "-"}`);
+        setText("#declined-card", result.panMasked || "");
+        setText("#declined-amount", moneyFromCents(result.amount || 0));
+        showView("declined");
+      }
+    } catch {
+      showMessage("The payment could not be sent. Check your connection and try again.");
+    } finally {
+      clearCardForm(); // never leave card details on the page
+      if (payButton) payButton.disabled = false;
+    }
+  });
 }
 
 function setupContact() {
