@@ -8,6 +8,7 @@ import json
 import os
 import urllib.error
 import urllib.request
+from urllib.parse import urlparse
 
 TIMEOUT_SECONDS = 30
 
@@ -31,8 +32,11 @@ def charge(order_id: str, amount: int, card: dict) -> tuple[int, dict]:
         "expiryYear": card["expiryYear"],
         "cvv": card["cvv"],
     }
+    url = api_url() + "/payments"
+    if urlparse(url).scheme not in ("http", "https"):  # never file:// or other schemes
+        raise PaymentUnavailable("BadUrl")
     request = urllib.request.Request(
-        api_url() + "/payments",
+        url,
         data=json.dumps(body).encode("utf-8"),
         method="POST",
         headers={
@@ -41,7 +45,7 @@ def charge(order_id: str, amount: int, card: dict) -> tuple[int, dict]:
         },
     )
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:  # nosec B310 - scheme checked above
             return response.status, json.loads(response.read())
     except urllib.error.HTTPError as error:  # payments-api answered with 4xx/5xx
         try:

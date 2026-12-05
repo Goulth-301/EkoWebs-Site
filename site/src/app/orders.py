@@ -24,6 +24,7 @@ TRANSITIONS = {
     "delivered": set(),
     "cancelled": set(),
 }
+PAYMENT_ROLE = "payment"  # internal actor: only the payment flow uses it. Sessions can never have it (auth.ROLES).
 ORDER_LIMIT_PER_USER = auth.RateLimiter(limit=10, window_seconds=3600)
 
 
@@ -106,7 +107,10 @@ def check_transition(order: dict, new_status: str, actor: "auth.User") -> None:
     current = order["status"]
     if new_status not in TRANSITIONS.get(current, set()):
         raise OrderError(409, f"An order that is {current} cannot become {new_status}.")
-    if actor.role != "admin":
+    if actor.role == PAYMENT_ROLE:
+        if new_status != "paid":  # an approved payment can only mark the order paid
+            raise OrderError(403, "Only the shop can change this status.")
+    elif actor.role != "admin":
         if new_status != "cancelled":
             raise OrderError(403, "Only the shop can change this status.")
         if current != "placed":
@@ -284,6 +288,11 @@ def change_status(actor: "auth.User", order_id: str, new_status: str) -> dict:
     updated, entry = repo().transition(order_id, new_status, actor, secret, now_iso())
     auth.log.info("LEDGER appended seq=%s hash=%s", entry["seq"], entry["hash"])
     return updated
+
+
+def mark_paid(uid: str, order_id: str) -> dict:
+    """Record an approved payment: placed -> paid, with a ledger entry like any other change."""
+    return change_status(auth.User(uid=uid, email="", role=PAYMENT_ROLE), order_id, "paid")
 
 
 def verify_ledger() -> dict:

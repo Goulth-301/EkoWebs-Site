@@ -8,6 +8,7 @@
 import re
 
 from fastapi import APIRouter, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 
 from src.app import auth, orders, payments
@@ -57,13 +58,17 @@ async def pay_order(request: Request, order_id: str):
             auth.log_event("payment", "denied", request, email=user.email, uid=user.uid)
         return error(404, "Order not found")
 
+    if order["status"] != "placed":  # never charge a cancelled or already paid order
+        return error(409, f"This order is {order['status']} and cannot be paid.")
+
     card = read_card(await read_json(request))
     if card is None:
         return error(422, "Please check the card details.")
 
     PAY_LIMIT_PER_USER.record(user.uid)
     try:
-        status, data = payments.charge(order["id"], order["totalPLN"], card)
+        # run in a worker thread so a slow payment does not freeze the whole site
+        status, data = await run_in_threadpool(payments.charge, order["id"], order["totalPLN"], card)
     except payments.PaymentUnavailable as exc:
         auth.log.error("SECURITY event=payment outcome=unavailable reason=%s", exc)
         return error(503, "Payments are temporarily unavailable. Please try again later.")
@@ -71,7 +76,16 @@ async def pay_order(request: Request, order_id: str):
     if status == 200:
         outcome = "approved" if data.get("approved") else "declined"
         auth.log_event("payment", outcome, request, email=user.email, uid=user.uid)
-        return JSONResponse({field: data.get(field) for field in RESULT_FIELDS})
+        result = {field: data.get(field) for field in RESULT_FIELDS}
+        if outcome == "approved":
+            try:
+                await run_in_threadpool(orders.mark_paid, user.uid, order["id"])
+                result["orderStatus"] = "paid"
+            except (orders.OrderError, orders.OrdersUnavailable) as exc:
+                # The card was charged but the order could not be updated: needs the shop's attention.
+                auth.log.error("SECURITY event=payment outcome=paid_not_recorded order=%s reason=%s",
+                               order["id"], type(exc).__name__)
+        return JSONResponse(result)
     if status == 409:
         return error(409, "This order is already paid.")
     if status == 422:
