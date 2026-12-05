@@ -1,18 +1,221 @@
 [
-  {"id": "place-order", "question": "How do I place an order?", "answer": "Add phones to your bag, open Checkout and click Place order. You need to be signed in. The order is saved under your account and you can see it in Account, then Your orders.", "tags": ["order", "buy", "checkout", "purchase", "bag"], "active": true},
-  {"id": "payment", "question": "Is the payment real? How do I pay?", "answer": "No. Ecommerce Hub is a university project: no payment is taken, no card data is collected and nothing is shipped. Placing an order only saves it to your account.", "tags": ["payment", "pay", "card", "money", "price", "real"], "active": true},
-  {"id": "delivery", "question": "How long does delivery take? Do you ship?", "answer": "Nothing is shipped because this is a student demo shop. Orders are recorded with the status placed.", "tags": ["delivery", "shipping", "ship", "arrive", "when"], "active": true},
-  {"id": "cancel-return", "question": "Can I cancel or return an order?", "answer": "Cancelling and returns are not available in the app yet. Order statuses are managed by shop admins.", "tags": ["cancel", "return", "refund", "change", "order"], "active": true},
-  {"id": "my-orders", "question": "Where can I see my orders and their status?", "answer": "Open Account and choose See your orders, or ask me for the status of your latest order. New orders start with the status placed.", "tags": ["orders", "status", "track", "history", "where"], "active": true},
-  {"id": "account", "question": "How do I create an account? What password rules apply?", "answer": "Choose Sign in, then Create account. Use your email and a password of 10 to 128 characters that is different from your email.", "tags": ["account", "register", "sign up", "password", "create"], "active": true},
-  {"id": "forgot-password", "question": "I forgot my password. How can I reset it?", "answer": "Password reset is not available in this student version yet.", "tags": ["forgot", "reset", "password", "login", "locked"], "active": true},
-  {"id": "too-many-attempts", "question": "Why does it say too many attempts when I sign in?", "answer": "To stop password guessing, sign-in is limited to 5 failed attempts per email in 5 minutes. Wait a few minutes and try again.", "tags": ["blocked", "locked", "attempts", "limit", "sign in", "login"], "active": true},
-  {"id": "data-protection", "question": "How is my data protected?", "answer": "Passwords are checked by Firebase Authentication and never stored by us. The site uses HTTPS, your session cookie cannot be read by scripts, and orders contain no names, emails or addresses.", "tags": ["security", "safe", "protected", "privacy", "data", "https", "cookie"], "active": true},
-  {"id": "ledger", "question": "What is the order ledger? Can orders be changed secretly?", "answer": "Every order is recorded in a tamper-evident ledger: a chain of keyed hashes. If someone edits or deletes an order or a ledger entry, the admin check shows exactly what was changed.", "tags": ["ledger", "tamper", "blockchain", "hash", "integrity", "chain"], "active": true},
-  {"id": "personal-data", "question": "What personal data do you collect?", "answer": "Only your email address for signing in. Orders are linked to an internal user id and contain only items, quantities and totals. No address or payment details are collected.", "tags": ["personal", "data", "email", "collect", "gdpr", "privacy"], "active": true},
-  {"id": "stock", "question": "Why can't I order a quantity? What if a phone is sold out?", "answer": "You can order 1 to 20 of one item, up to the stock we have. Sold out phones cannot be added to an order.", "tags": ["stock", "sold out", "quantity", "available", "limit"], "active": true},
-  {"id": "choose-phone", "question": "Which phone should I buy? Can you compare phones?", "answer": "Tell me your budget, preferred brand or what you need (camera, battery, 5G) and I will look through our catalog and suggest options.", "tags": ["recommend", "compare", "best", "phone", "budget", "buy", "camera"], "active": true},
-  {"id": "contact", "question": "How can I contact the shop?", "answer": "The contact form is a demo and does not send messages. Ask me here for help with the shop and your orders.", "tags": ["contact", "support", "help", "email", "message"], "active": true},
-  {"id": "about-agent", "question": "Are you an AI? What can EkoAgent do?", "answer": "Yes, I am EkoAgent, an AI assistant. I can answer shop questions, suggest phones and read your own orders. I cannot place, change or cancel orders. I can make mistakes. Please do not share personal details.", "tags": ["ai", "bot", "assistant", "agent", "ekoagent", "human", "gemini"], "active": true},
-  {"id": "currency", "question": "Which currency are prices in?", "answer": "All prices are in Polish zloty (PLN, zł).", "tags": ["currency", "pln", "zloty", "price", "usd", "euro"], "active": true}
+  {
+    "id": "place-order",
+    "question": "How do I place an order?",
+    "answer": "Add phones to your bag, open Checkout and click Place order. You need to be signed in. The order is saved under your account and you can see it in Account, then Your orders.",
+    "tags": [
+      "order",
+      "buy",
+      "checkout",
+      "purchase",
+      "bag"
+    ],
+    "active": true
+  },
+  {
+    "id": "payment",
+    "question": "Is the payment real? How do I pay?",
+    "answer": "No. Eko-Webs is a university project: no payment is taken, no card data is collected and nothing is shipped. Placing an order only saves it to your account.",
+    "tags": [
+      "payment",
+      "pay",
+      "card",
+      "money",
+      "price",
+      "real"
+    ],
+    "active": true
+  },
+  {
+    "id": "delivery",
+    "question": "How long does delivery take? Do you ship?",
+    "answer": "Nothing is shipped because this is a student demo shop. Orders are recorded with the status placed.",
+    "tags": [
+      "delivery",
+      "shipping",
+      "ship",
+      "arrive",
+      "when"
+    ],
+    "active": true
+  },
+  {
+    "id": "cancel-return",
+    "question": "Can I cancel or return an order?",
+    "answer": "You can cancel your own order while its status is placed: open the order and click Cancel this order. Once it is paid, only shop admins can change the status. Returns are not available.",
+    "tags": [
+      "cancel",
+      "return",
+      "refund",
+      "change",
+      "order"
+    ],
+    "active": true
+  },
+  {
+    "id": "my-orders",
+    "question": "Where can I see my orders and their status?",
+    "answer": "Open Account and choose See your orders, or ask me for the status of your latest order. New orders start with the status placed.",
+    "tags": [
+      "orders",
+      "status",
+      "track",
+      "history",
+      "where"
+    ],
+    "active": true
+  },
+  {
+    "id": "account",
+    "question": "How do I create an account? What password rules apply?",
+    "answer": "Choose Sign in, then Create account. Use your email and a password of 10 to 128 characters that is different from your email.",
+    "tags": [
+      "account",
+      "register",
+      "sign up",
+      "password",
+      "create"
+    ],
+    "active": true
+  },
+  {
+    "id": "forgot-password",
+    "question": "I forgot my password. How can I reset it?",
+    "answer": "Password reset is not available in this student version yet.",
+    "tags": [
+      "forgot",
+      "reset",
+      "password",
+      "login",
+      "locked"
+    ],
+    "active": true
+  },
+  {
+    "id": "too-many-attempts",
+    "question": "Why does it say too many attempts when I sign in?",
+    "answer": "To stop password guessing, sign-in is limited to 5 failed attempts per email in 5 minutes. Wait a few minutes and try again.",
+    "tags": [
+      "blocked",
+      "locked",
+      "attempts",
+      "limit",
+      "sign in",
+      "login"
+    ],
+    "active": true
+  },
+  {
+    "id": "data-protection",
+    "question": "How is my data protected?",
+    "answer": "Passwords are checked by Firebase Authentication and never stored by us. The site uses HTTPS, your session cookie cannot be read by scripts, and orders contain no names, emails or addresses.",
+    "tags": [
+      "security",
+      "safe",
+      "protected",
+      "privacy",
+      "data",
+      "https",
+      "cookie"
+    ],
+    "active": true
+  },
+  {
+    "id": "ledger",
+    "question": "What is the order ledger? Can orders be changed secretly?",
+    "answer": "Every order is recorded in a tamper-evident ledger: a chain of keyed hashes. If someone edits or deletes an order or a ledger entry, the admin check shows exactly what was changed.",
+    "tags": [
+      "ledger",
+      "tamper",
+      "blockchain",
+      "hash",
+      "integrity",
+      "chain"
+    ],
+    "active": true
+  },
+  {
+    "id": "personal-data",
+    "question": "What personal data do you collect?",
+    "answer": "Only your email address for signing in. Orders are linked to an internal user id and contain only items, quantities and totals. No address or payment details are collected.",
+    "tags": [
+      "personal",
+      "data",
+      "email",
+      "collect",
+      "gdpr",
+      "privacy"
+    ],
+    "active": true
+  },
+  {
+    "id": "stock",
+    "question": "Why can't I order a quantity? What if a phone is sold out?",
+    "answer": "You can order 1 to 20 of one item, up to the stock we have. Sold out phones cannot be added to an order.",
+    "tags": [
+      "stock",
+      "sold out",
+      "quantity",
+      "available",
+      "limit"
+    ],
+    "active": true
+  },
+  {
+    "id": "choose-phone",
+    "question": "Which phone should I buy? Can you compare phones?",
+    "answer": "Tell me your budget, preferred brand or what you need (camera, battery, 5G) and I will look through our catalog and suggest options.",
+    "tags": [
+      "recommend",
+      "compare",
+      "best",
+      "phone",
+      "budget",
+      "buy",
+      "camera"
+    ],
+    "active": true
+  },
+  {
+    "id": "contact",
+    "question": "How can I contact the shop?",
+    "answer": "The contact form is a demo and does not send messages. Ask me here for help with the shop and your orders.",
+    "tags": [
+      "contact",
+      "support",
+      "help",
+      "email",
+      "message"
+    ],
+    "active": true
+  },
+  {
+    "id": "about-agent",
+    "question": "Are you an AI? What can EkoAgent do?",
+    "answer": "Yes, I am EkoAgent, an AI assistant. I can answer shop questions, suggest phones and read your own orders. I cannot place, change or cancel orders. I can make mistakes. Please do not share personal details.",
+    "tags": [
+      "ai",
+      "bot",
+      "assistant",
+      "agent",
+      "ekoagent",
+      "human",
+      "gemini"
+    ],
+    "active": true
+  },
+  {
+    "id": "currency",
+    "question": "Which currency are prices in?",
+    "answer": "All prices are in Polish zloty (PLN, zł).",
+    "tags": [
+      "currency",
+      "pln",
+      "zloty",
+      "price",
+      "usd",
+      "euro"
+    ],
+    "active": true
+  }
 ]

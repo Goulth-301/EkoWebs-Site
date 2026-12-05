@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ product.name }} — Ecommerce Hub{% endblock %}
+{% block title %}{{ product.name }} — Eko-Webs{% endblock %}
 {% block meta_description %}{{ product.description }} Compare {{ product.name }} storage, color, and pricing.{% endblock %}
 {% block content %}
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/shop">Smartphones</a><span aria-hidden="true">/</span><span aria-current="page">{{ product.name }}</span></nav>
@@ -8,7 +8,7 @@
       <div class="detail-image-frame">
         {% if product.imageUrl %}<img class="detail-image" src="{{ product.imageUrl }}" alt="{{ product.name }} smartphone" fetchpriority="high">{% else %}<div class="image-placeholder"><span>{{ product.brand|upper }}</span><strong>{{ product.name }}</strong></div>{% endif %}
       </div>
-      <p class="image-caption">Product image from the project catalog</p>
+      <p class="image-caption">Product photo</p>
     </div>
     <div class="detail-copy">
       <p class="eyebrow">{{ product.brand|title }} · Smartphone</p>
@@ -30,7 +30,7 @@
       <p class="detail-feedback" id="detail-feedback" role="status" aria-live="polite"></p>
       <dl class="spec-list">
         {% for label, value in specifications %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
-        <div><dt>Available colors</dt><dd>{{ product.variants|map(attribute='color')|unique|list|length }} options</dd></div>
+        <div><dt>Available colors</dt><dd>{% set n = product.variants|map(attribute='color')|unique|list|length %}{{ n }} {{ 'color' if n == 1 else 'colors' }}</dd></div>
       </dl>
       <p class="demo-disclaimer">Student project demo. Adding an item saves it in this browser; checkout does not take payment or create a real order.</p>
     </div>

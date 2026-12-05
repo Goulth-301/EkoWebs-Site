@@ -157,3 +157,16 @@ def test_security_headers_also_on_redirects(client):
 def test_static_files_are_revalidated_after_deploys(client):
     for path in ("/static/app.js", "/static/style.css"):
         assert client.get(path).headers["cache-control"] == "no-cache"
+
+
+def test_floating_agent_button_shows_everywhere_except_the_assistant_page(client):
+    assert 'class="agent-fab"' in client.get("/shop").text
+    login(client)
+    assert 'class="agent-fab"' not in client.get("/assistant").text
+
+
+def test_logo_is_served_and_used_in_the_header(client):
+    page = client.get("/shop").text
+    assert 'src="/static/logo.svg"' in page and 'rel="icon"' in page
+    logo = client.get("/static/logo.svg")
+    assert logo.status_code == 200 and "svg" in logo.headers["content-type"] and b"<script" not in logo.content

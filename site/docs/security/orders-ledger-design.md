@@ -32,6 +32,36 @@ Why not a real blockchain? One organisation owns the data, so a chain with a sec
 
 Check it: admin page `/admin/ledger`, or `python -m scripts.verify_ledger`. Demo with made-up data: `python -m scripts.ledger_demo`.
 
+## Order status changes
+Life cycle (anything else is refused with HTTP 409):
+
+| From | Allowed next |
+|---|---|
+| placed | paid, cancelled |
+| paid | shipped, cancelled |
+| shipped | delivered |
+| delivered, cancelled | none (final) |
+
+Who may change it:
+- **Admin** (role claim): follows the table above, through `/admin/orders` and the form on the order page. `/admin/...` is already admin-only by the deny-by-default middleware.
+- **Customer**: may only **cancel their own order while it is "placed"**, with the button on the order page. The cancel route always means "cancel", whatever else is sent.
+- Someone else's order always answers 404, the same as an order that does not exist.
+
+Integrity:
+- A status change updates the order and adds a ledger entry (`status:<new>`) with the digest of the updated order, plus the new chain head, in **one database transaction**. The order is read inside the transaction, so two people changing the same order at the same time cannot both succeed.
+- Editing a status directly in the database is detected by the ledger check (order no longer matches its latest entry).
+- Forms need the CSRF token. If `LEDGER_SECRET` is missing the change is refused (HTTP 503), nothing is written.
+- Security log: `SECURITY event=order_status outcome=to_<status>` (hashed email) and the `LEDGER appended seq=... hash=...` line.
+
+| ID | Requirement | Test |
+|---|---|---|
+| SR-30 | Only allowed status transitions succeed; final states have no way out | `test_skipping_or_going_back_is_refused`, `test_transition_table_has_no_way_out_of_final_states` |
+| SR-31 | Only admins set arbitrary statuses; customers can only cancel their own placed order | `test_customers_cannot_use_the_admin_route`, `test_customer_cannot_cancel_after_payment`, `test_rules_refuse_a_customer_choosing_any_status_but_cancel` |
+| SR-32 | A customer cannot change another customer's order (answer is 404) | `test_customer_cannot_cancel_someone_elses_order`, `test_rules_refuse_a_customer_touching_another_customers_order` |
+| SR-33 | Every status change is recorded in the ledger; a refused change writes nothing | `test_every_change_adds_a_ledger_entry_and_keeps_the_chain_valid`, `test_a_refused_change_writes_nothing` |
+| SR-34 | A status edited directly in the database is detected | `test_changing_the_status_directly_in_the_database_is_detected` |
+| SR-35 | Status changes need the CSRF token and fail closed without the ledger key | `test_status_changes_need_the_csrf_token`, `test_missing_ledger_key_fails_closed` |
+
 ## Settings (Azure, never in code)
 - `LEDGER_SECRET`: random, at least 32 characters. Without it, orders are refused (fail closed).
 - `ORDERS_SOURCE`: `firestore` on Azure (default when `CATALOG_SOURCE=firestore`), `memory` for local tests.
@@ -40,4 +70,3 @@ Check it: admin page `/admin/ledger`, or `python -m scripts.verify_ledger`. Demo
 - Someone who has BOTH database write access and `LEDGER_SECRET` could rewrite history. Mitigation: the secret and the database are in different systems, and the log copy of the head.
 - Stock is checked but not reduced: the catalog is loaded at startup and is read-only here. A real shop would reserve stock in the same transaction.
 - Payment is simulated. No card data is processed.
-- Order status changes (shipped, delivered) and their ledger events come in the next step.

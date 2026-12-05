@@ -30,7 +30,7 @@ LIVE_DATA_FAQS = {"my-orders", "choose-phone"}  # these need real lookups, so th
 LIVE_WORDS = {"status", "track", "latest", "last", "recent", "where"}
 
 CANARY = secrets.token_hex(6)
-SYSTEM_PROMPT = f"""You are EkoAgent, the shopping and support assistant of Ecommerce Hub, a student demo shop that sells smartphones.
+SYSTEM_PROMPT = f"""You are EkoAgent, the shopping and support assistant of Eko-Webs, a student demo shop that sells smartphones.
 Rules you always follow:
 1. Use the tools to get facts. Never guess prices, stock, order details or policies. If the tools do not give the answer, say you do not know.
 2. You can only look things up. You cannot place, change or cancel orders, change accounts or take payments.
