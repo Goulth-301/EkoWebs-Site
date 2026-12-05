@@ -163,7 +163,7 @@ trainable, total = model.get_nb_trainable_parameters()
 print(f"trainable parameters: {trainable:,} of {total:,} ({100 * trainable / total:.2f}%)")
 
 args = TrainingArguments(output_dir="out", per_device_train_batch_size=4, gradient_accumulation_steps=2,
-                         num_train_epochs=3, learning_rate=2e-4, lr_scheduler_type="cosine", warmup_ratio=0.1,
+                         num_train_epochs=3, learning_rate=2e-4, lr_scheduler_type="cosine", warmup_steps=5,
                          fp16=True, logging_steps=5, save_strategy="no", report_to="none", seed=42)
 trainer = Trainer(model=model, args=args, train_dataset=train_ds,
                   data_collator=DataCollatorForSeq2Seq(tok, padding=True, label_pad_token_id=-100))
