@@ -15,7 +15,7 @@
   {
     "id": "payment",
     "question": "Is the payment real? How do I pay?",
-    "answer": "No. Eko-Webs is a university project: no payment is taken, no card data is collected and nothing is shipped. Placing an order only saves it to your account.",
+    "answer": "No real money is taken. Eko-Webs is a university project with a payment simulator: pay with a test card such as 4111 1111 1111 1111 (approved) or 4000 0000 0000 0002 (declined). The card details go to our payment service and are never saved in your order; only a masked card number is kept in its log. Nothing is shipped.",
     "tags": [
       "payment",
       "pay",
@@ -29,7 +29,7 @@
   {
     "id": "delivery",
     "question": "How long does delivery take? Do you ship?",
-    "answer": "Nothing is shipped because this is a student demo shop. Orders are recorded with the status placed.",
+    "answer": "Nothing is really shipped because this is a student demo shop. The shop can move an order through placed, paid, shipped and delivered, and you can follow the status in My orders.",
     "tags": [
       "delivery",
       "shipping",

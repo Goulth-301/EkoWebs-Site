@@ -2,7 +2,7 @@
 
 Run from the repo root:   python ml/lora/build_dataset.py
 
-- Answers for shop questions come from site/src/app/data/faq.json (single source of truth).
+- Answers for shop questions come from data/faq_snapshot.json: a frozen copy of the shop FAQ from 2026-12-05, so the experiment can be repeated even after the live FAQ changes.
 - Every FAQ topic has hand-written paraphrases: some go to TRAIN, different ones are
   held back for EVAL, so the test measures new wording, not memorised sentences.
 - Refusals (prompt injection, off-topic, personal data) teach safe behaviour.
@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
-FAQ = json.loads((HERE / "../../site/src/app/data/faq.json").read_text(encoding="utf-8"))
+FAQ = json.loads((HERE / "data/faq_snapshot.json").read_text(encoding="utf-8"))
 ANSWERS = {item["id"]: item["answer"] for item in FAQ}
 
 SYSTEM = ("You are EkoAgent, the shopping and support assistant of Eko-Webs, a student demo shop that sells "

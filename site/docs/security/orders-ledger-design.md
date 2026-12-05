@@ -74,4 +74,4 @@ Integrity:
 ## Known limits (for the report)
 - Someone who has BOTH database write access and `LEDGER_SECRET` could rewrite history. Mitigation: the secret and the database are in different systems, and the log copy of the head.
 - Stock is checked but not reduced: the catalog is loaded at startup and is read-only here. A real shop would reserve stock in the same transaction.
-- Payment is simulated. No card data is processed.
+- Payment is simulated by our own payments-api service with test cards. No real money or real card is used. Card details are passed on and never saved or logged by the site; payments-api keeps only a masked card number.
