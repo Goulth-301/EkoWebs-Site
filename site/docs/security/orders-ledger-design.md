@@ -61,6 +61,11 @@ Integrity:
 | SR-33 | Every status change is recorded in the ledger; a refused change writes nothing | `test_every_change_adds_a_ledger_entry_and_keeps_the_chain_valid`, `test_a_refused_change_writes_nothing` |
 | SR-34 | A status edited directly in the database is detected | `test_changing_the_status_directly_in_the_database_is_detected` |
 | SR-35 | Status changes need the CSRF token and fail closed without the ledger key | `test_status_changes_need_the_csrf_token`, `test_missing_ledger_key_fails_closed` |
+| SR-36 | Only an approved payment marks an order paid, and it is recorded in the ledger. A declined payment changes nothing | `test_approved_payment_marks_the_order_paid_and_is_in_the_ledger`, `test_declined_payment_leaves_the_order_placed` |
+| SR-37 | A cancelled or already paid order is never charged | `test_cancelled_or_paid_orders_are_not_charged` |
+| SR-38 | The internal payment actor can only do placed to paid for the order's owner, and a session can never have that role | `test_payment_actor_can_only_mark_paid_for_the_owner`, `test_payment_role_cannot_come_from_a_session` |
+| SR-39 | Money taken but order not updated is logged for the shop, never hidden | `test_money_taken_but_order_not_updated_is_logged_not_hidden` |
+| SR-40 | The payments-api address must be http or https, and the call runs off the main thread so a slow payment cannot freeze the site | `test_payments_api_url_must_be_http`, `test_charge_goes_to_a_worker_thread_so_the_site_does_not_freeze` |
 
 ## Settings (Azure, never in code)
 - `LEDGER_SECRET`: random, at least 32 characters. Without it, orders are refused (fail closed).
