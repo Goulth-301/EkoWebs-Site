@@ -31,6 +31,7 @@ Each member takes part in at least two documented peer reviews.
 | Login, orders, ledger, EkoAgent, LoRA, CI, hosting, domain, UI/UX | Juan |
 | Repository owner, Firestore catalog and rules, payments | Harold |
 | Storefront and styling | Viktor |
+| Security testing: test plan, red-team table, scanning, fuzzing, reviews | Shaurya |
 
 Everyone must be able to explain every part of the project, including parts written mostly by a teammate or with AI help.
 

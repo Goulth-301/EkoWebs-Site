@@ -94,7 +94,7 @@ A real upload needs Google Application Default Credentials and asks you to type 
 | Juan Andres Alvarez ([@jualvarexe](https://github.com/jualvarexe)) | Login and roles, secure orders and ledger, EkoAgent, LoRA experiment, CI pipeline, HTTPS, domain and Azure hosting, UI/UX, documentation |
 | Harold Sanabria ([@Goulth-301](https://github.com/Goulth-301)) | Repository owner, Firestore catalog, schemas and rules, payments service |
 | Viktor Andriichuk ([@andothemonkey](https://github.com/andothemonkey)) | Storefront and visual styling |
-| Shaurya Giri Goswami | Role to be confirmed |
+| Shaurya Giri Goswami ([@rnotive](https://github.com/rnotive)) | Security testing lead: test plan, EkoAgent red-team table, scanning, fuzzing and reviews |
 
 Board: [Trello](https://trello.com/b/tG3MHaM7/the-e-commerce-project) · Database: [Firestore console](https://console.firebase.google.com/u/0/project/ecommerce-wsb/firestore)
 
