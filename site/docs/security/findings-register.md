@@ -19,6 +19,7 @@ One row per finding from any tool, review, or test. Status: Open / Fixed / Accep
 | F-013 | 2026-12-05 | Self-review | Card could be charged while the order update fails (database down) with nobody noticing | Low | Mitigated | Logged as `paid_not_recorded` for the shop to fix by hand (SR-39) |
 | F-014 | 2026-12-05 | Self-review | A team member with Contributor rights on the site app can read its app settings, including the ledger key | Medium | Accepted | Trusted teammate who needs to manage payments settings; uses own login; keys are rotated at course end |
 | F-015 | 2026-12-05 | Self-review | payments-api uses the same Firebase service account as the site, so it has more rights than it needs | Low | Accepted | Simpler for a student project; a separate account with Firestore-only rights would be better in production |
+| F-016 | 2026-12-06 | Security testing (Shaurya), `test_known_gaps_in_masking` | The personal-data masking before text goes to Gemini misses written-out emails such as `ana (at) example (dot) com`, and also free-text names and addresses (the last two are the residual risk already noted for T-08) | Low | Open | Proposed: add a rule for written-out emails; names and addresses stay a known limit. Needs a decision from Juan. The four cases are marked xfail in `site/tests/test_security_testing.py` until fixed |
 
 ## How scans run
 GitHub Actions (`.github/workflows/ci.yml`) on every pull request: tests, Bandit, pip-audit, gitleaks, and a CycloneDX SBOM saved as a build artifact.
