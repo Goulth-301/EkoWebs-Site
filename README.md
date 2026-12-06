@@ -33,6 +33,13 @@ Card numbers go from the browser to the site and straight on to payments-api. Th
 
 All design notes are in `site/docs/`:
 
+- [Architecture and security design](site/docs/security/architecture.md)
+- [Threat model](site/docs/security/threat-model.md)
+- [Security requirements and traceability](site/docs/security/requirements-traceability.md)
+- [Security test plan](site/docs/security/security-test-plan.md) and [EkoAgent red-team table](site/docs/security/red-team-prompt-injection.md)
+- [Design notes](site/docs/security/design-notes.md): secrets, logs, multi-factor login, password reset
+- [Deployment and operations](site/docs/security/deployment-and-operations.md)
+- [Report outline](site/docs/report/report-outline.md) and [demo script](site/docs/report/demo-script.md)
 - [Login and access control](site/docs/security/login-design.md)
 - [Order security and the ledger](site/docs/security/orders-ledger-design.md)
 - [EkoAgent design and security](site/docs/security/agent-design.md)
