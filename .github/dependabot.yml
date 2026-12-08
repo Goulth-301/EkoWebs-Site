@@ -1,0 +1,38 @@
+# Dependabot: weekly pull requests to keep dependencies up to date.
+# Security alerts and security updates are switched on in Settings, not here.
+version: 2
+updates:
+  # Python dependencies (requirements*.txt files)
+  - package-ecosystem: "pip"
+    directories:
+      - "/"              # seed scripts: requirements.txt
+      - "/site"          # storefront: requirements.txt, requirements-dev.txt
+      - "/payments-api"  # payments service: requirements.txt
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Warsaw"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    groups:
+      python-minor-and-patch:   # one PR for all small updates, not one per library
+        update-types:
+          - "minor"
+          - "patch"
+
+  # GitHub Actions used in .github/workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Warsaw"
+    labels:
+      - "dependencies"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
