@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ number }} — Eko-Webs{% endblock %}
+{% block content %}
+  <section class="page-intro compact-intro" aria-labelledby="invoice-title"><p class="eyebrow">Invoice</p><h1 id="invoice-title">{{ number }}</h1><p>Order {{ order.id }} · paid {{ payment.at | nicedate }}</p></section>
+  <section class="checkout-layout invoice-layout">
+    <div class="checkout-card invoice">
+      <div class="invoice-parties">
+        <div><p class="eyebrow">Seller</p><p><strong>Eko-Webs</strong><br>Student project, Akademia WSB<br>Demo invoice, not a tax document</p></div>
+        <div><p class="eyebrow">Buyer</p><p>{{ buyer }}</p></div>
+      </div>
+      <table class="invoice-table">
+        <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Unit price</th><th scope="col">Amount</th></tr></thead>
+        <tbody>
+          {% for line in order["items"] %}
+            <tr><td>{{ line.name }} <span class="field-hint">{{ line.sku }}</span></td><td>{{ line.qty }}</td><td>{{ line.unitPricePLN | money }}</td><td>{{ (line.unitPricePLN * line.qty) | money }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="summary-line"><span>Net (without VAT)</span><span>{{ net | money }}</span></div>
+      <div class="summary-line"><span>VAT {{ vat_percent }}% (included in the prices)</span><span>{{ vat | money }}</span></div>
+      <div class="summary-total"><span>Total paid</span><strong>{{ gross | money }}</strong></div>
+      <p class="eyebrow">Payment</p>
+      <div class="checkout-item"><span>Card •••• {{ payment.cardLast4 }} · {{ payment.at | nicedate }}</span><strong>Auth code {{ payment.authCode }}</strong></div>
+      <p class="demo-disclaimer">Student project: the payment was simulated and no real money was taken. To keep a copy, use your browser's Print and choose "Save as PDF".</p>
+      <a class="text-link no-print" href="/orders/{{ order.id }}">Back to the order <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+{% endblock %}

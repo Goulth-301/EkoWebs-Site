@@ -184,6 +184,15 @@ def set_role(uid: str, role: str) -> None:
     auth.revoke_refresh_tokens(uid)
 
 
+def change_password(uid: str, password: str) -> None:
+    """Set a new password and end every session of this account (all devices)."""
+    ensure_app()
+    from firebase_admin import auth
+
+    auth.update_user(uid, password=password)
+    auth.revoke_refresh_tokens(uid)
+
+
 # --- what each path needs (deny by default) -------------------------------
 
 PUBLIC_PATHS = {
