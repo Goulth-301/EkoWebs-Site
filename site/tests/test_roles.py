@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 
 from conftest import PASSWORD, USERS, csrf, login
 from src.app import auth
+from src.app import vendor_catalog as vc
 from src.app.main import app
 
 VENDOR = "vera@example.test"
@@ -14,6 +15,14 @@ def vendor_user():
     USERS[VENDOR] = (PASSWORD, "uid-vera", "vendor")
     yield
     USERS.pop(VENDOR, None)
+
+
+@pytest.fixture(autouse=True)
+def empty_catalog():
+    """The vendor pages read the catalog: use an empty one in memory, never the real Firestore."""
+    vc.use_repo(vc.MemoryCatalogRepo())
+    yield
+    vc.use_repo(None)
 
 
 @pytest.fixture
