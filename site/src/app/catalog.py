@@ -124,6 +124,8 @@ def _build_products(product_rows: list[dict[str, Any]], variant_rows: list[dict[
                 key=lambda item: (item.pricePLN, item.storageGB, item.color, item.sku),
             )
         )
+        if not variants:  # a phone with nothing to buy is not shown in the shop
+            continue
         image_path = PHOTO_DIRECTORY / f"{row['id']}.webp"
         image_url = f"/product-images/{image_path.name}" if image_path.is_file() else None
         products.append(Product.model_validate({**row, "variants": variants, "imageUrl": image_url}))
@@ -148,13 +150,28 @@ def _load_products() -> tuple[tuple[Product, ...], str]:
     return products, "json"
 
 
-PRODUCTS, CATALOG_SOURCE_USED = _load_products()
-PRODUCTS_BY_ID = {product.id: product for product in PRODUCTS}
-VARIANTS_BY_SKU = {
-    variant.sku: (product, variant)
-    for product in PRODUCTS
-    for variant in product.variants
-}
+def reload() -> None:
+    """Read the catalog again (used after a vendor adds or changes a phone).
+
+    Other modules must read catalog.PRODUCTS (not a copy made at import time),
+    so they always see the latest catalog.
+    """
+    global PRODUCTS, CATALOG_SOURCE_USED, PRODUCTS_BY_ID, VARIANTS_BY_SKU
+    products, source = _load_products()
+    PRODUCTS_BY_ID = {product.id: product for product in products}
+    VARIANTS_BY_SKU = {
+        variant.sku: (product, variant)
+        for product in products
+        for variant in product.variants
+    }
+    PRODUCTS, CATALOG_SOURCE_USED = products, source
+
+
+PRODUCTS: tuple[Product, ...] = ()
+CATALOG_SOURCE_USED = "json"
+PRODUCTS_BY_ID: dict[str, Product] = {}
+VARIANTS_BY_SKU: dict[str, tuple[Product, Variant]] = {}
+reload()
 
 
 def find_product(product_id: str) -> Product | None:

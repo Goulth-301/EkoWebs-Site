@@ -557,3 +557,18 @@ h1, h2, h3, p { margin-top: 0; }
   .editorial-hero { border-radius: 13px; }
   .contact-form { padding: 19px; }
 }
+
+/* --- Vendor area (catalog management) --- */
+.vendor-form { display: flex; flex-direction: column; gap: 15px; }
+.vendor-form .eyebrow { margin: 10px 0 0; }
+.field select, .field textarea { width: 100%; padding: 0 13px; border: 1px solid #ccd5cf; border-radius: 7px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; }
+.field select { height: 46px; }
+.field textarea { min-height: 110px; padding: 10px 13px; resize: vertical; line-height: 1.6; }
+.field select:focus, .field textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+.field-hint { margin: 0; color: var(--muted); font-size: 11px; font-weight: 400; }
+.variant-form { padding: 14px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto; align-items: end; gap: 10px; border-bottom: 1px solid var(--line); }
+.variant-title { grid-column: 1 / -1; margin: 0; font-size: 13px; font-weight: 650; text-transform: capitalize; }
+.check-field { height: 46px; display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .variant-form { grid-template-columns: 1fr 1fr; }
+}

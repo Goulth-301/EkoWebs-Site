@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Vendor — Eko-Webs{% endblock %}
+{% block content %}
+  <section class="page-intro compact-intro" aria-labelledby="product-title"><p class="eyebrow">Vendor · {{ product.brand | capitalize }}</p><h1 id="product-title">{{ product.name }}.</h1><p>{{ 'Visible in the shop.' if product.active else 'Hidden from the shop.' }}</p></section>
+  <section class="checkout-layout">
+    <div class="checkout-card">
+      {% if notice %}<p class="demo-disclaimer" role="status">{{ notice }}</p>{% endif %}
+      {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+
+      <form class="status-form" method="post" action="/vendor/products/{{ product.id }}/active">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% if product.active %}
+          <input type="hidden" name="active" value="no">
+          <button class="button button-outline button-small" type="submit">Hide from the shop</button>
+        {% else %}
+          <input type="hidden" name="active" value="yes">
+          <button class="button button-primary button-small" type="submit">Show in the shop</button>
+        {% endif %}
+      </form>
+
+      <p class="eyebrow">Variants</p>
+      {% for variant in product.variants %}
+        <form class="variant-form" method="post" action="/vendor/variants/{{ variant.sku }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="productId" value="{{ product.id }}">
+          <p class="variant-title">{{ variant.ramGB }} GB RAM · {{ variant.storageGB }} GB · {{ variant.color | replace('-', ' ') }} <span class="field-hint">{{ variant.sku }}</span></p>
+          <div class="field"><label for="pln-{{ loop.index }}">Price (zł)</label><input id="pln-{{ loop.index }}" name="pricePLN" inputmode="decimal" required value="{{ variant.pricePLN_text }}"></div>
+          <div class="field"><label for="usd-{{ loop.index }}">Price (USD)</label><input id="usd-{{ loop.index }}" name="priceUSD" inputmode="decimal" required value="{{ variant.priceUSD_text }}"></div>
+          <div class="field"><label for="stock-{{ loop.index }}">Stock</label><input id="stock-{{ loop.index }}" name="stock" inputmode="numeric" required value="{{ variant.stock }}"></div>
+          <label class="check-field"><input type="checkbox" name="active" {% if variant.active %}checked{% endif %}> For sale</label>
+          <button class="button button-primary button-small" type="submit">Save</button>
+        </form>
+      {% else %}
+        <p>No variants yet.</p>
+      {% endfor %}
+
+      <p class="eyebrow">Add a variant</p>
+      <form class="vendor-form" method="post" action="/vendor/products/{{ product.id }}/variants">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="field-row">
+          <div class="field"><label for="ramGB">RAM (GB)</label><select id="ramGB" name="ramGB">{% for value in ram_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}</select></div>
+          <div class="field"><label for="storageGB">Storage (GB)</label><select id="storageGB" name="storageGB">{% for value in storage_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}</select></div>
+          <div class="field"><label for="color">Color</label><input id="color" name="color" maxlength="40" required placeholder="obsidian"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="pricePLN">Price (zł)</label><input id="pricePLN" name="pricePLN" inputmode="decimal" required placeholder="3999.00"></div>
+          <div class="field"><label for="priceUSD">Price (USD)</label><input id="priceUSD" name="priceUSD" inputmode="decimal" required placeholder="999.00"></div>
+          <div class="field"><label for="stock">Stock</label><input id="stock" name="stock" inputmode="numeric" required placeholder="10"></div>
+        </div>
+        <button class="button button-primary button-small" type="submit">Add variant</button>
+      </form>
+
+      <a class="text-link" href="/vendor">Back to your catalog <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+{% endblock %}
