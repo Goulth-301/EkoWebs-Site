@@ -10,7 +10,7 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from src.app import account, auth, chat_routes, order_routes, payment_routes
+from src.app import account, auth, chat_routes, order_routes, payment_routes, user_admin_routes, vendor_routes
 from src.app.catalog import PHOTO_DIRECTORY, PRODUCTS, Product, find_product, search_products
 
 
@@ -74,6 +74,8 @@ app.include_router(account.router)
 app.include_router(order_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(chat_routes.router)
+app.include_router(user_admin_routes.router)
+app.include_router(vendor_routes.router)
 
 
 @app.middleware("http")
