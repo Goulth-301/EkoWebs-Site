@@ -4,10 +4,15 @@
   seed/ is not deployed to Azure, so the phone rules are repeated here.
 - Products and variants are saved in Firestore ("products" and "variants").
 - Nothing is ever deleted: products and variants are switched off (active = False).
+- One photo per phone, in Firestore ("productImages", document id = product id).
+  The server never keeps the uploaded file: it decodes it and saves a new WebP
+  (at most 500 x 500, no EXIF/GPS or other hidden data). Removing a photo deletes it.
 - Tests use MemoryCatalogRepo, so they need no Firestore.
 """
 from __future__ import annotations
 
+import hashlib
+import io
 import re
 from decimal import Decimal, InvalidOperation
 from typing import Annotated, Literal
@@ -130,6 +135,62 @@ def first_error(exc) -> str:
     return f"Check '{field}': {error['msg']}."
 
 
+# --- the product photo ----------------------------------------------------------
+
+MAX_PHOTO_BYTES = 2 * 1024 * 1024        # what the vendor may upload
+PHOTO_SIZE = 500                         # the saved photo fits in 500 x 500
+PHOTO_FORMATS = ["JPEG", "PNG", "WEBP"]  # the only decoders Pillow may use
+MAX_PHOTO_PIXELS = 40_000_000            # stops "decompression bombs" (tiny file, huge image)
+MAX_SAVED_BYTES = 900_000                # a Firestore document holds at most 1 MiB
+
+
+class PhotoRejected(Exception):
+    """The upload is not a photo we accept. The message is safe to show to the vendor."""
+
+    def __init__(self, message: str, status: int = 422):
+        super().__init__(message)
+        self.status = status
+
+
+def process_photo(data: bytes) -> bytes:
+    """Check an uploaded photo and return a brand-new WebP made from its pixels.
+
+    Re-drawing the picture throws away everything that is not pixels: EXIF data
+    (GPS position, camera serial), comments and anything hidden after the image.
+    """
+    from PIL import Image, ImageOps, UnidentifiedImageError
+
+    if not data:
+        raise PhotoRejected("Choose a photo first.")
+    if len(data) > MAX_PHOTO_BYTES:
+        raise PhotoRejected("The photo is too big (2 MB maximum).", status=413)
+    try:
+        with Image.open(io.BytesIO(data), formats=PHOTO_FORMATS) as image:
+            if image.width * image.height > MAX_PHOTO_PIXELS:
+                raise PhotoRejected("The photo has too many pixels. Use a smaller one.")
+            image.seek(0)  # animated PNG or WebP: keep only the first frame
+            image.load()   # decode everything now, so a broken file fails here
+            picture = ImageOps.exif_transpose(image)  # photos taken sideways stand up
+            has_alpha = picture.mode in ("RGBA", "LA", "PA") or "transparency" in picture.info
+            picture = picture.convert("RGBA" if has_alpha else "RGB")
+            picture.thumbnail((PHOTO_SIZE, PHOTO_SIZE))
+            output = io.BytesIO()
+            picture.save(output, "WEBP", quality=82, method=4)
+    except PhotoRejected:
+        raise
+    except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError, SyntaxError):
+        raise PhotoRejected("That file is not a JPG, PNG or WebP photo.") from None
+    webp = output.getvalue()
+    if len(webp) > MAX_SAVED_BYTES:
+        raise PhotoRejected("The photo has too much detail to save. Try a simpler one.")
+    return webp
+
+
+def photo_version(webp: bytes) -> str:
+    """A short fingerprint of the photo, used in its address (?v=...) so browsers fetch new photos."""
+    return hashlib.sha256(webp).hexdigest()[:12]
+
+
 # --- where the data lives ----------------------------------------------------
 
 class CatalogConflict(Exception):
@@ -146,6 +207,7 @@ class MemoryCatalogRepo:
     def __init__(self):
         self.products: dict[str, dict] = {}
         self.variants: dict[str, dict] = {}
+        self.images: dict[str, dict] = {}
 
     def list_products(self) -> list[dict]:
         return [self._with_variants(p) for p in sorted(self.products.values(), key=lambda p: p["name"])]
@@ -176,6 +238,22 @@ class MemoryCatalogRepo:
         if product_id not in self.products:
             raise CatalogNotFound()
         self.products[product_id]["active"] = active
+
+    def set_image(self, product_id: str, webp: bytes, uid: str) -> None:
+        if product_id not in self.products:
+            raise CatalogNotFound()
+        self.images[product_id] = {"data": webp, "version": photo_version(webp), "updatedBy": uid}
+
+    def get_image(self, product_id: str) -> dict | None:
+        image = self.images.get(product_id)
+        return dict(image) if image else None
+
+    def image_version(self, product_id: str) -> str | None:
+        image = self.images.get(product_id)
+        return image["version"] if image else None
+
+    def delete_image(self, product_id: str) -> None:
+        self.images.pop(product_id, None)
 
     def _with_variants(self, product: dict) -> dict:
         variants = [dict(v) for v in self.variants.values() if v["productId"] == product["id"]]
@@ -259,6 +337,33 @@ class FirestoreCatalogRepo:
                 {"active": active, "updatedAt": firestore.SERVER_TIMESTAMP})
         except NotFound:
             raise CatalogNotFound() from None
+
+    def set_image(self, product_id: str, webp: bytes, uid: str) -> None:
+        from firebase_admin import firestore
+
+        if not self.db.collection("products").document(product_id).get().exists:
+            raise CatalogNotFound()
+        self.db.collection("productImages").document(product_id).set({
+            "productId": product_id, "data": webp, "contentType": "image/webp",
+            "version": photo_version(webp), "bytes": len(webp),
+            "updatedBy": uid, "updatedAt": firestore.SERVER_TIMESTAMP,
+        })  # set() replaces the old photo: one photo per phone
+
+    def get_image(self, product_id: str) -> dict | None:
+        snapshot = self.db.collection("productImages").document(product_id).get()
+        if not snapshot.exists:
+            return None
+        data = snapshot.to_dict() or {}
+        if not isinstance(data.get("data"), bytes):
+            return None
+        return {"data": data["data"], "version": data.get("version", "")}
+
+    def image_version(self, product_id: str) -> str | None:
+        snapshot = self.db.collection("productImages").document(product_id).get(field_paths=["version"])
+        return (snapshot.to_dict() or {}).get("version") if snapshot.exists else None
+
+    def delete_image(self, product_id: str) -> None:
+        self.db.collection("productImages").document(product_id).delete()
 
 
 _repo = None

@@ -5,13 +5,17 @@ Rules:
 - Every form needs the CSRF token.
 - Every value is checked with the catalog rules (vendor_catalog) before it is saved.
 - Products and variants are never deleted, only hidden (active = False).
+- One photo per phone: uploaded as a normal HTML form (multipart), 2 MB at most,
+  re-drawn as WebP by vendor_catalog.process_photo. The vendor can remove it.
 - Each change goes to the security log, and the shop's catalog is reloaded.
 """
 import re
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, Response
 from pydantic import ValidationError
+from starlette.datastructures import UploadFile
+from starlette.formparsers import MultiPartException, MultiPartParser
 
 from src.app import auth, catalog
 from src.app import vendor_catalog as vc
@@ -26,7 +30,11 @@ NOTICES = {
     "created": "Phone added. It is now in the shop.",
     "saved": "Changes saved.",
     "variant": "Variant added.",
+    "photo": "Photo saved. The shop shows it now.",
+    "photo_removed": "Photo removed.",
 }
+# The whole upload: the photo plus room for the CSRF token and the multipart headers.
+MAX_UPLOAD_BODY = vc.MAX_PHOTO_BYTES + 16 * 1024
 OPTIONS = {"use_cases": vc.USE_CASES, "ram_options": vc.RAM_OPTIONS, "storage_options": vc.STORAGE_OPTIONS}
 
 
@@ -106,6 +114,51 @@ def product_from_form(form: dict) -> tuple[dict | None, str | None]:
     return product.model_dump(), None
 
 
+async def read_photo_form(request: Request) -> tuple[dict | None, bytes, str | None]:
+    """Read the photo form: (text fields, photo bytes, problem).
+
+    problem is None, "too_big" or "bad". The body size is checked BEFORE anything
+    is parsed, and the parser accepts one file and two text fields at most.
+    """
+    content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    if content_type != "multipart/form-data":
+        return None, b"", "bad"
+    length = request.headers.get("content-length", "")
+    if not length.isdigit():
+        return None, b"", "bad"
+    if int(length) > MAX_UPLOAD_BODY:
+        return None, b"", "too_big"
+    body = b""
+    async for chunk in request.stream():
+        body += chunk
+        if len(body) > MAX_UPLOAD_BODY:
+            return None, b"", "too_big"
+
+    async def replay():
+        yield body
+        yield b""
+
+    try:
+        parsed = await MultiPartParser(request.headers, replay(), max_files=1, max_fields=2,
+                                       max_part_size=1024).parse()
+    except MultiPartException:
+        return None, b"", "bad"
+    try:
+        fields = {key: value for key, value in parsed.items() if isinstance(value, str)}
+        upload = parsed.get("photo")
+        data = await upload.read(vc.MAX_PHOTO_BYTES + 1) if isinstance(upload, UploadFile) else b""
+    finally:
+        await parsed.close()
+    return fields, data, None
+
+
+def photo_response(image: dict | None, cache: str) -> Response:
+    if image is None:
+        raise HTTPException(status_code=404)
+    return Response(image["data"], media_type="image/webp",
+                    headers={"Cache-Control": cache, "Content-Disposition": "inline"})
+
+
 def new_page(request: Request, status: int = 200, error: str | None = None, form: dict | None = None):
     return render(request, "vendor_product_new.html", status, error=error,
                   form=form_values(form), active_page="vendor", **OPTIONS)
@@ -125,8 +178,15 @@ def product_page(request: Request, product_id: str, status: int = 200,
     for variant in product["variants"]:  # prices as text for the form, e.g. 399900 -> "3999.00"
         variant["pricePLN_text"] = f"{variant['pricePLN'] / 100:.2f}"
         variant["priceUSD_text"] = f"{variant['priceUSD'] / 100:.2f}"
+    try:
+        photo_version = vc.repo().image_version(product_id)
+    except Exception as exc:
+        auth.log.error("SECURITY event=catalog_photo_read outcome=unavailable reason=%s", type(exc).__name__)
+        photo_version = None
+    shop_product = catalog.find_product(product_id)
     return render(request, "vendor_product.html", status, product=product, error=error,
-                  notice=notice, active_page="vendor", **OPTIONS)
+                  notice=notice, active_page="vendor", photo_version=photo_version,
+                  shop_photo=shop_product.imageUrl if shop_product else None, **OPTIONS)
 
 
 # --- pages -------------------------------------------------------------------
@@ -258,3 +318,78 @@ async def update_variant(request: Request, sku: str):
     log_change(request, "update_variant", sku)
     refresh_shop()
     return RedirectResponse(f"/vendor/products/{product_id}?done=saved", status_code=303)
+
+
+# --- the photo -----------------------------------------------------------------
+
+@router.post("/vendor/products/{product_id}/photo", include_in_schema=False)
+async def upload_photo(request: Request, product_id: str):
+    if not PRODUCT_ID_RE.match(product_id):
+        raise HTTPException(status_code=404)
+    form, data, problem = await read_photo_form(request)
+    if problem == "too_big":
+        log_rejected(request, "photo", "too_big")
+        return product_page(request, product_id, 413, "The photo is too big (2 MB maximum).")
+    if problem == "bad":
+        log_rejected(request, "photo", "invalid")
+        return product_page(request, product_id, 422, "Choose one JPG, PNG or WebP photo and try again.")
+    if not auth.csrf_ok(request, form):
+        log_rejected(request, "photo", "csrf_rejected")
+        return product_page(request, product_id, 403, EXPIRED)
+    try:
+        webp = vc.process_photo(data)
+    except vc.PhotoRejected as exc:
+        log_rejected(request, "photo", "invalid")
+        return product_page(request, product_id, exc.status, str(exc))
+    try:
+        vc.repo().set_image(product_id, webp, request.state.user.uid)
+    except vc.CatalogNotFound:
+        raise HTTPException(status_code=404) from None
+    except Exception as exc:
+        auth.log.error("SECURITY event=catalog_photo outcome=failed reason=%s", type(exc).__name__)
+        return product_page(request, product_id, 503, UNAVAILABLE)
+    log_change(request, "photo", product_id)
+    refresh_shop()
+    return RedirectResponse(f"/vendor/products/{product_id}?done=photo", status_code=303)
+
+
+@router.post("/vendor/products/{product_id}/photo/delete", include_in_schema=False)
+async def remove_photo(request: Request, product_id: str):
+    form = await auth.read_form(request)
+    if form is None or not auth.csrf_ok(request, form):
+        log_rejected(request, "photo_remove", "csrf_rejected")
+        return product_page(request, product_id, 403, EXPIRED)
+    if not PRODUCT_ID_RE.match(product_id):
+        raise HTTPException(status_code=404)
+    try:
+        vc.repo().delete_image(product_id)
+    except Exception as exc:
+        auth.log.error("SECURITY event=catalog_photo_remove outcome=failed reason=%s", type(exc).__name__)
+        return product_page(request, product_id, 503, UNAVAILABLE)
+    log_change(request, "photo_remove", product_id)
+    refresh_shop()
+    return RedirectResponse(f"/vendor/products/{product_id}?done=photo_removed", status_code=303)
+
+
+@router.get("/vendor/products/{product_id}/image", include_in_schema=False)
+async def vendor_photo(product_id: str):
+    """Preview for the vendor page: works for hidden phones too (vendor or admin only)."""
+    if not PRODUCT_ID_RE.match(product_id):
+        raise HTTPException(status_code=404)
+    try:
+        image = vc.repo().get_image(product_id)
+    except Exception:
+        raise HTTPException(status_code=503) from None
+    return photo_response(image, "private, no-store")
+
+
+@router.get("/product/{product_id}/image", include_in_schema=False)
+async def shop_photo(product_id: str):
+    """Public photo for the shop: only for phones that are in the shop right now."""
+    if not PRODUCT_ID_RE.match(product_id) or catalog.find_product(product_id) is None:
+        raise HTTPException(status_code=404)
+    try:
+        image = vc.repo().get_image(product_id)
+    except Exception:
+        raise HTTPException(status_code=503) from None
+    return photo_response(image, "public, max-age=86400")
