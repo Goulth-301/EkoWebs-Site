@@ -2,20 +2,21 @@
 
 This document is the requirements specification for Eko-Webs. It lists every security requirement (SR), why it exists, how it is accepted and tested, and links it to threats, code, tests and pull requests. The short per-feature tables in [login-design.md](login-design.md), [orders-ledger-design.md](orders-ledger-design.md) and [agent-design.md](agent-design.md) stay as the design notes; this file is the complete list.
 
-Related: [threat model](threat-model.md) (threats T-01 to T-19), [findings register](findings-register.md) (findings F-001 to F-015).
+Related: [threat model](threat-model.md) (threats T-01 to T-25), [findings register](findings-register.md).
 
 ## 1. Functional overview, users and assets
 
-Eko-Webs is a phone shop with login, orders, a simulated payment, an admin area and an AI assistant (EkoAgent).
+Eko-Webs is a phone shop with login, orders, a simulated payment, an admin area, a vendor area for the catalog and an AI assistant (EkoAgent).
 
 | Role | What it can do |
 |---|---|
 | Visitor (not logged in) | Browse the catalog, use the bag, read About, Contact and Privacy, register, sign in |
-| Customer | Everything above, plus place and pay own orders, cancel own placed order, see own orders, use EkoAgent |
-| Admin | Everything a customer can do, plus open `/admin`, change order status, check the ledger |
+| Customer | Everything above, plus place and pay own orders, cancel own placed order, see own orders with their payment attempts and invoices, change own password, use EkoAgent |
+| Vendor (staff, given by an admin) | Everything a customer can do, plus open `/vendor`: add phones and variants, change price, stock and visibility, upload or remove one photo per phone. Cannot open admin pages |
+| Admin | Everything a vendor can do, plus open `/admin`, change order status, check the ledger, give or remove the vendor role at `/admin/users`. The admin role itself is only given with `scripts/make_admin.py` |
 | Payment actor (internal, never a login) | Only moves an order from placed to paid for its owner, after an approved payment |
 
-Assets: orders and totals, the ledger and `LEDGER_SECRET`, user accounts and roles, session cookies, card data in transit, the payments transaction log, the FAQ, API keys and the service account, Gemini quota, source code and pipeline.
+Assets: orders and totals, the ledger and `LEDGER_SECRET`, user accounts and roles, session cookies, card data in transit, the payments transaction log, the FAQ, catalog data (products, variants, prices, stock) and product photos, API keys and the service account, Gemini quota, source code and pipeline.
 
 ## 2. How to read the tables
 
@@ -89,14 +90,29 @@ Assets: orders and totals, the ledger and `LEDGER_SECRET`, user accounts and rol
 | SR-27 | Message text is not written to logs | Privacy | T-08, T-12 | Must | Logs hold only a hashed user id and tool names | Test | Implemented |
 | SR-28 | Chat memory is per user and expires | No cross-user leaks | T-07, T-08 | Must | Memory is keyed by user id and trimmed | Test | Implemented |
 
+### Vendor, admin roles and customer area
+
+| ID | Requirement | Justification | Asset or threat | Priority | Acceptance criteria | Verification | Status |
+|---|---|---|---|---|---|---|---|
+| SR-49 | Only vendors and admins can open `/vendor`; vendors cannot open admin pages | The catalog must not be changed by customers, and a vendor is not an admin | T-20, T-22 | Must | A visitor is sent to login, a customer gets 403 on `/vendor`, a vendor gets 403 on `/admin` | Test | Implemented |
+| SR-50 | At `/admin/users` an admin can only give the roles customer or vendor, never to themselves and never to another admin; the admin role is only given with a script | Stops creating admins from the web and locking out admins | T-20 | Must | Asking for "admin" gives 422; changing yourself or another admin gives 403; the changed account must sign in again | Test | Implemented |
+| SR-51 | Vendor input is checked with allowlists and strict types: known RAM, storage and use-case values, no HTML, prices between 0.01 and 100 000 zł, stock as a whole number | Bad or harmful data must not reach the shop pages or the database | T-22 | Must | Invalid values or `<` and `>` are refused with 422 and nothing is saved | Test | Implemented |
+| SR-52 | Product ids and SKUs are made by the server, an existing product is never overwritten, and products are never deleted (only hidden) | Stops id tricks and loss of data | T-22 | Must | The same phone twice gives 409; hiding keeps all data | Test | Implemented |
+| SR-53 | A product photo is at most 2 MB, one file, JPEG, PNG or WebP only, and is re-drawn by the server as a new WebP of at most 500 x 500 without EXIF data; images with too many pixels are refused | A file upload is an attack surface (parser bugs, scripts in SVG, decompression bombs, hidden GPS data) | T-21 | Must | Text, SVG, GIF, BMP named `.png`, a broken file, a 3 MB file, two files and an 8000 x 6000 image are all refused; the saved photo has no EXIF | Test | Implemented |
+| SR-54 | The public photo address only serves photos of phones that are visible in the shop; the vendor preview needs the vendor role | Hidden products must stay hidden | T-21, T-22 | Should | A hidden phone's photo gives 404 to visitors; a customer gets 403 on the preview | Test | Implemented |
+| SR-55 | A customer sees only the payment attempts of their own orders, with only the last 4 digits of the card and no hashes | Card data protection and privacy | T-23, T-09 | Must | The order page never shows more than 4 card digits or a log hash; another customer gets 404 | Test | Implemented |
+| SR-56 | An invoice exists only for a paid order with an approved payment of exactly the order total; another customer's invoice gives 404 | An invoice must match what was really paid, and must not leak | T-23 | Must | Unpaid, cancelled or wrong-amount orders have no invoice; foreign or odd ids give 404 | Test | Implemented |
+| SR-57 | Changing the password needs the current password and the CSRF token, is limited to 5 wrong attempts in 15 minutes, follows the sign-up password rules, and signs out the other devices | Someone using an open session must not take over the account | T-24, T-04 | Must | A wrong current password gives 401, the 6th try gives 429, weak or mismatched passwords give 400, without the token 403 | Test | Implemented |
+| SR-58 | Every role change, catalog change and photo change is written to the security log with who did it; refused attempts are logged too | Investigation and accountability | T-20, T-22 | Should | A `SECURITY` log line with the user id for each change or refusal | Review | Implemented |
+
 ### Errors, supply chain and delivery
 
 | ID | Requirement | Justification | Asset or threat | Priority | Acceptance criteria | Verification | Status |
 |---|---|---|---|---|---|---|---|
 | SR-44 | Error answers are short and generic and never repeat the address or internal details | Safe error handling | T-18 | Must | A missing page shows a fixed 404 page; API calls get short JSON; a wrong method gives 405 | Test | Implemented |
 | SR-46 | Secrets are scanned in every pull request | A leaked key must be caught early | T-12 | Must | The gitleaks job passes on every pull request | CI | Implemented |
-| SR-47 | Dependencies are pinned, audited and listed in an SBOM on every pull request | Supply-chain visibility | T-13 | Must | `requirements.lock`, a passing pip-audit job and a CycloneDX artifact | CI | Partial (Dependabot and pinned actions planned) |
-| SR-48 | Tests and static analysis run on every pull request, and changes reach `main` through a reviewed pull request | Stops unreviewed or broken changes | T-17 | Must | Tests and Bandit pass; `main` needs one approval and green checks | CI, Review | Partial (branch protection planned) |
+| SR-47 | Dependencies are pinned, audited and listed in an SBOM on every pull request | Supply-chain visibility | T-13 | Must | `requirements.lock`, a passing pip-audit job and a CycloneDX artifact | CI | Implemented (Dependabot weekly updates and actions pinned by commit hash added in December) |
+| SR-48 | Tests and static analysis run on every pull request, and changes reach `main` through a reviewed pull request | Stops unreviewed or broken changes | T-17 | Must | Tests and Bandit pass; `main` needs one approval and green checks | CI, Review | Implemented (branch protection on `main`: one approval and green checks) |
 
 ## 4. Abuse and misuse cases
 
@@ -111,6 +127,11 @@ Assets: orders and totals, the ledger and `LEDGER_SECRET`, user accounts and rol
 | AC-07 | Someone calls payments-api directly with made-up payments | 401 without the key | SR-42 | `test_request_without_api_key_is_rejected`, `test_request_with_wrong_api_key_is_rejected` |
 | AC-08 | A person with database access changes an order total | The ledger check reports a problem | SR-29, SR-34 | `test_changing_an_order_is_detected`, `test_changing_the_status_directly_in_the_database_is_detected` |
 | AC-09 | A bot floods the chat to use up the AI quota | Rate limit, size limit and daily cap | SR-25 | `test_chat_is_rate_limited` |
+| AC-10 | A vendor tries to become admin, or an admin tries to make another admin from the web | Refused: only customer or vendor can be given, never to yourself or another admin | SR-49, SR-50 | `test_only_customer_or_vendor_can_be_given`, `test_admin_cannot_change_own_role`, `test_vendor_cannot_open_admin_pages` |
+| AC-11 | A vendor uploads an SVG with a script, a file with a `.png` name that is not a PNG, or a tiny file that opens as a huge image | All refused; accepted photos are re-drawn as a new WebP | SR-53 | `test_files_that_are_not_accepted_photos_are_rejected`, `test_huge_image_in_a_small_file_is_rejected` |
+| AC-12 | A customer changes the order id in the invoice address to read someone else's invoice | 404, the same as a missing order | SR-56 | `test_someone_elses_invoice_is_not_found` |
+| AC-13 | Someone at a computer where the owner forgot to sign out tries to change the password | Needs the current password; 5 wrong tries, then 429 | SR-57 | `test_wrong_current_password_is_refused_and_limited` |
+| AC-14 | A vendor writes HTML or a script into a product description | Refused with 422; nothing is saved | SR-51 | `test_html_in_the_description_is_rejected` |
 
 ## 5. Traceability matrix
 
@@ -164,15 +185,27 @@ Threat = id in the [threat model](threat-model.md). Test names are in `site/test
 | SR-44 | T-18 | `main.py` (`http_error`), `templates/error.html` | `test_unknown_page_shows_a_friendly_404_and_does_not_echo_the_address`, `test_unknown_product_page_is_the_same_friendly_404`, `test_scripts_and_api_calls_still_get_json_errors`, `test_wrong_method_is_a_405_with_json`, `test_logged_out_visitor_is_still_sent_to_login_for_unknown_pages` | Direct commit to `main` (2b8b19a), no PR |
 | SR-45 | T-09, T-11 | (P) `main.py`, `transaction_log.py` | (P) `test_payment_is_not_confirmed_if_log_cannot_be_saved`, `test_every_payment_is_logged_in_a_valid_chain`, `test_changing_an_old_entry_breaks_the_chain`, `test_deleting_an_entry_breaks_the_chain` | #18 |
 | SR-46 | T-12 | `.github/workflows/ci.yml` (gitleaks job) | CI run on each pull request | #3 |
-| SR-47 | T-13 | `requirements.lock`, `.github/workflows/ci.yml` (pip-audit, sbom) | CI run; finding F-001 fixed | #3 |
-| SR-48 | T-17 | `.github/workflows/ci.yml` (tests, tests-payments-api, bandit) | CI run; F-008 caught by Bandit | #3, #19, #21 |
+| SR-47 | T-13 | `requirements.lock`, `.github/workflows/ci.yml` (pip-audit, sbom), `.github/dependabot.yml` | CI run; findings F-001 and F-018 fixed | #3, Dependabot PR, #40 |
+| SR-48 | T-17 | `.github/workflows/ci.yml` (tests, tests-payments-api, bandit), branch protection on `main` | CI run; F-008 caught by Bandit; #40 blocked until checks were green | #3, #19, #21 |
+| SR-49 | T-20, T-22 | `auth.py` (`decide`, `VENDOR_PREFIX`) | `test_vendor_area_needs_vendor_or_admin_role`, `test_vendor_cannot_open_admin_pages`, `test_decide_rules_for_vendor_paths`, `test_customer_cannot_add_phones` | #40 |
+| SR-50 | T-20 | `user_admin_routes.py`, `auth.py` (`set_role`) | `test_only_customer_or_vendor_can_be_given`, `test_admin_cannot_change_own_role`, `test_admin_cannot_change_another_admin`, `test_role_change_needs_csrf_token`, `test_customer_and_vendor_cannot_change_roles` | #40 |
+| SR-51 | T-22 | `vendor_catalog.py` (models, `parse_money`), `vendor_routes.py` | `test_html_in_the_description_is_rejected`, `test_invalid_values_are_rejected`, `test_bad_price_update_is_rejected`, `test_adding_needs_csrf_token` | #40 |
+| SR-52 | T-22 | `vendor_catalog.py` (`slugify`, `make_sku`, `create()`) | `test_vendor_adds_a_phone`, `test_same_phone_twice_is_a_conflict`, `test_vendor_hides_and_shows_a_phone`, `test_unknown_product_or_variant_is_not_found` | #40 |
+| SR-53 | T-21 | `vendor_catalog.py` (`process_photo`), `vendor_routes.py` (`read_photo_form`) | `test_vendor_uploads_a_photo`, `test_hidden_data_in_the_photo_is_removed`, `test_files_that_are_not_accepted_photos_are_rejected`, `test_too_big_photo_is_rejected`, `test_huge_image_in_a_small_file_is_rejected`, `test_two_files_at_once_are_rejected`, `test_photo_upload_needs_csrf_token` | #40 |
+| SR-54 | T-21, T-22 | `vendor_routes.py` (`shop_photo`, `vendor_photo`) | `test_shop_serves_the_photo_only_for_phones_in_the_shop`, `test_customer_cannot_upload_or_see_the_preview` | #40 |
+| SR-55 | T-23, T-09 | `payment_history.py` (`safe_attempt`), `order_routes.py` | `test_order_page_shows_payment_attempts_safely`, `test_safe_attempt_keeps_only_safe_fields`, `test_order_page_still_works_when_the_payment_log_is_down` | #40 |
+| SR-56 | T-23 | `customer_routes.py` (`invoice`), `payment_history.py` (`invoice_payment`) | `test_customer_sees_the_invoice_of_a_paid_order`, `test_no_invoice_for_an_unpaid_order`, `test_no_invoice_when_the_paid_amount_is_different`, `test_no_invoice_for_a_cancelled_order`, `test_someone_elses_invoice_is_not_found`, `test_odd_invoice_ids_are_not_found` | #40 |
+| SR-57 | T-24, T-04 | `customer_routes.py` (`change_password`), `auth.py` (`change_password`) | `test_customer_changes_the_password`, `test_wrong_current_password_is_refused_and_limited`, `test_weak_or_wrong_new_passwords_are_refused`, `test_password_change_needs_csrf_token`, `test_password_page_needs_login` | #40 |
+| SR-58 | T-20, T-22 | `vendor_routes.py` (`log_change`, `log_rejected`), `user_admin_routes.py`, `customer_routes.py` | Review of the log lines in the code | #40 |
 
 ## 6. Threats without a requirement
 
 - T-19 (a teammate with Azure rights reads app settings) is an accepted risk (F-014). It is handled by rotating keys and removing the role at the end of the course, not by a code requirement.
+- T-25 (the admin users page shows all account emails and reads at most 500 accounts) is an accepted risk, recorded in the findings register, not a code requirement.
 
 ## 7. Known gaps in this document
 
 - The PR numbers for the login work (#1 to #4) and the order work are the main pull requests; smaller follow-up fixes are not listed one by one.
 - SR-41 and the CI rows are verified by review and by CI runs, not by unit tests.
-- Multi-factor login and password reset are not requirements yet; the planned design note will add them (see T-04).
+- Multi-factor login and password reset are not requirements; their designs are in `design-notes.md` (see T-04).
+- SR-58 is checked by reading the code, not by a unit test.
