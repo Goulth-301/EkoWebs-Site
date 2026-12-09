@@ -4,7 +4,7 @@ Rules (details in docs/security/login-design.md):
 - Firebase Authentication checks the password. We never store or hash passwords.
 - The browser only holds a Firebase session cookie: HttpOnly, Secure, SameSite=Lax.
 - Every path is private unless it is listed as public below (deny by default).
-- Roles live in Firebase custom claims: "customer" (default) or "admin".
+- Roles live in Firebase custom claims: "customer" (default), "vendor" or "admin".
 - Logs never contain passwords, cookies or plain email addresses.
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ from src.app.net import tls_context
 log = logging.getLogger("uvicorn.error")
 
 SESSION_SECONDS = 2 * 60 * 60
-ROLES = {"customer", "admin"}
+ROLES = {"customer", "vendor", "admin"}
 MAX_FORM_BYTES = 8192
 
 
@@ -154,6 +154,45 @@ def revoke_sessions(uid: str) -> None:
     auth.revoke_refresh_tokens(uid)
 
 
+def list_accounts(limit: int = 500) -> list[dict]:
+    """Accounts and their roles, for the admin users page (reads Firebase Authentication)."""
+    ensure_app()
+    from firebase_admin import auth
+
+    accounts = []
+    for record in auth.list_users().iterate_all():
+        role = (record.custom_claims or {}).get("role")
+        accounts.append({
+            "uid": record.uid,
+            "email": record.email or "",
+            "role": role if role in ROLES else "customer",
+            "disabled": bool(record.disabled),
+        })
+        if len(accounts) >= limit:
+            break
+    return sorted(accounts, key=lambda account: account["email"])
+
+
+def set_role(uid: str, role: str) -> None:
+    """Change one account's role and end its sessions, so the new role applies at the next sign-in."""
+    if role not in ROLES:
+        raise ValueError("unknown role")
+    ensure_app()
+    from firebase_admin import auth
+
+    auth.set_custom_user_claims(uid, {"role": role})
+    auth.revoke_refresh_tokens(uid)
+
+
+def change_password(uid: str, password: str) -> None:
+    """Set a new password and end every session of this account (all devices)."""
+    ensure_app()
+    from firebase_admin import auth
+
+    auth.update_user(uid, password=password)
+    auth.revoke_refresh_tokens(uid)
+
+
 # --- what each path needs (deny by default) -------------------------------
 
 PUBLIC_PATHS = {
@@ -162,6 +201,7 @@ PUBLIC_PATHS = {
 }
 PUBLIC_PREFIXES = ("/static/", "/product-images/", "/product/", "/api/products/")
 ADMIN_PREFIX = "/admin"
+VENDOR_PREFIX = "/vendor"
 
 
 def decide(path: str, user: User | None) -> str:
@@ -170,6 +210,10 @@ def decide(path: str, user: User | None) -> str:
         if user is None:
             return "login"
         return "allow" if user.role == "admin" else "forbidden"
+    if path == VENDOR_PREFIX or path.startswith(VENDOR_PREFIX + "/"):
+        if user is None:
+            return "login"
+        return "allow" if user.role in ("vendor", "admin") else "forbidden"
     if path in PUBLIC_PATHS or path.startswith(PUBLIC_PREFIXES):
         return "allow"
     return "allow" if user else "login"
@@ -179,7 +223,7 @@ async def authorize(request: Request, call_next):
     """Middleware: runs before every route."""
     path = request.url.path
     cookie = request.cookies.get(session_cookie_name())
-    user = read_session(cookie, check_revoked=path.startswith(ADMIN_PREFIX)) if cookie else None
+    user = read_session(cookie, check_revoked=path.startswith((ADMIN_PREFIX, VENDOR_PREFIX))) if cookie else None
     request.state.user = user
     verdict = decide(path, user)
     if verdict == "allow":

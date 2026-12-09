@@ -138,9 +138,13 @@ async def logout(request: Request):
     return response
 
 
+ACCOUNT_NOTICES = {"password": "Password changed. Your other devices were signed out."}
+
+
 @router.get("/account", include_in_schema=False)
 async def account(request: Request):
-    return render(request, "account.html", user=request.state.user)
+    notice = ACCOUNT_NOTICES.get(request.query_params.get("done", ""))
+    return render(request, "account.html", user=request.state.user, notice=notice)
 
 
 @router.get("/admin", include_in_schema=False)

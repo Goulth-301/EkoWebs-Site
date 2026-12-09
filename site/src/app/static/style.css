@@ -557,3 +557,42 @@ h1, h2, h3, p { margin-top: 0; }
   .editorial-hero { border-radius: 13px; }
   .contact-form { padding: 19px; }
 }
+
+/* --- Vendor area (catalog management) --- */
+.vendor-form { display: flex; flex-direction: column; gap: 15px; }
+.vendor-form .eyebrow { margin: 10px 0 0; }
+.field select, .field textarea { width: 100%; padding: 0 13px; border: 1px solid #ccd5cf; border-radius: 7px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; }
+.field select { height: 46px; }
+.field textarea { min-height: 110px; padding: 10px 13px; resize: vertical; line-height: 1.6; }
+.field select:focus, .field textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+.field-hint { margin: 0; color: var(--muted); font-size: 11px; font-weight: 400; }
+.variant-form { padding: 14px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto; align-items: end; gap: 10px; border-bottom: 1px solid var(--line); }
+.variant-title { grid-column: 1 / -1; margin: 0; font-size: 13px; font-weight: 650; text-transform: capitalize; }
+.check-field { height: 46px; display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .variant-form { grid-template-columns: 1fr 1fr; }
+}
+
+/* Vendor photo card (right column of the edit page) */
+.vendor-photo { display: flex; flex-direction: column; gap: 14px; }
+.vendor-photo-frame { width: 100%; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #f6f8f5; }
+.vendor-photo-frame img { width: 100%; height: 100%; padding: 10px; object-fit: contain; }
+.field input[type="file"] { height: auto; padding: 10px; font-size: 12px; }
+.vendor-photo .status-form { margin: 0; }
+
+/* --- Customer area: payments on the order page, invoice, account notice --- */
+.payment-ok { color: var(--green); }
+.payment-failed { color: var(--amber); }
+.account-notice { width: fit-content; margin-top: 14px; padding: 8px 12px; border-radius: 8px; background: var(--soft-green); color: var(--green-dark); font-size: 12px; }
+.invoice-layout { grid-template-columns: minmax(0, 820px); justify-content: center; }
+.invoice-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 18px; }
+.invoice-parties p { margin: 0; font-size: 12px; line-height: 1.7; }
+.invoice-table { width: 100%; margin-bottom: 10px; border-collapse: collapse; font-size: 12px; }
+.invoice-table th { padding: 8px 6px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+.invoice-table td { padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.invoice-table th:not(:first-child), .invoice-table td:not(:first-child) { text-align: right; white-space: nowrap; }
+@media print {
+  .announcement, .site-header, .agent-fab, .no-print { display: none !important; }
+  .invoice-layout { padding: 0; }
+  .invoice { border: 0; box-shadow: none; }
+}

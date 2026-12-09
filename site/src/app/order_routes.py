@@ -5,7 +5,7 @@ import re
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 
-from src.app import auth, orders
+from src.app import auth, orders, payment_history
 from src.app.account import TEMPLATES, render
 
 router = APIRouter()
@@ -95,8 +95,10 @@ def order_page(request: Request, order: dict, status: int = 200, error: str | No
     user = request.state.user
     next_statuses = [s for s in orders.STATUSES if s in orders.TRANSITIONS[order["status"]]] if user.role == "admin" else []
     can_cancel = user.role != "admin" and order["uid"] == user.uid and order["status"] == "placed"
+    attempts = payment_history.attempts(order["id"])  # None = the payment log is unavailable
+    invoice_ready = payment_history.invoice_payment(order, attempts) is not None
     return render(request, "order.html", status, order=order, error=error, next_statuses=next_statuses,
-                  can_cancel=can_cancel, active_page="account")
+                  can_cancel=can_cancel, payments=attempts, invoice_ready=invoice_ready, active_page="account")
 
 
 @router.get("/orders/{order_id}", include_in_schema=False)

@@ -8,6 +8,17 @@
         <div class="checkout-item"><span>{{ line.name }} × {{ line.qty }}</span><strong>{{ (line.unitPricePLN * line.qty) | money }}</strong></div>
       {% endfor %}
       <div class="summary-total"><span>Total</span><strong>{{ order.totalPLN | money }}</strong></div>
+      <p class="eyebrow">Payment</p>
+      {% if payments is none %}
+        <p class="field-hint">Payment details are temporarily unavailable.</p>
+      {% else %}
+        {% for payment in payments %}
+          <div class="checkout-item"><span>{{ payment.at | nicedate }} · card •••• {{ payment.cardLast4 }}{% if payment.authCode %} · auth code {{ payment.authCode }}{% endif %}</span><strong class="{{ 'payment-ok' if payment.approved else 'payment-failed' }}">{{ payment.result }}</strong></div>
+        {% else %}
+          <p class="field-hint">No payment yet.</p>
+        {% endfor %}
+      {% endif %}
+      {% if invoice_ready %}<p><a class="button button-outline button-small" href="/orders/{{ order.id }}/invoice">View invoice</a></p>{% endif %}
       {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
       {% if can_cancel %}
         <form method="post" action="/orders/{{ order.id }}/cancel" class="status-form">

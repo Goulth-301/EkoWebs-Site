@@ -10,8 +10,9 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from src.app import account, auth, chat_routes, order_routes, payment_routes
-from src.app.catalog import PHOTO_DIRECTORY, PRODUCTS, Product, find_product, search_products
+from src.app import (account, auth, catalog, chat_routes, customer_routes, order_routes, payment_routes,
+                     user_admin_routes, vendor_routes)
+from src.app.catalog import PHOTO_DIRECTORY, Product, find_product, search_products
 
 
 APP_DIR = Path(__file__).parent
@@ -74,6 +75,9 @@ app.include_router(account.router)
 app.include_router(order_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(chat_routes.router)
+app.include_router(user_admin_routes.router)
+app.include_router(vendor_routes.router)
+app.include_router(customer_routes.router)
 
 
 @app.middleware("http")
@@ -95,7 +99,7 @@ class ProductList(BaseModel):
 
 @app.get("/", include_in_schema=False)
 async def home(request: Request):
-    featured = find_product("iphone-17e") or PRODUCTS[0]
+    featured = find_product("iphone-17e") or catalog.PRODUCTS[0]
     featured_prices = [variant.pricePLN for variant in featured.variants]
     return TEMPLATES.TemplateResponse(
         request=request,
@@ -110,11 +114,11 @@ async def home(request: Request):
 
 @app.get("/shop", include_in_schema=False)
 async def shop(request: Request):
-    brands = sorted({product.brand for product in PRODUCTS})
+    brands = sorted({product.brand for product in catalog.PRODUCTS})
     return TEMPLATES.TemplateResponse(
         request=request,
         name="shop.html",
-        context={"active_page": "shop", "brands": brands, "product_count": len(PRODUCTS)},
+        context={"active_page": "shop", "brands": brands, "product_count": len(catalog.PRODUCTS)},
     )
 
 

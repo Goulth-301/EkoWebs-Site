@@ -1,8 +1,11 @@
-"""Read the phone catalog (local JSON files or Firestore) and local product photos.
+"""Read the phone catalog (local JSON files or Firestore) and the product photos.
 
 The catalog comes from the checked-in JSON files by default. Set the environment
 variable CATALOG_SOURCE=firestore to read it from Firestore instead (see README).
 If Firestore cannot be reached, the site falls back to the JSON files and logs why.
+
+Photos: a photo uploaded by a vendor (Firestore "productImages", only with
+CATALOG_SOURCE=firestore) wins over a photo in items-pictures/.
 """
 
 import json
@@ -10,6 +13,7 @@ import logging
 import os
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -97,7 +101,21 @@ def _fetch_collection(db, name: str, allowed: set[str]) -> list[dict[str, Any]]:
     return rows
 
 
-def _read_firestore() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def _photo_versions(db) -> dict[str, str]:
+    """{product id: photo version} for the vendor photos. Reads only the version field,
+    never the pictures themselves. A problem here only means "no vendor photos"."""
+    try:
+        return {
+            snapshot.id: str(version)
+            for snapshot in db.collection("productImages").select(["version"]).stream()
+            if (version := (snapshot.to_dict() or {}).get("version"))
+        }
+    except Exception as exc:
+        logger.warning("Could not read the vendor photo list (%s); using local photos only", type(exc).__name__)
+        return {}
+
+
+def _read_firestore() -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, str]]:
     db = _firestore_client()
     products = _fetch_collection(db, "products", set(Product.model_fields) - {"variants", "imageUrl"})
     variants = _fetch_collection(db, "variants", set(Variant.model_fields))
@@ -106,10 +124,11 @@ def _read_firestore() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     # Firestore returns documents sorted by id; keep the display order of products.json.
     order = {row["id"]: index for index, row in enumerate(_read_json(PRODUCT_DATA / "products.json"))}
     products.sort(key=lambda row: (order.get(row["id"], len(order)), row["id"]))
-    return products, variants
+    return products, variants, _photo_versions(db)
 
 
-def _build_products(product_rows: list[dict[str, Any]], variant_rows: list[dict[str, Any]]) -> tuple[Product, ...]:
+def _build_products(product_rows: list[dict[str, Any]], variant_rows: list[dict[str, Any]],
+                    photo_versions: dict[str, str] | None = None) -> tuple[Product, ...]:
     variants_by_product: dict[str, list[Variant]] = {}
 
     for row in variant_rows:
@@ -124,8 +143,15 @@ def _build_products(product_rows: list[dict[str, Any]], variant_rows: list[dict[
                 key=lambda item: (item.pricePLN, item.storageGB, item.color, item.sku),
             )
         )
+        if not variants:  # a phone with nothing to buy is not shown in the shop
+            continue
         image_path = PHOTO_DIRECTORY / f"{row['id']}.webp"
-        image_url = f"/product-images/{image_path.name}" if image_path.is_file() else None
+        if photo_versions and row["id"] in photo_versions:  # uploaded by a vendor
+            image_url = f"/product/{row['id']}/image?v={quote(photo_versions[row['id']])}"
+        elif image_path.is_file():
+            image_url = f"/product-images/{image_path.name}"
+        else:
+            image_url = None
         products.append(Product.model_validate({**row, "variants": variants, "imageUrl": image_url}))
 
     return tuple(products)
@@ -148,13 +174,28 @@ def _load_products() -> tuple[tuple[Product, ...], str]:
     return products, "json"
 
 
-PRODUCTS, CATALOG_SOURCE_USED = _load_products()
-PRODUCTS_BY_ID = {product.id: product for product in PRODUCTS}
-VARIANTS_BY_SKU = {
-    variant.sku: (product, variant)
-    for product in PRODUCTS
-    for variant in product.variants
-}
+def reload() -> None:
+    """Read the catalog again (used after a vendor adds or changes a phone).
+
+    Other modules must read catalog.PRODUCTS (not a copy made at import time),
+    so they always see the latest catalog.
+    """
+    global PRODUCTS, CATALOG_SOURCE_USED, PRODUCTS_BY_ID, VARIANTS_BY_SKU
+    products, source = _load_products()
+    PRODUCTS_BY_ID = {product.id: product for product in products}
+    VARIANTS_BY_SKU = {
+        variant.sku: (product, variant)
+        for product in products
+        for variant in product.variants
+    }
+    PRODUCTS, CATALOG_SOURCE_USED = products, source
+
+
+PRODUCTS: tuple[Product, ...] = ()
+CATALOG_SOURCE_USED = "json"
+PRODUCTS_BY_ID: dict[str, Product] = {}
+VARIANTS_BY_SKU: dict[str, tuple[Product, Variant]] = {}
+reload()
 
 
 def find_product(product_id: str) -> Product | None:

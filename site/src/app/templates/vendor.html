@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Vendor — Eko-Webs{% endblock %}
+{% block content %}
+  <section class="page-intro compact-intro" aria-labelledby="vendor-title"><p class="eyebrow">Vendor</p><h1 id="vendor-title">Your catalog.</h1><p>Add phones, change prices and stock, or hide a phone from the shop. Nothing is ever deleted.</p></section>
+  <section class="checkout-layout">
+    <div class="checkout-card">
+      {% if notice %}<p class="demo-disclaimer" role="status">{{ notice }}</p>{% endif %}
+      {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+      <p><a class="button button-primary" href="/vendor/products/new">Add a phone <span aria-hidden="true">→</span></a></p>
+      {% for product in products %}
+        <div class="checkout-item">
+          <span><a class="text-link" href="/vendor/products/{{ product.id }}">{{ product.name }}</a> · {{ product.brand | capitalize }} · {{ product.variants | length }} variant{{ '' if product.variants | length == 1 else 's' }}</span>
+          <strong>{{ 'In the shop' if product.active else 'Hidden' }}</strong>
+        </div>
+      {% else %}
+        <p>No phones yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
