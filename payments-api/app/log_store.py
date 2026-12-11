@@ -1,11 +1,11 @@
-"""Where the transaction log is saved.
+"""Storage for the transaction log.
 
-FirestoreLogStore  the real one: collection "transactions" in Firestore.
-MemoryLogStore     a fake one for tests: a Python list, no internet needed.
+In production the entries go to Firestore (collection "transactions").
+In the tests we use MemoryLogStore instead, which keeps them in a Python list,
+so no internet or Firebase account is needed.
 
-Both have the same methods:
-    save(order_id, response) -> TransactionLog
-    has_approved(order_id) -> bool   (is this order already paid?)
+Both classes work the same way: save() adds a new entry to the chain, and
+has_approved() tells us if an order was already paid.
 """
 
 from google.cloud import firestore
@@ -17,7 +17,7 @@ from app.transaction_log import GENESIS_HASH, build_log_entry
 
 
 class MemoryLogStore:
-    """Fake log store for tests. Keeps the entries in a list."""
+    """Fake log store for the tests, keeps the entries in a list."""
 
     def __init__(self):
         self.entries = []
@@ -42,7 +42,7 @@ class MemoryLogStore:
 
 
 class FirestoreLogStore:
-    """Real log store. Saves each entry in the "transactions" collection."""
+    """Saves each entry in the "transactions" collection."""
 
     def save(self, order_id: str, response: PaymentResponse) -> TransactionLog:
         db = get_db()
@@ -50,7 +50,6 @@ class FirestoreLogStore:
         return _save_in_transaction(transaction, db, order_id, response)
 
     def has_approved(self, order_id: str) -> bool:
-        """True if this order already has an approved payment."""
         db = get_db()
         query = db.collection("transactions").where(filter=FieldFilter("orderId", "==", order_id))
         for snapshot in query.stream():
@@ -61,11 +60,9 @@ class FirestoreLogStore:
 
 @firestore.transactional
 def _save_in_transaction(transaction, db, order_id: str, response: PaymentResponse) -> TransactionLog:
-    """Read the end of the chain and write the new entry in ONE transaction.
-
-    If two payments arrive at the same time, Firestore retries one of them,
-    so they can never both use the same prevHash.
-    """
+    """Reads the end of the chain and writes the new entry in one transaction.
+    If two payments come at the same time, Firestore retries one of them,
+    so they can't both use the same prevHash."""
     chain_ref = db.collection("transactionsMeta").document("chain")
     chain = chain_ref.get(transaction=transaction)
     if chain.exists:
@@ -77,6 +74,6 @@ def _save_in_transaction(transaction, db, order_id: str, response: PaymentRespon
 
     entry = build_log_entry(order_id, response, stan, prev_hash)
     entry_ref = db.collection("transactions").document(entry.stan)
-    transaction.create(entry_ref, entry.model_dump())  # create() fails if it already exists
+    transaction.create(entry_ref, entry.model_dump())  # create() fails if the doc exists, so we never overwrite a log
     transaction.set(chain_ref, {"lastHash": entry.entryHash, "lastStan": stan})
     return entry

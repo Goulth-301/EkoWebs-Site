@@ -1,17 +1,8 @@
-"""Validate the catalog data files before anything is uploaded.
+"""Checks the catalog files before uploading (run: python seed/validate.py).
 
-Run from the repo root:
-    python seed/validate.py
-
-Checks, in order:
-  1. Each product and variant matches seed/schema.py (types, allowed values, rules).
-  2. No duplicate product ids or SKUs.
-  3. Every variant points to an existing product, with the same category.
-  4. pricePLN equals priceUSD * USD_TO_PLN (our fixed exchange rate).
-  5. Every product has at least one variant.
-
-All problems are listed at once, so you can fix them in one go.
-Exits with code 1 if anything is wrong, so other scripts can stop early.
+It checks the schema, duplicate ids and SKUs, that every variant has a product of
+the same category, that pricePLN = priceUSD * 4 and that every product has a
+variant. It shows all problems at once and exits with 1 if something is wrong.
 """
 
 from __future__ import annotations
@@ -24,11 +15,10 @@ from pydantic import ValidationError
 
 from schema import PRODUCT_ADAPTER, VARIANT_ADAPTER
 
-# Data lives in one folder per batch, each with products.json and variants.json:
-#   seed/data/sample/   seed/data/phones/   seed/data/laptops/ ...
+# one folder per batch (sample, phones...), each with products.json and variants.json
 DATA_DIR = Path(__file__).parent / "data"
 
-# Fixed exchange rate for this project: 1 USD = 4 PLN
+# fixed rate for the project
 USD_TO_PLN = 4
 
 
@@ -41,7 +31,7 @@ def _load_json_list(path: Path) -> list[dict]:
 
 
 def _load_all(filename: str) -> list[tuple[str, dict]]:
-    """Read every seed/data/<folder>/<filename>. Returns (folder, item) pairs."""
+    """Reads every seed/data/<folder>/<filename> and returns (folder, item) pairs."""
     files = sorted(DATA_DIR.glob(f"*/{filename}"))
     if not files:
         raise SystemExit(f"No {filename} found in {DATA_DIR}/<folder>/")
@@ -57,7 +47,7 @@ def _describe(error: ValidationError) -> str:
 
 
 def load_and_validate() -> tuple[list, list, list[str]]:
-    """Return (products, variants, errors). Valid items are pydantic models."""
+    """Returns (products, variants, errors)."""
     errors: list[str] = []
     products, variants = [], []
 

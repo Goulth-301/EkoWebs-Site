@@ -1,19 +1,13 @@
-"""Upload the validated catalog to Firestore.
+"""Uploads the catalog to Firestore.
 
-Run from the repo root:
-    python seed/upload.py --dry-run   # validate and show what would be written
-    python seed/upload.py             # validate, ask for confirmation, then write
+From the repo root:
+    python seed/upload.py --dry-run   (only shows what would be written)
+    python seed/upload.py
 
-Authentication uses your Google login (Application Default Credentials):
-    gcloud auth application-default login
-No key file is needed or stored anywhere.
-
-Behaviour:
-  - Data is validated first (seed/validate.py). Nothing is written if there are errors.
-  - Document ids are the product id and the SKU, so running this again updates
-    the same documents instead of creating duplicates.
-  - createdAt is kept from the first upload; updatedAt is refreshed every run.
-  - Documents that exist in Firestore but not in the JSON files are NOT deleted.
+It uses your Google login (gcloud auth application-default login), no key file.
+The data is validated first and nothing is written if there are errors. The
+document ids are the product id and the SKU, so running it again updates the same
+documents. Documents that are not in the JSON files are not deleted.
 """
 
 from __future__ import annotations
@@ -26,11 +20,11 @@ from pathlib import Path
 from validate import load_and_validate
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BATCH_SIZE = 400  # Firestore allows up to 500 writes per batch
+BATCH_SIZE = 400  # Firestore allows max 500 writes per batch
 
 
 def read_project_id() -> str:
-    """Read the default Firebase project from .firebaserc, so it is not hard-coded."""
+    """Reads the project id from .firebaserc, so it is not in the code."""
     rc = REPO_ROOT / ".firebaserc"
     try:
         return json.loads(rc.read_text(encoding="utf-8"))["projects"]["default"]
@@ -39,10 +33,10 @@ def read_project_id() -> str:
 
 
 def upload_collection(db, firestore, name: str, docs: dict[str, dict]) -> tuple[int, int]:
-    """Write docs (id -> data) to a collection. Returns (created, updated)."""
+    """Writes the docs to a collection and returns (created, updated)."""
     collection = db.collection(name)
 
-    # Find which documents already exist, and keep their createdAt.
+    # keep the createdAt of the documents that already exist
     existing: dict[str, object] = {}
     for snap in collection.select(["createdAt"]).stream():
         existing[snap.id] = (snap.to_dict() or {}).get("createdAt")
@@ -97,7 +91,7 @@ def main() -> int:
         print("Cancelled. Nothing was written.")
         return 1
 
-    # Imported here so --dry-run works even before firebase-admin is installed.
+    # imported here so --dry-run works without firebase-admin installed
     import firebase_admin
     from firebase_admin import firestore
 

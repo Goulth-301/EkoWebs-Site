@@ -7,11 +7,11 @@ from app.log_store import MemoryLogStore
 from app.main import app, get_log_store
 from app.transaction_log import verify_chain
 
-# The shared key between the store and this service. Only for tests.
+# only for the tests
 TEST_API_KEY = "test-key-" + "k" * 32
 os.environ["PAYMENTS_API_KEY"] = TEST_API_KEY
 
-# In the tests we use a fake log store, so we don't need Firestore.
+# fake log store, so the tests don't need Firestore
 memory_store = MemoryLogStore()
 
 
@@ -24,9 +24,9 @@ client = TestClient(app, headers={"X-Api-Key": TEST_API_KEY})
 
 
 def payment(**changes):
-    """A valid payment for a NEW order (each call gets its own order id)."""
+    """A valid payment, every call gets a new order id."""
     data = {
-        "orderId": secrets.token_hex(8),  # same format as the store's orders, e.g. "a3f09c1b2d4e5f67"
+        "orderId": secrets.token_hex(8),
         "amount": 499900,
         "currency": "PLN",
         "cardNumber": "4111 1111 1111 1111",
@@ -135,13 +135,11 @@ def use_broken_store():
 def test_payment_is_not_confirmed_if_log_cannot_be_saved():
     app.dependency_overrides[get_log_store] = use_broken_store
     response = client.post("/payments", json=payment())
-    app.dependency_overrides[get_log_store] = use_memory_store  # put the fake store back
+    app.dependency_overrides[get_log_store] = use_memory_store
 
     assert response.status_code == 503
     assert "Firestore" not in response.text
 
-
-# --- new: who may call us, and paying twice ---------------------------------
 
 def test_request_without_api_key_is_rejected():
     no_key = TestClient(app)

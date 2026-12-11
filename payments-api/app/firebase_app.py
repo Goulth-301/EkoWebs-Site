@@ -1,20 +1,12 @@
-"""Starts the Firebase Admin SDK once (used for Firestore).
-
-Same setup as site/src/app/firebase_app.py, so both services use
-the same environment variables.
-"""
+"""Starts Firebase once. Same setup as the shop, so both use the same settings."""
 import base64
 import json
 import os
 
 
 def ensure_app():
-    """Return the Firebase app, creating it on first use.
-
-    On Azure, set FIREBASE_SERVICE_ACCOUNT_B64 (base64 of the service account JSON).
-    On your computer, leave it unset and log in once with:
-        gcloud auth application-default login
-    """
+    """On Azure it uses FIREBASE_SERVICE_ACCOUNT_B64. On your computer leave it empty
+    and log in with: gcloud auth application-default login"""
     import firebase_admin
     from firebase_admin import credentials
 
@@ -30,7 +22,6 @@ def ensure_app():
 
 
 def get_db():
-    """Return a Firestore client."""
     from firebase_admin import firestore
 
     ensure_app()

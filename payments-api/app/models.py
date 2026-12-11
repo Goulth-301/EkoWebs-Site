@@ -1,12 +1,9 @@
-"""Data models for the payments API.
+"""Models for the payments API.
 
-PaymentRequest   what the store sends us. Contains card data: it is used to decide
-                 the payment and then thrown away. It is NEVER saved or logged.
-PaymentResponse  what we answer to the store.
-TransactionLog   what we save in Firestore, in ISO 8583 style, with the card masked.
-
-Amounts are integers in minor units (grosze / cents): 499900 means 4,999.00.
-This avoids the rounding errors of float, the same rule as in the product catalog.
+PaymentRequest comes from the shop and has the card data, we only use it to decide.
+PaymentResponse is what we answer, and TransactionLog is what we save in Firestore
+(ISO 8583 style, card masked). Amounts are in grosze (499900 = 4999.00 zł) so we
+don't get float rounding errors, same as in the catalog.
 """
 
 from __future__ import annotations
@@ -17,41 +14,30 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 
-# ---------------------------------------------------------------------------
-# Reusable types
-# ---------------------------------------------------------------------------
-
 Currency = Literal["PLN"]
-# ISO 4217 numeric currency codes, used in ISO 8583 field 49.
+# ISO 4217 numeric code, used in field 49
 CURRENCY_NUMERIC: dict[str, str] = {"PLN": "985"}
 
-# Between 0.01 and 100,000.00
+# 0.01 to 100 000.00 zł
 Amount = Annotated[int, Field(gt=0, le=10_000_000)]
 
-# Order ids created by the store: 16 hex characters, e.g. "a3f09c1b2d4e5f67"
-# (the format of site/src/app/orders.py). "ORD-..." ids are still accepted for tests.
+# order ids from the shop are 16 hex characters, "ORD-..." is only for the tests
 OrderId = Annotated[str, Field(pattern=r"^([0-9a-f]{16}|ORD-[A-Z0-9]{6,20})$")]
 
 
 class Strict(BaseModel):
-    """Base for every model: unknown fields are errors and objects can't be changed."""
+    """Unknown fields are errors and the objects can't be changed."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-# ---------------------------------------------------------------------------
-# What the store sends
-# ---------------------------------------------------------------------------
-
-
 class PaymentRequest(Strict):
-    """A card payment request coming from the store's backend."""
+    """Payment request from the shop."""
 
     orderId: OrderId
     amount: Amount
     currency: Currency
-    # SecretStr hides the value if the object is printed or logged by mistake:
-    # print(payment) shows cardNumber=SecretStr('**********') instead of the number.
+    # SecretStr hides the card and CVV if the object is printed or logged by mistake
     cardNumber: SecretStr
     expiryMonth: int = Field(ge=1, le=12)
     expiryYear: int = Field(ge=2000, le=2099)
@@ -60,9 +46,8 @@ class PaymentRequest(Strict):
     @field_validator("cardNumber")
     @classmethod
     def _check_card_number(cls, value: SecretStr) -> SecretStr:
-        # Spaces are allowed ("4111 1111 1111 1111") and removed.
         digits = value.get_secret_value().replace(" ", "")
-        # [0-9] instead of isdigit(): isdigit() also accepts symbols like "²".
+        # not isdigit(), because it also accepts things like "²"
         if not re.fullmatch(r"[0-9]{13,19}", digits):
             raise ValueError("card number must have 13 to 19 digits")
         return SecretStr(digits)
@@ -75,18 +60,13 @@ class PaymentRequest(Strict):
         return value
 
     def masked_pan(self) -> str:
-        """Card number with only the first 6 and last 4 digits visible (PCI DSS)."""
+        """Only the first 6 and last 4 digits are visible (like PCI DSS asks)."""
         pan = self.cardNumber.get_secret_value()
         return pan[:6] + "*" * (len(pan) - 10) + pan[-4:]
 
 
-# ---------------------------------------------------------------------------
-# What we answer
-# ---------------------------------------------------------------------------
-
-
 class PaymentResponse(Strict):
-    """The result of a payment, sent back to the store."""
+    """Result of the payment that we send back to the shop."""
 
     transactionId: str
     approved: bool
@@ -99,17 +79,11 @@ class PaymentResponse(Strict):
     transmittedAt: datetime
 
 
-# ---------------------------------------------------------------------------
-# What we save in Firestore
-# ---------------------------------------------------------------------------
-
-
 class TransactionLog(Strict):
-    """One entry of the transaction log, modelled on an ISO 8583 authorization response.
+    """One entry of the log, based on an ISO 8583 authorization response.
 
-    Entries form a hash chain: entryHash is computed from this entry's data plus
-    prevHash (the entryHash of the previous entry). Changing or deleting an old
-    entry breaks the chain, so tampering can be detected.
+    entryHash is made from this entry plus prevHash (the hash of the entry before),
+    so if someone changes or deletes an old entry the chain breaks.
     """
 
     mti: Literal["0110"]  # message type: authorization response
