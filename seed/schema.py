@@ -1,15 +1,9 @@
-"""Catalog schema for Firestore: what a valid product and variant look like.
+"""Schema of the catalog in Firestore.
 
-Firestore itself accepts any field, so the structure of our data lives here.
-The seed scripts validate every item against these models before uploading,
-and the backend can reuse them to read data.
-
-Collections:
-    products/{id}   one document per model, e.g. "iphone-11"
-    variants/{sku}  one document per thing you can buy, e.g. "APL-IP11-128-BLK"
-
-Prices are integers in minor units (cents / groszy): 54900 means 549.00.
-createdAt / updatedAt are added by the upload script, not written in the data files.
+Firestore accepts any field, so we check every product and variant here before
+uploading. products/{id} has one document per model and variants/{sku} one per
+thing you can buy. Prices are in cents/grosze. createdAt and updatedAt are added
+by upload.py.
 """
 
 from __future__ import annotations
@@ -18,15 +12,11 @@ from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator, model_validator
 
-# ---------------------------------------------------------------------------
-# Reusable field types
-# ---------------------------------------------------------------------------
-
-# lowercase words joined by hyphens: "iphone-11", "apple"
+# like "iphone-11"
 Slug = Annotated[str, Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", min_length=2, max_length=80)]
-# uppercase codes joined by hyphens: "APL-IP11-128-BLK"
+# like "APL-IP11-128-BLK"
 Sku = Annotated[str, Field(pattern=r"^[A-Z0-9]+(-[A-Z0-9]+)*$", min_length=3, max_length=40)]
-# money in minor units, between 0.01 and 100,000.00
+# 0.01 to 100 000.00
 Cents = Annotated[int, Field(gt=0, le=10_000_000)]
 
 Category = Literal["phones", "laptops", "desktops", "audio", "peripherals", "accessories"]
@@ -42,21 +32,17 @@ RamGB = Literal[4, 6, 8, 12, 16, 18, 24, 32, 36, 48, 64, 96, 128]
 
 
 class Strict(BaseModel):
-    """Base for every model: unknown fields are errors, and "5" is not accepted as 5."""
+    """Unknown fields are errors and "5" is not accepted as 5."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
 
 
 def _no_markup(value: str) -> str:
-    """Reject HTML-like text before product descriptions are stored or displayed."""
+    """No HTML in names or descriptions."""
     if "<" in value or ">" in value:
         raise ValueError("must not contain '<' or '>'")
     return value.strip()
 
-
-# ---------------------------------------------------------------------------
-# Specs: fixed characteristics of a product model (one set per category)
-# ---------------------------------------------------------------------------
 
 class PhoneSpecs(Strict):
     screenInches: float = Field(ge=4, le=8)
@@ -139,10 +125,6 @@ class AccessorySpecs(Strict):
         return self
 
 
-# ---------------------------------------------------------------------------
-# Products: collection "products"
-# ---------------------------------------------------------------------------
-
 class ProductBase(Strict):
     id: Slug
     name: str = Field(min_length=2, max_length=100)
@@ -192,10 +174,6 @@ Product = Annotated[
 ]
 
 
-# ---------------------------------------------------------------------------
-# Variants: collection "variants" (what the customer actually buys)
-# ---------------------------------------------------------------------------
-
 class VariantBase(Strict):
     sku: Sku
     productId: Slug
@@ -207,7 +185,7 @@ class VariantBase(Strict):
 
 class PhoneVariant(VariantBase):
     category: Literal["phones"]
-    ramGB: RamGB  # some phones change RAM with storage (e.g. Galaxy S26 Ultra 1TB has 16GB)
+    ramGB: RamGB  # some phones have more RAM in the bigger storage versions
     storageGB: StorageGB
     color: Slug
 
@@ -246,15 +224,12 @@ Variant = Annotated[
     Field(discriminator="category"),
 ]
 
-# Use these to validate plain dicts (e.g. loaded from JSON)
+# to validate dicts loaded from the JSON files
 PRODUCT_ADAPTER: TypeAdapter[Product] = TypeAdapter(Product)
 VARIANT_ADAPTER: TypeAdapter[Variant] = TypeAdapter(Variant)
 
 
-# ---------------------------------------------------------------------------
-# Quick self-test: python seed/schema.py
-# ---------------------------------------------------------------------------
-
+# quick test: python seed/schema.py
 if __name__ == "__main__":
     product = PRODUCT_ADAPTER.validate_python({
         "id": "iphone-11",
