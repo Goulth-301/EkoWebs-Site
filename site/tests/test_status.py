@@ -30,8 +30,7 @@ def status_of(oid):
     return orders.repo().get(oid)["status"]
 
 
-# --- the life cycle ---------------------------------------------------------
-
+# the life cycle
 def test_admin_moves_an_order_through_the_whole_life_cycle():
     ana, boss = signed_in("ana@example.test"), signed_in("boss@example.test")
     oid = place(ana)
@@ -64,8 +63,7 @@ def test_unknown_statuses_are_refused(bad):
     assert status_of(oid) == "placed"
 
 
-# --- who may change it ------------------------------------------------------
-
+# who may change it
 def test_customers_cannot_use_the_admin_route():
     ana = signed_in("ana@example.test")
     oid = place(ana)
@@ -120,8 +118,7 @@ def test_unknown_or_odd_order_ids_are_not_found():
         assert boss.post(f"/admin/orders/{oid}/status", data={"status": "paid", "csrf_token": boss.token}).status_code == 404
 
 
-# --- the ledger records every change ----------------------------------------
-
+# the ledger records every change
 def test_every_change_adds_a_ledger_entry_and_keeps_the_chain_valid(caplog):
     ana, boss = signed_in("ana@example.test"), signed_in("boss@example.test")
     oid = place(ana)
@@ -157,8 +154,7 @@ def test_missing_ledger_key_fails_closed(monkeypatch):
     assert status_of(oid) == "placed"
 
 
-# --- pages ------------------------------------------------------------------
-
+# pages
 def test_pages_show_the_right_controls():
     ana, boss = signed_in("ana@example.test"), signed_in("boss@example.test")
     oid = place(ana)
@@ -177,8 +173,7 @@ def test_transition_table_has_no_way_out_of_final_states():
     assert set(orders.TRANSITIONS) == set(orders.STATUSES)
 
 
-# --- the rules themselves (second layer, in case a route is ever added carelessly) ---
-
+# the rules themselves (second layer, in case a route is added carelessly)
 ANA = auth.User(uid="uid-ana", email="ana@example.test", role="customer")
 BEN = auth.User(uid="uid-ben", email="ben@example.test", role="customer")
 BOSS = auth.User(uid="uid-boss", email="boss@example.test", role="admin")

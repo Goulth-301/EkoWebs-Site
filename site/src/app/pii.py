@@ -1,8 +1,4 @@
-"""Hides personal data in text before it is sent to the AI model or stored.
-
-It masks email addresses, card numbers (Luhn-checked) and long digit strings such as
-phone or ID numbers. Dates, prices and our 16-character order ids are left alone.
-"""
+"""Masks emails, card numbers and long digit strings before text goes to the AI or is stored."""
 import re
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")

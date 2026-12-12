@@ -1,12 +1,7 @@
-"""Tamper-evident order ledger (a keyed hash chain).
+"""Order ledger: a keyed hash chain.
 
-Every order event adds one entry. Each entry's hash is an HMAC (secret key kept on the
-server) over: its position, the previous entry's hash, and a record of the event.
-So changing, deleting, inserting or re-ordering anything breaks the chain, and someone
-who can write to the database but does not know the key cannot repair it.
-
-The record holds only an order id and a digest of the order, never names or emails.
-This module is pure (no database, no network) so it is easy to test.
+Each entry's hash is an HMAC over its position, the previous hash and the record,
+so any edit breaks the chain. No database here, so it is easy to test.
 """
 import hashlib
 import hmac

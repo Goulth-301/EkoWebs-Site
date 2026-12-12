@@ -1,8 +1,4 @@
-"""FAQ knowledge base (stored in Firestore, with a JSON copy in the repo) and its search.
-
-Search is plain keyword scoring (TF-IDF style): words in the question count most, then
-tags, then the answer. No external service, so it is fast, free and easy to test.
-"""
+"""FAQ knowledge base (Firestore, with a JSON copy in the repo) and keyword search."""
 import json
 import logging
 import math

@@ -1,8 +1,8 @@
-"""Copy the FAQ file into Firestore (collection `faq`), so admins can edit answers there.
+"""Copy the FAQ file into Firestore (collection `faq`).
 
-Run from the site/ folder, after `gcloud auth application-default login`:
+Run from site/ after `gcloud auth application-default login`:
     python -m scripts.upload_faq
-Then restart the web app (or redeploy) so it reloads the FAQ.
+Then restart the app so it reloads the FAQ.
 """
 import json
 

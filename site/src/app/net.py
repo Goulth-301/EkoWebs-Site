@@ -1,8 +1,4 @@
-"""One place that builds the secure-connection settings for calls to Google.
-
-Certificate checks are ALWAYS on. We ship our own certificate bundle (certifi) so it
-works on every computer, including Macs whose Python has no certificates installed.
-"""
+"""TLS settings for calls to Google. Certificate checks stay on; we use the certifi bundle so it works on every computer."""
 import ssl
 
 

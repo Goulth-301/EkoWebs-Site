@@ -1,7 +1,6 @@
-"""Demo of the order ledger catching tampering. Uses made-up data in memory only.
+"""Demo: the ledger catches tampering. Made-up data, in memory only.
 
-Run from the site/ folder:   python -m scripts.ledger_demo
-It never touches Firebase, Azure or the live site.
+Run from site/:  python -m scripts.ledger_demo
 """
 import copy
 

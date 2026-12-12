@@ -1,8 +1,4 @@
-"""Checks that the Firestore catalog source gives the same catalog as the JSON files.
-
-Run from the site/ folder:  python -m pytest tests -q
-No network or Firebase login is needed: Firestore is replaced by a small fake.
-"""
+"""The Firestore catalog must match the JSON catalog (Firestore is faked). Run: python -m pytest tests -q"""
 
 import json
 from datetime import datetime, timezone
@@ -50,7 +46,7 @@ def read(name):
 
 
 def firestore_docs():
-    """Documents shaped like HS's upload script writes them (extra bookkeeping fields)."""
+    """Documents shaped like the seed upload script writes them (with extra fields)."""
     stamps = {"active": True, "createdAt": NOW, "updatedAt": NOW}
     products = {row["id"]: {**row, **stamps} for row in read("products.json")}
     variants = {row["sku"]: {**row, **stamps} for row in read("variants.json")}

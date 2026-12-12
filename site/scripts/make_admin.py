@@ -1,9 +1,8 @@
-"""Give (or take away) the admin role for one account.
+"""Give or remove the admin role for one account.
 
-Run from the site/ folder, after `gcloud auth application-default login`:
-    python -m scripts.make_admin someone@example.com
-    python -m scripts.make_admin someone@example.com --revoke
-The person must sign out and in again for the change to apply.
+Run from site/ after `gcloud auth application-default login`:
+    python -m scripts.make_admin someone@example.com [--revoke]
+The user must sign in again.
 """
 import sys
 

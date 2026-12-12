@@ -479,7 +479,7 @@ async function setupCheckout() {
     payButton.disabled = true;
     const csrfToken = payButton.dataset.csrf;
     try {
-      // 1. Create the order once (Juan's endpoint). The server checks the prices.
+      // 1. Create the order once. The server checks the prices.
       if (!orderId) {
         const items = Object.entries(bag).map(([sku, qty]) => ({ sku, qty }));
         const placed = await postJson("/api/orders", { items }, csrfToken);
