@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from conftest import login
-from src.app import auth, catalog, ledger, orders
+from src.app import catalog, ledger, orders
 from src.app.main import app
 
 SECRET = "unit-test-secret-" + "k" * 32

@@ -1,7 +1,6 @@
 """Tests for EkoAgent. The model is faked; the 'trick' tests pretend it was fooled and check the server still holds."""
 import json
 import logging
-import time
 
 import pytest
 from fastapi.testclient import TestClient

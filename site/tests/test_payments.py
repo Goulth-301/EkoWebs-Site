@@ -148,7 +148,7 @@ def test_already_paid_order_is_reported(monkeypatch):
 
 
 # an approved payment marks the order paid (and the ledger records it)
-from src.app import auth, ledger, orders  # noqa: E402
+from src.app import auth, orders  # noqa: E402
 from test_status import status_of  # noqa: E402
 
 DECLINED = {**CARD, "cardNumber": "4000 0000 0000 0002"}
