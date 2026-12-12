@@ -579,3 +579,30 @@ h1, h2, h3, p { margin-top: 0; }
   .invoice-layout { padding: 0; }
   .invoice { border: 0; box-shadow: none; }
 }
+
+.team-grid, .contact-help { width: min(1050px, 100%); margin: 0 auto; padding: 10px 34px 24px; display: grid; gap: 16px; }
+.team-grid { grid-template-columns: repeat(4, 1fr); }
+.contact-help { grid-template-columns: repeat(3, 1fr); padding-bottom: 30px; }
+.team-grid article, .contact-help article { padding: 22px; border: 1px solid #e6e1d7; border-radius: 15px; background: var(--surface); box-shadow: 0 12px 34px #382a170b; }
+.team-grid h2, .contact-help h2 { margin: 6px 0 6px; font-size: 18px; }
+.team-role, .contact-help p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.team-grid a { color: var(--green); font-size: 12px; font-weight: 650; }
+.contact-help .button { margin-top: 8px; }
+.contact-note { padding: 0 20px 80px; text-align: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 860px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-help { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .team-grid { grid-template-columns: 1fr; padding: 10px 20px 20px; }
+  .contact-help { padding: 0 20px 30px; }
+}
+
+.timeline { width: min(1050px, 100%); margin: 0 auto; padding: 30px 34px 40px; }
+.timeline h2 { margin: 6px 0 18px; font-size: 28px; }
+.timeline ol { margin: 0; padding: 0; list-style: none; border-left: 2px solid #cfdccf; }
+.timeline li { position: relative; padding: 0 0 18px 24px; }
+.timeline li::before { content: ""; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+.timeline li span { font-size: 12px; font-weight: 700; color: var(--green); }
+.timeline li p { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; max-width: 640px; }
+@media (max-width: 520px) { .timeline { padding: 20px 20px 30px; } }

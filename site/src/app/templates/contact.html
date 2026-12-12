@@ -1,16 +1,18 @@
 {% extends "base.html" %}
 {% block title %}Contact — Eko-Webs{% endblock %}
+{% block meta_description %}Meet the four students behind Eko-Webs and find out where to ask questions or report a problem.{% endblock %}
 {% block content %}
-  <section class="page-intro" aria-labelledby="contact-title"><p class="eyebrow">Contact</p><h1 id="contact-title">Say hello.</h1><p>This form is a demo. Nothing is sent or saved.</p></section>
-  <section class="contact-layout">
-    <div class="contact-copy"><h2>Questions or feedback?</h2><p>Try the form to see how it works. It clears itself when you press the button and does not send or keep your message, so use made-up details. For real questions, ask EkoAgent.</p><div class="contact-detail"><span class="eyebrow">Project status</span><p>Student project<br>Sample prices · Nothing is shipped</p></div></div>
-    <form class="contact-form" id="contact-form" autocomplete="off">
-      <label for="contact-name">Name <span>optional</span></label><input id="contact-name" name="name" maxlength="80" autocomplete="off" placeholder="A name for the demo">
-      <label for="contact-email">Email <span>optional</span></label><input id="contact-email" name="email" type="email" maxlength="120" autocomplete="off" placeholder="you@example.test">
-      <label for="contact-message">Message</label><textarea id="contact-message" name="message" maxlength="1000" rows="5" required placeholder="Write anything"></textarea>
-      <button class="button button-primary" type="submit">Try sending <span aria-hidden="true">→</span></button>
-      <p class="contact-response" id="contact-response" role="status" aria-live="polite"></p>
-      <p class="form-note">Nothing is sent or stored.</p>
-    </form>
+  <section class="page-intro" aria-labelledby="contact-title"><p class="eyebrow">Team and contact</p><h1 id="contact-title">Say hello.</h1><p>Eko-Webs is a student project, so there is no support desk. Here is who built it and where to ask.</p></section>
+  <section class="team-grid" aria-label="The team">
+    <article><h2>Juan Alvarez</h2><p class="team-role">Interface, order security, HTTPS and domain</p><a href="https://github.com/jualvarexe">@jualvarexe</a></article>
+    <article><h2>Harold Sanabria</h2><p class="team-role">Catalog, payments service, vendor and admin areas</p><a href="https://github.com/Goulth-301">@Goulth-301</a></article>
+    <article><h2>Viktor Andriichuk</h2><p class="team-role">Storefront pages and styling</p><a href="https://github.com/andothemonkey">@andothemonkey</a></article>
+    <article><h2>Shaurya Giri Goswami</h2><p class="team-role">Security testing</p><a href="https://github.com/rnotive">@rnotive</a></article>
   </section>
+  <section class="contact-help" aria-label="Where to get help">
+    <article><span class="eyebrow">Questions</span><h2>Ask EkoAgent</h2><p>Shop questions, product advice and the status of your own orders. Sign in first.</p><a class="button button-primary" href="/assistant">Open EkoAgent <span aria-hidden="true">→</span></a></article>
+    <article><span class="eyebrow">Something wrong?</span><h2>Report a problem</h2><p>Found a bug or a security issue? Tell the team on GitHub. Please do not post real personal data.</p><a class="button" href="https://github.com/Goulth-301/Ecommerce_hub_WSB/issues">Open GitHub issues</a></article>
+    <article><span class="eyebrow">Read more</span><h2>About this project</h2><p>Why we built it, and what we store about you.</p><p><a href="/approach">About</a> · <a href="/privacy">Privacy</a></p></article>
+  </section>
+  <p class="contact-note">Student project · Sample prices · Nothing is shipped</p>
 {% endblock %}
