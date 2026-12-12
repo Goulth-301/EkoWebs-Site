@@ -524,16 +524,6 @@ async function setupCheckout() {
   });
 }
 
-function setupContact() {
-  const form = document.querySelector("#contact-form");
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    form.reset();
-    const response = document.querySelector("#contact-response");
-    if (response) response.textContent = "Preview only: your message was cleared and was not sent or saved.";
-  });
-}
-
 updateBagCount();
 function setupAssistant() {
   const form = document.querySelector("#chat-form");
@@ -602,5 +592,4 @@ setupShop();
 setupProductDetail();
 setupBag();
 setupCheckout();
-setupContact();
 setupAssistant();
