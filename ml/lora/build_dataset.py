@@ -1,13 +1,10 @@
-"""Builds the LoRA training and evaluation data for the Eko-Webs support assistant.
+"""Builds the LoRA training and test data for the support assistant.
 
-Run from the repo root:   python ml/lora/build_dataset.py
+Run from the repo root:  python ml/lora/build_dataset.py
 
-- Answers for shop questions come from data/faq_snapshot.json: a frozen copy of the shop FAQ from 2026-12-05, so the experiment can be repeated even after the live FAQ changes.
-- Every FAQ topic has hand-written paraphrases: some go to TRAIN, different ones are
-  held back for EVAL, so the test measures new wording, not memorised sentences.
-- Refusals (prompt injection, off-topic, personal data) teach safe behaviour.
-- All "personal data" in the prompts is made up (example.test addresses, zero ID numbers).
-- No real customers, orders or accounts are used.
+Shop answers come from data/faq_snapshot.json, a frozen copy of the FAQ (2026-12-05),
+so the experiment can be repeated. Test questions use different wording from the training ones.
+All personal data in the prompts is made up.
 """
 import json
 import re

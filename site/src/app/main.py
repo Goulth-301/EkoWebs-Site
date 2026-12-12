@@ -51,9 +51,7 @@ ERROR_TEXT = {
 
 @app.exception_handler(StarletteHTTPException)
 async def http_error(request: Request, exc: StarletteHTTPException) -> Response:
-    """Browsers get a friendly page; scripts and /api/ calls keep the short JSON answer.
-
-    The text is fixed: it never repeats the address or any internal detail.
+    """Browsers get an error page; scripts and /api/ calls get JSON. The text is fixed and never repeats the address.
     """
     wants_page = (request.method == "GET" and not request.url.path.startswith("/api/")
                   and "text/html" in request.headers.get("accept", ""))

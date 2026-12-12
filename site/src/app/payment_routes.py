@@ -1,9 +1,6 @@
-"""Paying an order: the browser sends the card, we pass it to payments-api.
+"""Pay an order: the browser sends the card and the site passes it to payments-api.
 
-- The amount always comes from the SAVED order, never from the browser.
-- You can only pay your own orders (someone else's order looks like "not found").
-- The card number and CVV are passed on and forgotten: never saved, never logged.
-- Payment attempts per user are limited, to stop people testing stolen cards.
+The amount comes from the saved order. The card is never saved or logged.
 """
 import re
 

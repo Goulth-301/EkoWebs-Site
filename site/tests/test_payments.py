@@ -1,7 +1,4 @@
-"""Tests for paying an order: the site in the middle of the browser and payments-api.
-
-payments-api itself is replaced by a fake here, so these tests need no network.
-"""
+"""Tests for paying an order. payments-api is faked."""
 import json
 import logging
 
@@ -150,8 +147,7 @@ def test_already_paid_order_is_reported(monkeypatch):
     assert pay(ana, placed["id"]).status_code == 409
 
 
-# --- an approved payment marks the order paid (and the ledger records it) ----
-
+# an approved payment marks the order paid (and the ledger records it)
 from src.app import auth, ledger, orders  # noqa: E402
 from test_status import status_of  # noqa: E402
 

@@ -1,12 +1,4 @@
-"""Accounts, sessions, roles, CSRF and rate limiting.
-
-Rules (details in docs/security/login-design.md):
-- Firebase Authentication checks the password. We never store or hash passwords.
-- The browser only holds a Firebase session cookie: HttpOnly, Secure, SameSite=Lax.
-- Every path is private unless it is listed as public below (deny by default).
-- Roles live in Firebase custom claims: "customer" (default), "vendor" or "admin".
-- Logs never contain passwords, cookies or plain email addresses.
-"""
+"""Login, sessions, roles, CSRF and rate limiting. Details in docs/security/login-design.md."""
 from __future__ import annotations
 
 import hashlib
@@ -36,8 +28,7 @@ ROLES = {"customer", "vendor", "admin"}
 MAX_FORM_BYTES = 8192
 
 
-# --- settings -------------------------------------------------------------
-
+# settings
 def cookie_secure() -> bool:
     """Cookies are Secure unless you run locally over http with COOKIE_SECURE=0."""
     return os.environ.get("COOKIE_SECURE", "1") != "0"
@@ -62,8 +53,7 @@ def delete_cookie(response: Response, name: str) -> None:
     response.delete_cookie(name, path="/", httponly=True, secure=cookie_secure(), samesite="lax")
 
 
-# --- who is the user ------------------------------------------------------
-
+# who is the user
 @dataclass(frozen=True)
 class User:
     uid: str
@@ -193,8 +183,7 @@ def change_password(uid: str, password: str) -> None:
     auth.revoke_refresh_tokens(uid)
 
 
-# --- what each path needs (deny by default) -------------------------------
-
+# what each path needs (deny by default)
 PUBLIC_PATHS = {
     "/", "/shop", "/bag", "/approach", "/contact", "/privacy",
     "/login", "/register", "/api/products",
@@ -237,8 +226,7 @@ async def authorize(request: Request, call_next):
     return RedirectResponse("/login", status_code=303)
 
 
-# --- logging --------------------------------------------------------------
-
+# logging
 def client_ip(request: Request) -> str:
     """Azure adds the real client address at the END of X-Forwarded-For."""
     forwarded = request.headers.get("x-forwarded-for", "")
@@ -259,8 +247,7 @@ def log_event(event: str, outcome: str, request: Request, email: str | None = No
             event, outcome, client_ip(request), who, uid or "-", request.url.path)
 
 
-# --- CSRF -----------------------------------------------------------------
-
+# CSRF
 _TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{20,64}$")
 
 
@@ -276,8 +263,7 @@ def csrf_ok(request: Request, form: dict[str, str]) -> bool:
     return bool(cookie) and hmac.compare_digest(cookie, sent)
 
 
-# --- reading forms (no extra dependency) ----------------------------------
-
+# reading forms
 async def read_form(request: Request) -> dict[str, str] | None:
     if request.headers.get("content-type", "").split(";")[0].strip() != "application/x-www-form-urlencoded":
         return None
@@ -293,8 +279,7 @@ async def read_form(request: Request) -> dict[str, str] | None:
     return {key: values[0] for key, values in parsed.items()}
 
 
-# --- validation -----------------------------------------------------------
-
+# validation
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,189}\.[^@\s]{2,}$")
 
 
@@ -312,8 +297,7 @@ def password_problem(email: str, password: str) -> str | None:
     return None
 
 
-# --- rate limiting (in memory: fine for one App Service instance) ---------
-
+# rate limiting (in memory, one instance)
 class RateLimiter:
     def __init__(self, limit: int, window_seconds: int):
         self.limit, self.window = limit, window_seconds

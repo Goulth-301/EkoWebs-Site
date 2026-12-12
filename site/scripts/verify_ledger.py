@@ -1,6 +1,6 @@
 """Check the real order ledger in Firestore (read-only).
 
-Run from the site/ folder, after `gcloud auth application-default login`:
+Run from site/ after `gcloud auth application-default login`:
     ORDERS_SOURCE=firestore LEDGER_SECRET="$(cat ~/Secrets/ledger_secret.txt)" python -m scripts.verify_ledger
 Exit code 0 = intact, 1 = problems found.
 """

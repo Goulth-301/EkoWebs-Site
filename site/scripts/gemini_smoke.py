@@ -1,8 +1,8 @@
-"""One real test of the Gemini connection, with made-up data. Never prints your key.
+"""Test the Gemini connection once with made-up data. Never prints the key.
 
-Run from the site/ folder:
+Run from site/:
     GEMINI_API_KEY="$(cat ~/Secrets/gemini_key.txt)" python -m scripts.gemini_smoke
-Optional: GEMINI_MODEL=<model name> to try another model, GEMINI_TIMEOUT=<seconds> (default 40).
+Optional: GEMINI_MODEL, GEMINI_TIMEOUT (seconds, default 40).
 """
 import logging
 import sys

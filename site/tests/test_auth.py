@@ -1,7 +1,4 @@
-"""Security tests for login, sessions, roles, CSRF, rate limiting and logging.
-
-Firebase is replaced by a small fake, so these tests need no network or keys.
-"""
+"""Tests for login, sessions, roles, CSRF, rate limiting and logging. Firebase is faked."""
 import logging
 
 from fastapi.testclient import TestClient
@@ -11,8 +8,7 @@ from src.app import auth
 from src.app.main import app
 
 
-# --- deny by default and roles -------------------------------------------
-
+# deny by default and roles
 def test_logged_out_user_is_sent_to_login(client):
     for path in ("/account", "/admin", "/checkout", "/anything-else"):
         response = client.get(path)
@@ -55,8 +51,7 @@ def test_tampered_or_garbage_cookie_is_not_a_login(client):
     assert client.get("/account").status_code == 303
 
 
-# --- login behaviour -----------------------------------------------------
-
+# login behaviour
 def test_login_sets_safe_cookie(client):
     response = login(client)
     assert response.status_code == 303 and response.headers["location"] == "/account"
@@ -107,8 +102,7 @@ def test_logout_needs_csrf_and_clears_cookie(client):
     assert any("__Host-session=" in c and "Max-Age=0" in c for c in out.headers.get_list("set-cookie"))
 
 
-# --- registration ---------------------------------------------------------
-
+# registration
 def test_weak_passwords_are_rejected(client, fake_firebase):
     token = csrf(client, "/register")
     for password in ("short", "x" * 129, "new1@example.test"):
@@ -134,8 +128,7 @@ def test_register_cannot_choose_role(client):
     assert USERS["new3@example.test"][2] == "customer"
 
 
-# --- logging --------------------------------------------------------------
-
+# logging
 def test_logs_never_contain_passwords_or_emails(client, caplog):
     caplog.set_level(logging.INFO, logger="uvicorn.error")
     login(client, "ana@example.test", "My-Secret-Pass-123")

@@ -1,12 +1,4 @@
-"""The tools EkoAgent may call. All of them are read-only.
-
-Safety rules built into the code (not left to the AI's good behaviour):
-- The signed-in user comes from the server session. The model cannot choose or change it,
-  and a `uid` or `email` argument is simply ignored.
-- Order tools only ever return the signed-in user's own orders.
-- Arguments are checked strictly; anything odd gives a harmless error, never an exception.
-- Results contain no emails, user ids or other personal data.
-"""
+"""Read-only tools for EkoAgent. The user always comes from the session, never from the model."""
 import re
 
 from src.app import knowledge, orders

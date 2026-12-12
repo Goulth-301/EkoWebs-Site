@@ -7,9 +7,7 @@ import os
 def ensure_app():
     """Return the Firebase app, creating it on first use.
 
-    On Azure, set FIREBASE_SERVICE_ACCOUNT_B64 (base64 of the service account JSON).
-    On your computer, leave it unset and log in once with:
-        gcloud auth application-default login
+    On Azure set FIREBASE_SERVICE_ACCOUNT_B64. On a computer run `gcloud auth application-default login`.
     """
     import firebase_admin
     from firebase_admin import credentials

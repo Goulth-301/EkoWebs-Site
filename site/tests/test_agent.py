@@ -1,8 +1,4 @@
-"""Tests for EkoAgent: masking, FAQ search, tool safety, the agent loop and the chat endpoints.
-
-The AI model is replaced by a scripted fake, so the tests need no key and no network.
-The 'trick' tests simulate a model that has been fooled and show the server still holds.
-"""
+"""Tests for EkoAgent. The model is faked; the 'trick' tests pretend it was fooled and check the server still holds."""
 import json
 import logging
 import time
@@ -60,8 +56,7 @@ def results_sent(model, call_index=1):
     return json.dumps(model.seen[call_index]["contents"])
 
 
-# --- personal data masking ------------------------------------------------
-
+# personal data masking
 def test_pii_is_masked_but_normal_numbers_are_not():
     text = "Mail a.b@x.com, call +48 600 700 800, card 4111 1111 1111 1111"
     masked = pii.mask(text)
@@ -70,8 +65,7 @@ def test_pii_is_masked_but_normal_numbers_are_not():
     assert pii.mask(keep) == keep
 
 
-# --- FAQ search -----------------------------------------------------------
-
+# FAQ search
 @pytest.mark.parametrize("question,expected", [
     ("is the payment real", "payment"), ("how do I see my orders", "my-orders"),
     ("what is the ledger", "ledger"), ("I forgot my password", "forgot-password"),
@@ -84,8 +78,7 @@ def test_faq_has_no_answer_for_unrelated_questions():
     assert knowledge.search("banana pancakes recipe") == [] and knowledge.search("") == []
 
 
-# --- tools ---------------------------------------------------------------
-
+# tools
 def test_tools_only_return_the_users_own_orders():
     mine, theirs = make_order("uid-ana", 1), make_order("uid-ben", 2)
     listing = agent_tools.run("list_my_orders", {}, ANA)
@@ -126,8 +119,7 @@ def test_product_search_respects_budget():
     assert some["products"] and "from_price" in some["products"][0]
 
 
-# --- the agent loop -------------------------------------------------------
-
+# the agent loop
 def test_agent_uses_a_tool_then_answers():
     model = ScriptedLLM(call("search_faq", query="payment"), say("No, payment is not real."))
     result = agent.respond(ANA, "Where can I read about payment?", client=model)
@@ -204,8 +196,7 @@ def test_gemini_reply_parsing():
     assert text == "Hello" and calls == [{"name": "get_order", "args": {"order_id": "x"}}]
 
 
-# --- the web endpoints ----------------------------------------------------
-
+# the web endpoints
 def chat_client(email="ana@example.test"):
     client = TestClient(app, base_url="https://testserver", follow_redirects=False)
     login(client, email)
@@ -284,8 +275,7 @@ def test_model_timeout_setting_is_safe(monkeypatch):
         assert llm.get_client().timeout == expected
 
 
-# --- the quota saver ------------------------------------------------------
-
+# the quota saver
 def test_clear_faq_questions_never_call_the_model():
     model = ScriptedLLM()  # would fail if the model were called
     for question in ("is the payment real", "what is the ledger", "I forgot my password", "how is my data protected"):

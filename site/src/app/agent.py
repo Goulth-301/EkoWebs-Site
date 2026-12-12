@@ -1,13 +1,8 @@
-"""EkoAgent: a small tool-using assistant for the shop.
+"""EkoAgent: a small assistant that can call read-only tools.
 
-How a message is handled
-0. Clear FAQ questions are answered straight from the knowledge base, with no AI call (saves free quota).
-1. Personal data in the message is masked (emails, cards, phone numbers).
-2. The model may call read-only tools (FAQ search, product search, the user's own orders)
-   for up to MAX_STEPS rounds. The server runs the tools, never the model.
-3. The answer is cleaned (personal data masked, hidden marker blocked, length capped).
-4. Only the masked question and the final answer are remembered, per user, for 30 minutes.
-If the model is not available the agent falls back to FAQ-only mode.
+Flow: answer clear FAQ questions directly, mask personal data, let the model call tools
+(up to MAX_STEPS rounds), clean the reply, and remember only the masked text.
+Without a model it answers from the FAQ only.
 """
 import hashlib
 import os

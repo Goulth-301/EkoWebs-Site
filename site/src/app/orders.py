@@ -1,8 +1,6 @@
-"""Placing orders: validation, server-side pricing, storage and the ledger.
+"""Orders: validation, server-side pricing, storage and the ledger.
 
-The browser only sends SKUs and quantities. Prices, names and totals always come from
-our catalog on the server, so a customer cannot change what they pay.
-Orders hold no names, emails or addresses, only the Firebase user id.
+The browser sends only SKUs and quantities. Prices come from the catalog.
 """
 import os
 import secrets
@@ -95,10 +93,9 @@ def build_order(uid: str, payload) -> dict:
 # --- changing the status --------------------------------------------------
 
 def check_transition(order: dict, new_status: str, actor: "auth.User") -> None:
-    """Raise OrderError unless this person may move this order to new_status.
+    """Raise OrderError unless this user may move the order to new_status.
 
-    Admins follow the life cycle above. A customer may only cancel their OWN order,
-    and only while it is still "placed".
+    Customers can only cancel their own order while it is "placed".
     """
     if actor.role != "admin" and order["uid"] != actor.uid:
         raise OrderError(404, "Order not found")  # same answer as "does not exist"
@@ -170,10 +167,9 @@ class MemoryRepo:
 
 
 class FirestoreRepo:
-    """Orders in `orders`, ledger entries in `ledger`, the chain end in `config/ledgerHead`.
+    """Orders, ledger entries and the ledger head (`config/ledgerHead`).
 
-    The order, the ledger entry and the head are written in ONE transaction, so two
-    customers ordering at the same moment can never produce a broken chain.
+    All three are written in one transaction, so two orders at the same time cannot break the chain.
     """
 
     def __init__(self, db):

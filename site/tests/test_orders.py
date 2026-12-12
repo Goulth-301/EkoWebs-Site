@@ -37,8 +37,7 @@ def order(client, items, token=True, content_type="application/json", raw=None):
     return client.post("/api/orders", content=body, headers=headers)
 
 
-# --- placing orders -------------------------------------------------------
-
+# placing orders
 def test_price_comes_from_the_server_not_the_browser():
     product, variant = pick_variant()
     ana = signed_in("ana@example.test")
@@ -122,8 +121,7 @@ def test_ledger_key_missing_fails_closed(monkeypatch):
         orders.ledger_secret()
 
 
-# --- who can see an order -------------------------------------------------
-
+# who can see an order
 def test_user_cannot_read_another_users_order():
     _, variant = pick_variant()
     ana, ben, boss = (signed_in(e) for e in ("ana@example.test", "ben@example.test", "boss@example.test"))
@@ -154,8 +152,7 @@ def test_only_admin_can_open_the_ledger_page():
     assert signed_in("boss@example.test").get("/admin/ledger").status_code == 200
 
 
-# --- the ledger -----------------------------------------------------------
-
+# the ledger
 def make_ledger(count=4):
     repo = orders.MemoryRepo()
     for number in range(count):
