@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAP by Checkmarx Scanning Report</title>
+<link
+	href="zap-report_d2/normalize/normalize.css" rel="stylesheet">
+<link
+	href="zap-report_d2/themes/original/main.css" rel="stylesheet">
+<link
+	href="zap-report_d2/themes/original/colors.css" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<h1>ZAP by Checkmarx Scanning Report</h1>
+		<p>
+			<span>Generated with</span> <a href="https://zaproxy.org"><img
+				src="zap-report_d2/zap32x32.png" alt="The ZAP logo" class="zap-logo">ZAP</a>
+			<span>on Sun 13 Dec 2026, at 10:23:57</span>
+		</p>
+		<p>ZAP Version: 2.17.1</p>
+		<p>
+			ZAP by <a href="https://checkmarx.com/">Checkmarx</a>
+		</p>
+	</header>
+
+	<main>
+
+		<section id="contents" class="contents">
+			<h2>Contents</h2>
+			<nav>
+				<ol>
+					<li><a
+						href="#about-this-report">About This Report</a>
+						<ol>
+							
+							<li><a
+								href="#report-parameters">Report Parameters</a></li>
+						</ol></li>
+					<data-th-block>
+					<li><a
+						href="#summaries">Summaries</a>
+						<ol>
+							<li><a
+								href="#risk-confidence-counts">Alert Counts by Risk and Confidence</a></li>
+							<li><a
+								href="#site-risk-counts">Alert Counts by Site and Risk</a></li>
+							<li><a
+								href="#alert-type-counts">Alert Counts by Alert Type</a></li>
+							<li><a
+								href="#insights">Insights</a></li>
+						</ol></li>
+					<li><a
+						href="#alerts">Alerts</a>
+						<ol>
+							
+							 
+							 
+							 
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-0-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">High</span> <span>(2)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-2"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">Medium</span> <span>(2)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-1"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">Low</span> <span>(1)</span></a></li>
+							  
+						</ol></li>
+					<li><a
+						href="#appendix">Appendix</a>
+						<ol>
+							<li><a
+								href="#alert-types">Alert Types</a></li>
+						</ol></li>
+					</data-th-block>
+				</ol>
+			</nav>
+		</section>
+
+		<section
+			id="about-this-report" class="about-this-report">
+			<h2>About This Report</h2>
+
+			
+
+			<section
+				id="report-parameters">
+				<h3>Report Parameters</h3>
+				<div class="report-parameters--container">
+					<h4>Contexts</h4>
+					
+					
+					<p>No contexts were selected, so all contexts were included by default.</p>
+					  
+
+					<h4>Sites</h4>
+					
+					<p>The following sites were included:</p>
+					<ul class="sites-list">
+						<li><span class="site">http://127.0.0.1:8000</span></li>
+					</ul>
+					
+					<p>(If no sites were selected, all sites were included by default.)</p>
+					<p>An included site must also be within one of the included contexts for its data to be included in the report.</p>
+
+					<h4>Risk levels</h4>
+					<p>
+						<span>Included</span>:
+						 
+						<span class="included-risk-codes"><span class="risk-level">High</span>, <span class="risk-level">Medium</span>, <span class="risk-level">Low</span>, <span class="risk-level">Informational</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						 <span>None</span>
+						
+					</p>
+
+					<h4>Confidence levels</h4>
+					<p>
+						<span>Included</span>:
+						
+						
+						<span class="included-confidence-codes"><span class="confidence-level">User Confirmed</span>, <span class="confidence-level">High</span>, <span class="confidence-level">Medium</span>, <span class="confidence-level">Low</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						
+						
+						<span class="included-confidence-codes"> <span class="confidence-level">User Confirmed</span>, <span class="confidence-level">High</span>, <span class="confidence-level">Medium</span>, <span class="confidence-level">Low</span>, <span class="confidence-level">False Positive</span></span>
+					</p>
+				</div>
+			</section>
+		</section>
+
+		
+		<section>
+			
+		</section>
+		
+		<section id="summaries" class="summaries">
+			<h2>Summaries</h2>
+
+			<section
+				id="risk-confidence-counts">
+				<h3>Alert Counts by Risk and Confidence</h3>
+				<table class="risk-confidence-counts-table">
+					<caption>
+						<p>This table shows the number of alerts for each level of risk and confidence included in the report.</p>
+						<p>(The percentages in brackets represent the count as a percentage of the total number of alerts included in the report, rounded to one decimal place.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%">
+						<col style="width: 14.0%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup"
+								colspan="5">Confidence</th>
+						</tr>
+						<tr>
+							<th scope="col">User Confirmed</th>
+							<th scope="col">High</th>
+							<th scope="col">Medium</th>
+							<th scope="col">Low</th>
+							<th scope="col">Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="5">Risk</th>
+							<th scope="row">High</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Medium</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Low</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Informational</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(40.0%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(40.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+							<td><span>5</span><br> <span class="additional-info-percentages">(100.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row">Total</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(40.0%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(40.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(100%)</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="site-risk-counts">
+				<h3>Alert Counts by Site and Risk</h3>
+				<table class="site-risk-counts-table">
+					<caption>
+						<p>This table shows, for each site for which one or more alerts were raised, the number of alerts raised at each risk level.</p>
+						<p>Alerts with a confidence level of &quot;False Positive&quot; have been excluded from these counts.</p>
+						<p>(The numbers in brackets are the number of alerts raised for the site at or above that risk level.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup" colspan="4">Risk</th>
+						</tr>
+						<tr>
+							<th scope="col">
+								<span>High</span><br>  <span
+									class="additional-info-percentages">(= High)</span>  
+							</th>
+							<th scope="col">
+								<span>Medium</span><br>   <span
+									class="additional-info-percentages">(&gt;= Medium)</span> 
+							</th>
+							<th scope="col">
+								<span>Low</span><br>   <span
+									class="additional-info-percentages">(&gt;= Low)</span> 
+							</th>
+							<th scope="col">
+								<span>Informational</span><br>   <span
+									class="additional-info-percentages">(&gt;= Informational)</span> 
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="1">Site</th>
+							<th scope="row">http://127.0.0.1:8000</th>
+							
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(5)</span></td>
+							
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="alert-type-counts">
+				<h3>Alert Counts by Alert Type</h3>
+				<table class="alert-type-counts-table">
+					<caption>
+						<p>This table shows the number of alerts of each alert type, together with the alert type&#39;s risk level.</p>
+						<p>(The percentages in brackets represent each count as a percentage, rounded to one decimal place, of the total number of alerts included in this report.)</p>
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">Alert type</th>
+							<th scope="col">Risk</th>
+							<th scope="col">Count</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-0">Authentication Request Identified</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-1">Cookie Poisoning</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(40.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-2">Information Disclosure - Sensitive Information in URL</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-3">Information Disclosure - Suspicious Comments</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(20.0%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-4">Session Management Response Identified</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(100.0%)</span></td>
+						</tr>
+					</tbody>
+					<tfoot>
+						<tr>
+							<th scope="row">Total</th>
+							<td></td>
+							<td>5</td>
+						</tr>
+					</tfoot>
+				</table>
+			</section>
+			
+			<section
+				id="insights">
+				<h3 class="left-header">Insights</h3>
+				
+				<table class="insights-table">
+						<caption>
+						<p>This table shows information that is likely to be very relevant to you, but which is not related to vulnerabilities, or potentially even related to the application in question.</p>
+					</caption>
+					<thead>
+					<tr>
+						<th scope="col">Level</th>
+						<th scope="col">Reason</th>
+						<th scope="col">Site</th>
+						<th scope="col">Description</th>
+						<th scope="col">Statistic</th>
+					</tr>
+					</thead>
+					<tbody>
+					
+						<tr>
+						<td class="risk-2">
+							<div>Medium</div>
+						</td>
+						<td>
+							<div>Exceeded High</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 4xx</div>
+						</td>
+						<td align="center">
+							<div>74 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-1">
+							<div>Low</div>
+						</td>
+						<td>
+							<div>Warning</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>ZAP errors logged - see the zap.log file for details</div>
+						</td>
+						<td align="center">
+							<div>40   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-1">
+							<div>Low</div>
+						</td>
+						<td>
+							<div>Warning</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>ZAP warnings logged - see the zap.log file for details</div>
+						</td>
+						<td align="center">
+							<div>1   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 2xx</div>
+						</td>
+						<td align="center">
+							<div>23 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 3xx</div>
+						</td>
+						<td align="center">
+							<div>2 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type application/octet-stream</div>
+						</td>
+						<td align="center">
+							<div>5 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type image/svg+xml</div>
+						</td>
+						<td align="center">
+							<div>5 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/css</div>
+						</td>
+						<td align="center">
+							<div>5 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/html</div>
+						</td>
+						<td align="center">
+							<div>60 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/javascript</div>
+						</td>
+						<td align="center">
+							<div>5 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method GET</div>
+						</td>
+						<td align="center">
+							<div>90 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method POST</div>
+						</td>
+						<td align="center">
+							<div>10 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Count of total endpoints</div>
+						</td>
+						<td align="center">
+							<div>20   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:8000</div>
+						</td>
+						<td>
+							<div>Percentage of slow responses</div>
+						</td>
+						<td align="center">
+							<div>1 %</div>
+						</td>
+						</tr>
+					
+					</tbody>
+				</table>
+			</section>
+		</section>
+
+		<section id="alerts" class="alerts">
+			<h2>Alerts</h2>
+			<ol>
+				
+				 
+				 
+				 
+				 
+				
+				
+				<li id="alerts--risk-0-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">High</span> <span>(2)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:8000</span> <span>(2)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-0">Authentication Request Identified</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST http://127.0.0.1:8000/login</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The given request has been identified as an authentication request. The &#39;Other Info&#39; field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to &quot;Auto-Detect&quot; then this rule will change the authentication to match the request identified.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>userParam=email</p>
+
+<p>userValue=zaproxy@example.com</p>
+
+<p>passwordParam=password</p>
+
+<p>referer=http://127.0.0.1:8000/login</p>
+
+<p>csrfToken=csrf_token</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (400 bytes)</summary>
+				
+				<pre><code>POST http://127.0.0.1:8000/login HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+content-type: application/x-www-form-urlencoded
+referer: http://127.0.0.1:8000/login
+content-length: 95
+Cookie: csrf=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (95 bytes)</summary>
+				
+				<pre><code>csrf_token=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE&amp;email=zaproxy%40example.com&amp;password=ZAP</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (632 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 401 Unauthorized
+date: Sun, 13 Dec 2026 09:19:08 GMT
+server: uvicorn
+content-length: 3078
+content-type: text/html; charset=utf-8
+set-cookie: csrf=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE; HttpOnly; Max-Age=7200; Path=/; SameSite=lax
+cache-control: no-store
+content-security-policy: default-src &#39;self&#39;; style-src &#39;self&#39;; script-src &#39;self&#39;; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (3078 bytes)</summary>
+				
+				<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;meta name=&quot;theme-color&quot; content=&quot;#f5f5f2&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;A phone shop built by students. Real photos, prices in zloty, every color and storage size.&quot;&gt;
+    &lt;title&gt;Sign in — Eko-Webs&lt;/title&gt;
+    &lt;link rel=&quot;icon&quot; href=&quot;/static/logo.svg&quot; type=&quot;image/svg+xml&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+    &lt;script src=&quot;/static/app.js&quot; defer&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body class=&quot;&quot;&gt;
+    &lt;div class=&quot;announcement&quot;&gt;Student project. Pay with test cards, nothing real is charged.&lt;/div&gt;
+    &lt;header class=&quot;site-header&quot;&gt;
+      &lt;a class=&quot;wordmark&quot; href=&quot;/&quot; aria-label=&quot;Eko-Webs home&quot;&gt;&lt;span class=&quot;wordmark-mark&quot;&gt;&lt;img src=&quot;/static/logo.svg&quot; alt=&quot;&quot; width=&quot;30&quot; height=&quot;30&quot;&gt;&lt;/span&gt; eko&lt;span class=&quot;wordmark-light&quot;&gt;webs&lt;/span&gt;&lt;/a&gt;
+      &lt;nav class=&quot;main-nav&quot; aria-label=&quot;Main navigation&quot;&gt;
+        &lt;a href=&quot;/shop&quot; &gt;Shop&lt;/a&gt;
+        &lt;a href=&quot;/approach&quot; &gt;About&lt;/a&gt;
+        &lt;a href=&quot;/contact&quot; &gt;Contact&lt;/a&gt;
+        
+          &lt;a href=&quot;/login&quot; aria-current=&quot;page&quot;&gt;Sign in&lt;/a&gt;
+        
+      &lt;/nav&gt;
+      &lt;a class=&quot;bag-link&quot; href=&quot;/bag&quot; aria-label=&quot;Shopping bag, 0 items&quot; &gt;Bag &lt;span id=&quot;bag-count&quot;&gt;0&lt;/span&gt;&lt;/a&gt;
+    &lt;/header&gt;
+
+    &lt;main id=&quot;main-content&quot;&gt;
+      
+  &lt;section class=&quot;page-intro&quot; aria-labelledby=&quot;login-title&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Account&lt;/p&gt;&lt;h1 id=&quot;login-title&quot;&gt;Sign in.&lt;/h1&gt;&lt;p&gt;Sign in to place orders and follow them.&lt;/p&gt;&lt;/section&gt;
+  &lt;section class=&quot;contact-layout&quot;&gt;
+    &lt;div class=&quot;contact-copy&quot;&gt;&lt;h2&gt;New here?&lt;/h2&gt;&lt;p&gt;Create a free account in less than a minute.&lt;/p&gt;&lt;a class=&quot;button button-outline&quot; href=&quot;/register&quot;&gt;Create account&lt;/a&gt;&lt;/div&gt;
+    &lt;form class=&quot;contact-form&quot; method=&quot;post&quot; action=&quot;/login&quot;&gt;
+      &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE&quot;&gt;
+      &lt;p class=&quot;form-error&quot; role=&quot;alert&quot;&gt;Incorrect email or password.&lt;/p&gt;
+      &lt;label for=&quot;login-email&quot;&gt;Email&lt;/label&gt;&lt;input id=&quot;login-email&quot; name=&quot;email&quot; type=&quot;email&quot; maxlength=&quot;254&quot; autocomplete=&quot;username&quot; required&gt;
+      &lt;label for=&quot;login-password&quot;&gt;Password&lt;/label&gt;&lt;input id=&quot;login-password&quot; name=&quot;password&quot; type=&quot;password&quot; maxlength=&quot;128&quot; autocomplete=&quot;current-password&quot; required&gt;
+      &lt;button class=&quot;button button-primary&quot; type=&quot;submit&quot;&gt;Sign in &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+
+    &lt;/main&gt;
+
+    
+    &lt;a class=&quot;agent-fab&quot; href=&quot;/assistant&quot; aria-label=&quot;Ask EkoAgent&quot; title=&quot;Ask EkoAgent&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;30&quot; height=&quot;30&quot; aria-hidden=&quot;true&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3A7,7 0 0,1 10,7H11V5.73C10.4,5.39 10,4.74 10,4A2,2 0 0,1 12,2M7.5,13A2.5,2.5 0 0,0 5,15.5A2.5,2.5 0 0,0 7.5,18A2.5,2.5 0 0,0 10,15.5A2.5,2.5 0 0,0 7.5,13M16.5,13A2.5,2.5 0 0,0 14,15.5A2.5,2.5 0 0,0 16.5,18A2.5,2.5 0 0,0 19,15.5A2.5,2.5 0 0,0 16.5,13Z&quot;/&gt;&lt;/svg&gt;
+    &lt;/a&gt;
+    
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>email</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>password</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-4">Session Management Response Identified</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:8000/register</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The given response has been identified as containing a session management token. The &#39;Other Info&#39; field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to &quot;Auto-Detect&quot; then this rule will change the session management to use the tokens identified.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>cookie:csrf</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (333 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:8000/register HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:8000/login
+Cookie: csrf=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (622 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 09:19:08 GMT
+server: uvicorn
+content-length: 3305
+content-type: text/html; charset=utf-8
+set-cookie: csrf=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE; HttpOnly; Max-Age=7200; Path=/; SameSite=lax
+cache-control: no-store
+content-security-policy: default-src &#39;self&#39;; style-src &#39;self&#39;; script-src &#39;self&#39;; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (3305 bytes)</summary>
+				
+				<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;meta name=&quot;theme-color&quot; content=&quot;#f5f5f2&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;A phone shop built by students. Real photos, prices in zloty, every color and storage size.&quot;&gt;
+    &lt;title&gt;Create account — Eko-Webs&lt;/title&gt;
+    &lt;link rel=&quot;icon&quot; href=&quot;/static/logo.svg&quot; type=&quot;image/svg+xml&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+    &lt;script src=&quot;/static/app.js&quot; defer&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body class=&quot;&quot;&gt;
+    &lt;div class=&quot;announcement&quot;&gt;Student project. Pay with test cards, nothing real is charged.&lt;/div&gt;
+    &lt;header class=&quot;site-header&quot;&gt;
+      &lt;a class=&quot;wordmark&quot; href=&quot;/&quot; aria-label=&quot;Eko-Webs home&quot;&gt;&lt;span class=&quot;wordmark-mark&quot;&gt;&lt;img src=&quot;/static/logo.svg&quot; alt=&quot;&quot; width=&quot;30&quot; height=&quot;30&quot;&gt;&lt;/span&gt; eko&lt;span class=&quot;wordmark-light&quot;&gt;webs&lt;/span&gt;&lt;/a&gt;
+      &lt;nav class=&quot;main-nav&quot; aria-label=&quot;Main navigation&quot;&gt;
+        &lt;a href=&quot;/shop&quot; &gt;Shop&lt;/a&gt;
+        &lt;a href=&quot;/approach&quot; &gt;About&lt;/a&gt;
+        &lt;a href=&quot;/contact&quot; &gt;Contact&lt;/a&gt;
+        
+          &lt;a href=&quot;/login&quot; aria-current=&quot;page&quot;&gt;Sign in&lt;/a&gt;
+        
+      &lt;/nav&gt;
+      &lt;a class=&quot;bag-link&quot; href=&quot;/bag&quot; aria-label=&quot;Shopping bag, 0 items&quot; &gt;Bag &lt;span id=&quot;bag-count&quot;&gt;0&lt;/span&gt;&lt;/a&gt;
+    &lt;/header&gt;
+
+    &lt;main id=&quot;main-content&quot;&gt;
+      
+  &lt;section class=&quot;page-intro&quot; aria-labelledby=&quot;register-title&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Account&lt;/p&gt;&lt;h1 id=&quot;register-title&quot;&gt;Create your account.&lt;/h1&gt;&lt;p&gt;Use a password of at least 10 characters.&lt;/p&gt;&lt;/section&gt;
+  &lt;section class=&quot;contact-layout&quot;&gt;
+    &lt;div class=&quot;contact-copy&quot;&gt;&lt;h2&gt;Already registered?&lt;/h2&gt;&lt;p&gt;Sign in instead.&lt;/p&gt;&lt;a class=&quot;button button-outline&quot; href=&quot;/login&quot;&gt;Sign in&lt;/a&gt;&lt;/div&gt;
+    &lt;form class=&quot;contact-form&quot; method=&quot;post&quot; action=&quot;/register&quot;&gt;
+      &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE&quot;&gt;
+      
+      &lt;label for=&quot;reg-email&quot;&gt;Email&lt;/label&gt;&lt;input id=&quot;reg-email&quot; name=&quot;email&quot; type=&quot;email&quot; maxlength=&quot;254&quot; autocomplete=&quot;username&quot; required&gt;
+      &lt;label for=&quot;reg-password&quot;&gt;Password&lt;/label&gt;&lt;input id=&quot;reg-password&quot; name=&quot;password&quot; type=&quot;password&quot; minlength=&quot;10&quot; maxlength=&quot;128&quot; autocomplete=&quot;new-password&quot; required&gt;
+      &lt;label for=&quot;reg-password2&quot;&gt;Repeat password&lt;/label&gt;&lt;input id=&quot;reg-password2&quot; name=&quot;password2&quot; type=&quot;password&quot; minlength=&quot;10&quot; maxlength=&quot;128&quot; autocomplete=&quot;new-password&quot; required&gt;
+      &lt;button class=&quot;button button-primary&quot; type=&quot;submit&quot;&gt;Create account &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/button&gt;
+    &lt;p class=&quot;form-note&quot;&gt;What we store about you: see the &lt;a href=&quot;/privacy&quot;&gt;privacy page&lt;/a&gt;.&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+
+    &lt;/main&gt;
+
+    
+    &lt;a class=&quot;agent-fab&quot; href=&quot;/assistant&quot; aria-label=&quot;Ask EkoAgent&quot; title=&quot;Ask EkoAgent&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;30&quot; height=&quot;30&quot; aria-hidden=&quot;true&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3A7,7 0 0,1 10,7H11V5.73C10.4,5.39 10,4.74 10,4A2,2 0 0,1 12,2M7.5,13A2.5,2.5 0 0,0 5,15.5A2.5,2.5 0 0,0 7.5,18A2.5,2.5 0 0,0 10,15.5A2.5,2.5 0 0,0 7.5,13M16.5,13A2.5,2.5 0 0,0 14,15.5A2.5,2.5 0 0,0 16.5,18A2.5,2.5 0 0,0 19,15.5A2.5,2.5 0 0,0 16.5,13Z&quot;/&gt;&lt;/svg&gt;
+    &lt;/a&gt;
+    
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>csrf</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>csrf</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-2">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">Medium</span> <span>(2)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:8000</span> <span>(2)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-2">Information Disclosure - Sensitive Information in URL</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:8000/contact?email=zaproxy%40example.com&amp;message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&amp;name=ZAP</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/598.html">CWE-598</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/2021/A01_2021-Broken_Access_Control/">OWASP_2021_A01</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A3_2017-Sensitive_Data_Exposure.html">OWASP_2017_A03</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/">OWASP_2025_A01</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_DEV_STD = </span>
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>The URL contains email address(es).</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (493 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:8000/contact?email=zaproxy%40example.com&amp;message=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&amp;name=ZAP HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:8000/contact
+Cookie: csrf=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (489 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 09:19:08 GMT
+server: uvicorn
+content-length: 3514
+content-type: text/html; charset=utf-8
+content-security-policy: default-src &#39;self&#39;; style-src &#39;self&#39;; script-src &#39;self&#39;; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (3514 bytes)</summary>
+				
+				<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;meta name=&quot;theme-color&quot; content=&quot;#f5f5f2&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;A phone shop built by students. Real photos, prices in zloty, every color and storage size.&quot;&gt;
+    &lt;title&gt;Contact — Eko-Webs&lt;/title&gt;
+    &lt;link rel=&quot;icon&quot; href=&quot;/static/logo.svg&quot; type=&quot;image/svg+xml&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+    &lt;script src=&quot;/static/app.js&quot; defer&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body class=&quot;&quot;&gt;
+    &lt;div class=&quot;announcement&quot;&gt;Student project. Pay with test cards, nothing real is charged.&lt;/div&gt;
+    &lt;header class=&quot;site-header&quot;&gt;
+      &lt;a class=&quot;wordmark&quot; href=&quot;/&quot; aria-label=&quot;Eko-Webs home&quot;&gt;&lt;span class=&quot;wordmark-mark&quot;&gt;&lt;img src=&quot;/static/logo.svg&quot; alt=&quot;&quot; width=&quot;30&quot; height=&quot;30&quot;&gt;&lt;/span&gt; eko&lt;span class=&quot;wordmark-light&quot;&gt;webs&lt;/span&gt;&lt;/a&gt;
+      &lt;nav class=&quot;main-nav&quot; aria-label=&quot;Main navigation&quot;&gt;
+        &lt;a href=&quot;/shop&quot; &gt;Shop&lt;/a&gt;
+        &lt;a href=&quot;/approach&quot; &gt;About&lt;/a&gt;
+        &lt;a href=&quot;/contact&quot; aria-current=&quot;page&quot;&gt;Contact&lt;/a&gt;
+        
+          &lt;a href=&quot;/login&quot; &gt;Sign in&lt;/a&gt;
+        
+      &lt;/nav&gt;
+      &lt;a class=&quot;bag-link&quot; href=&quot;/bag&quot; aria-label=&quot;Shopping bag, 0 items&quot; &gt;Bag &lt;span id=&quot;bag-count&quot;&gt;0&lt;/span&gt;&lt;/a&gt;
+    &lt;/header&gt;
+
+    &lt;main id=&quot;main-content&quot;&gt;
+      
+  &lt;section class=&quot;page-intro&quot; aria-labelledby=&quot;contact-title&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Contact&lt;/p&gt;&lt;h1 id=&quot;contact-title&quot;&gt;Say hello.&lt;/h1&gt;&lt;p&gt;This form is a demo. Nothing is sent or saved.&lt;/p&gt;&lt;/section&gt;
+  &lt;section class=&quot;contact-layout&quot;&gt;
+    &lt;div class=&quot;contact-copy&quot;&gt;&lt;h2&gt;Questions or feedback?&lt;/h2&gt;&lt;p&gt;Try the form to see how it works. It clears itself when you press the button and does not send or keep your message, so use made-up details. For real questions, ask EkoAgent.&lt;/p&gt;&lt;div class=&quot;contact-detail&quot;&gt;&lt;span class=&quot;eyebrow&quot;&gt;Project status&lt;/span&gt;&lt;p&gt;Student project&lt;br&gt;Sample prices · Nothing is shipped&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;form class=&quot;contact-form&quot; id=&quot;contact-form&quot; autocomplete=&quot;off&quot;&gt;
+      &lt;label for=&quot;contact-name&quot;&gt;Name &lt;span&gt;optional&lt;/span&gt;&lt;/label&gt;&lt;input id=&quot;contact-name&quot; name=&quot;name&quot; maxlength=&quot;80&quot; autocomplete=&quot;off&quot; placeholder=&quot;A name for the demo&quot;&gt;
+      &lt;label for=&quot;contact-email&quot;&gt;Email &lt;span&gt;optional&lt;/span&gt;&lt;/label&gt;&lt;input id=&quot;contact-email&quot; name=&quot;email&quot; type=&quot;email&quot; maxlength=&quot;120&quot; autocomplete=&quot;off&quot; placeholder=&quot;you@example.test&quot;&gt;
+      &lt;label for=&quot;contact-message&quot;&gt;Message&lt;/label&gt;&lt;textarea id=&quot;contact-message&quot; name=&quot;message&quot; maxlength=&quot;1000&quot; rows=&quot;5&quot; required placeholder=&quot;Write anything&quot;&gt;&lt;/textarea&gt;
+      &lt;button class=&quot;button button-primary&quot; type=&quot;submit&quot;&gt;Try sending &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/button&gt;
+      &lt;p class=&quot;contact-response&quot; id=&quot;contact-response&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+      &lt;p class=&quot;form-note&quot;&gt;Nothing is sent or stored.&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+
+    &lt;/main&gt;
+
+    
+    &lt;a class=&quot;agent-fab&quot; href=&quot;/assistant&quot; aria-label=&quot;Ask EkoAgent&quot; title=&quot;Ask EkoAgent&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;30&quot; height=&quot;30&quot; aria-hidden=&quot;true&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3A7,7 0 0,1 10,7H11V5.73C10.4,5.39 10,4.74 10,4A2,2 0 0,1 12,2M7.5,13A2.5,2.5 0 0,0 5,15.5A2.5,2.5 0 0,0 7.5,18A2.5,2.5 0 0,0 10,15.5A2.5,2.5 0 0,0 7.5,13M16.5,13A2.5,2.5 0 0,0 14,15.5A2.5,2.5 0 0,0 16.5,18A2.5,2.5 0 0,0 19,15.5A2.5,2.5 0 0,0 16.5,13Z&quot;/&gt;&lt;/svg&gt;
+    &lt;/a&gt;
+    
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>email</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>zaproxy@example.com</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Do not pass sensitive information in URIs.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-3">Information Disclosure - Suspicious Comments</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:8000/static/app.js</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/2021/A01_2021-Broken_Access_Control/">OWASP_2021_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/05-Review_Webpage_Content_for_Information_Leakage">WSTG-v42-INFO-05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A3_2017-Sensitive_Data_Exposure.html">OWASP_2017_A03</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/">OWASP_2025_A01</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/615.html">CWE-615</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The response appears to contain suspicious comments which may help an attacker.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>The following pattern was used: \bFROM\b and was detected in likely comment: &quot;// 2. Pay the order. The amount comes from the saved order on the server.&quot;, see evidence field for the suspicious comment/snippet.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (332 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:8000/static/app.js HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:8000
+Cookie: csrf=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (631 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+date: Sun, 13 Dec 2026 09:19:08 GMT
+server: uvicorn
+content-type: text/javascript; charset=utf-8
+accept-ranges: bytes
+content-length: 24064
+last-modified: Sun, 06 Dec 2026 00:35:22 GMT
+etag: &quot;fa8de360582040c5e5d43478c140b7d3&quot;
+content-security-policy: default-src &#39;self&#39;; style-src &#39;self&#39;; script-src &#39;self&#39;; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+cache-control: no-cache
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (24064 bytes)</summary>
+				
+				<pre><code>const bagStorageKey = &quot;ecommerce-hub-demo-bag-v1&quot;;
+const featuredIds = [&quot;iphone-17e&quot;, &quot;galaxy-a37&quot;, &quot;pixel-10a&quot;, &quot;motorola-edge-70&quot;];
+let bag = readBag();
+let catalogPromise;
+
+function readBag() {
+  try {
+    const value = JSON.parse(window.localStorage.getItem(bagStorageKey) || &quot;{}&quot;);
+    if (!value || typeof value !== &quot;object&quot; || Array.isArray(value)) return {};
+    return Object.fromEntries(
+      Object.entries(value).filter(([sku, quantity]) =&gt;
+        typeof sku === &quot;string&quot; &amp;&amp; sku.length &lt;= 40 &amp;&amp; Number.isInteger(quantity) &amp;&amp; quantity &gt; 0 &amp;&amp; quantity &lt;= 20,
+      ),
+    );
+  } catch {
+    return {};
+  }
+}
+
+function saveBag() {
+  try {
+    window.localStorage.setItem(bagStorageKey, JSON.stringify(bag));
+  } catch {
+    // Controls remain usable until this page is refreshed if storage is unavailable.
+  }
+  updateBagCount();
+}
+
+function itemCount() {
+  return Object.values(bag).reduce((total, quantity) =&gt; total + quantity, 0);
+}
+
+function updateBagCount() {
+  const count = document.querySelector(&quot;#bag-count&quot;);
+  const link = document.querySelector(&quot;.bag-link&quot;);
+  if (count) count.textContent = String(itemCount());
+  if (link) link.setAttribute(&quot;aria-label&quot;, `Shopping bag, ${itemCount()} ${itemCount() === 1 ? &quot;item&quot; : &quot;items&quot;}`);
+}
+
+function moneyFromCents(cents) {
+  return new Intl.NumberFormat(&quot;pl-PL&quot;, { style: &quot;currency&quot;, currency: &quot;PLN&quot; }).format(cents / 100);
+}
+
+function configurationLabel(variant) {
+  return `${variant.storageGB} GB · ${variant.ramGB} GB RAM · ${variant.color.replaceAll(&quot;-&quot;, &quot; &quot;)}`;
+}
+
+async function getCatalog() {
+  if (!catalogPromise) {
+    catalogPromise = fetch(&quot;/api/products&quot;)
+      .then((response) =&gt; {
+        if (!response.ok) throw new Error(&quot;Catalog unavailable&quot;);
+        return response.json();
+      })
+      .then((data) =&gt; {
+        if (!Array.isArray(data.products)) throw new Error(&quot;Invalid catalog response&quot;);
+        return data.products;
+      });
+  }
+  return catalogPromise;
+}
+
+function normalizeBag(products) {
+  const variants = new Map(products.flatMap((product) =&gt; product.variants.map((variant) =&gt; [variant.sku, variant])));
+  bag = Object.fromEntries(Object.entries(bag).filter(([sku, quantity]) =&gt; {
+    const variant = variants.get(sku);
+    return variant &amp;&amp; variant.stock &gt; 0 &amp;&amp; quantity &lt;= Math.min(20, variant.stock);
+  }));
+  saveBag();
+}
+
+function addToBag(variant, feedbackNode = null) {
+  if (!variant || variant.stock &lt; 1) {
+    if (feedbackNode) feedbackNode.textContent = &quot;This configuration is currently out of stock.&quot;;
+    return false;
+  }
+  const current = bag[variant.sku] || 0;
+  if (current &gt;= Math.min(20, variant.stock)) {
+    if (feedbackNode) feedbackNode.textContent = &quot;Your bag already has the available demo quantity for this configuration.&quot;;
+    return false;
+  }
+  bag[variant.sku] = current + 1;
+  saveBag();
+  if (feedbackNode) feedbackNode.textContent = &quot;Added to your bag.&quot;;
+  return true;
+}
+
+function productPhoto(product, className = &quot;product-photo&quot;) {
+  const frame = document.createElement(&quot;div&quot;);
+  frame.className = className;
+  if (product.imageUrl) {
+    const image = document.createElement(&quot;img&quot;);
+    image.src = product.imageUrl;
+    image.alt = `${product.name} smartphone`;
+    image.loading = &quot;lazy&quot;;
+    image.addEventListener(&quot;error&quot;, () =&gt; {
+      frame.classList.add(&quot;photo-missing&quot;);
+      frame.textContent = product.name;
+    }, { once: true });
+    frame.append(image);
+  } else {
+    frame.classList.add(&quot;photo-missing&quot;);
+    frame.textContent = product.name;
+  }
+  return frame;
+}
+
+function cheapestAvailable(product) {
+  return product.variants
+    .filter((variant) =&gt; variant.stock &gt; 0)
+    .sort((a, b) =&gt; a.pricePLN - b.pricePLN)[0] || null;
+}
+
+function makeProductCard(product) {
+  const card = document.createElement(&quot;article&quot;);
+  card.className = &quot;product-card&quot;;
+  const variant = cheapestAvailable(product);
+  const photoLink = document.createElement(&quot;a&quot;);
+  photoLink.href = `/product/${encodeURIComponent(product.id)}`;
+  photoLink.setAttribute(&quot;aria-label&quot;, `View ${product.name}`);
+  photoLink.append(productPhoto(product));
+
+  const details = document.createElement(&quot;div&quot;);
+  details.className = &quot;product-card-info&quot;;
+  const brand = document.createElement(&quot;p&quot;);
+  brand.className = &quot;product-brand&quot;;
+  brand.textContent = product.brand;
+  const heading = document.createElement(&quot;div&quot;);
+  heading.className = &quot;product-card-heading&quot;;
+  const name = document.createElement(&quot;a&quot;);
+  name.href = `/product/${encodeURIComponent(product.id)}`;
+  name.className = &quot;product-name&quot;;
+  name.textContent = product.name;
+  heading.append(name);
+  const description = document.createElement(&quot;p&quot;);
+  description.className = &quot;product-description&quot;;
+  description.textContent = product.description;
+  const tech = document.createElement(&quot;p&quot;);
+  tech.className = &quot;product-short-specs&quot;;
+  const screen = product.specs.screenInches ? `${product.specs.screenInches}-inch display` : &quot;Smartphone&quot;;
+  const camera = product.specs.mainCameraMP ? `${product.specs.mainCameraMP} MP camera` : &quot;&quot;;
+  tech.textContent = [screen, camera].filter(Boolean).join(&quot; · &quot;);
+
+  const purchase = document.createElement(&quot;div&quot;);
+  purchase.className = &quot;product-card-purchase&quot;;
+  const priceBlock = document.createElement(&quot;div&quot;);
+  const priceLabel = document.createElement(&quot;span&quot;);
+  priceLabel.className = &quot;price-caption&quot;;
+  priceLabel.textContent = variant ? &quot;From&quot; : &quot;Availability&quot;;
+  const price = document.createElement(&quot;strong&quot;);
+  price.className = &quot;product-price&quot;;
+  price.textContent = variant ? moneyFromCents(variant.pricePLN) : &quot;Sold out&quot;;
+  priceBlock.append(priceLabel, price);
+  const addButton = document.createElement(&quot;button&quot;);
+  addButton.type = &quot;button&quot;;
+  addButton.className = &quot;button button-small button-outline&quot;;
+  addButton.textContent = variant ? &quot;Add to bag +&quot; : &quot;Out of stock&quot;;
+  addButton.disabled = !variant;
+  addButton.setAttribute(&quot;aria-label&quot;, variant ? `Add ${product.name} to bag` : `${product.name} is out of stock`);
+  addButton.addEventListener(&quot;click&quot;, () =&gt; {
+    if (addToBag(variant)) {
+      addButton.textContent = &quot;Added ✓&quot;;
+      window.setTimeout(() =&gt; { addButton.textContent = &quot;Add to bag +&quot;; }, 1100);
+    }
+  });
+  purchase.append(priceBlock, addButton);
+  details.append(brand, heading, description, tech, purchase);
+  card.append(photoLink, details);
+  return card;
+}
+
+function renderProducts(target, products, emptyState) {
+  target.replaceChildren(...products.map(makeProductCard));
+  if (emptyState) emptyState.hidden = products.length &gt; 0;
+}
+
+async function setupHome() {
+  const grid = document.querySelector(&quot;#home-featured&quot;);
+  if (!grid) return;
+  const errorNode = document.querySelector(&quot;#home-error&quot;);
+  try {
+    const products = await getCatalog();
+    normalizeBag(products);
+    const byId = new Map(products.map((product) =&gt; [product.id, product]));
+    const featured = featuredIds.map((id) =&gt; byId.get(id)).filter(Boolean);
+    const selection = (featured.length ? featured : products).slice(0, Number(grid.dataset.productLimit) || 4);
+    renderProducts(grid, selection, errorNode);
+  } catch {
+    if (errorNode) errorNode.hidden = false;
+  }
+}
+
+async function setupShop() {
+  const grid = document.querySelector(&quot;#product-grid&quot;);
+  if (!grid) return;
+  const search = document.querySelector(&quot;#search-input&quot;);
+  const brandSelect = document.querySelector(&quot;#brand-select&quot;);
+  const sortSelect = document.querySelector(&quot;#sort-select&quot;);
+  const resultCount = document.querySelector(&quot;#result-count&quot;);
+  const emptyState = document.querySelector(&quot;#empty-state&quot;);
+  try {
+    const allProducts = await getCatalog();
+    normalizeBag(allProducts);
+    const render = () =&gt; {
+      const query = search.value.trim().toLocaleLowerCase();
+      const brand = brandSelect.value;
+      let products = allProducts.filter((product) =&gt; {
+        const searchable = [product.name, product.brand, product.description, ...product.tags, ...product.useCases, ...Object.values(product.specs)]
+          .join(&quot; &quot;).toLocaleLowerCase();
+        return (!query || searchable.includes(query)) &amp;&amp; (brand === &quot;all&quot; || product.brand === brand);
+      });
+      if (sortSelect.value === &quot;price-asc&quot;) products.sort((a, b) =&gt; (cheapestAvailable(a)?.pricePLN ?? Infinity) - (cheapestAvailable(b)?.pricePLN ?? Infinity));
+      if (sortSelect.value === &quot;price-desc&quot;) products.sort((a, b) =&gt; (cheapestAvailable(b)?.pricePLN ?? -Infinity) - (cheapestAvailable(a)?.pricePLN ?? -Infinity));
+      if (sortSelect.value === &quot;name-asc&quot;) products.sort((a, b) =&gt; a.name.localeCompare(b.name));
+      renderProducts(grid, products, emptyState);
+      if (resultCount) resultCount.textContent = `${products.length} ${products.length === 1 ? &quot;model&quot; : &quot;models&quot;}`;
+    };
+    search.addEventListener(&quot;input&quot;, render);
+    brandSelect.addEventListener(&quot;change&quot;, render);
+    sortSelect.addEventListener(&quot;change&quot;, render);
+    render();
+  } catch {
+    grid.textContent = &quot;The catalog could not load. Refresh the page to try again.&quot;;
+  }
+}
+
+async function setupProductDetail() {
+  const selector = document.querySelector(&quot;#variant-select&quot;);
+  const addButton = document.querySelector(&quot;[data-add-variant]&quot;);
+  if (!selector || !addButton) return;
+  const priceNode = document.querySelector(&quot;#detail-price&quot;);
+  const stockNode = document.querySelector(&quot;#stock-note&quot;);
+  const feedback = document.querySelector(&quot;#detail-feedback&quot;);
+  const updateSelection = () =&gt; {
+    const option = selector.selectedOptions[0];
+    if (!option) {
+      addButton.disabled = true;
+      return;
+    }
+    const stock = Number(option.dataset.stock || 0);
+    priceNode.textContent = moneyFromCents(Number(option.dataset.pricePln || 0));
+    stockNode.textContent = stock &gt; 0 ? `${stock} available in this demo catalog.` : &quot;Out of stock in this configuration.&quot;;
+    addButton.disabled = stock &lt; 1;
+    if (feedback) feedback.textContent = &quot;&quot;;
+  };
+  selector.addEventListener(&quot;change&quot;, updateSelection);
+  updateSelection();
+  try {
+    const products = await getCatalog();
+    normalizeBag(products);
+    const productId = document.querySelector(&quot;[data-product-id]&quot;)?.dataset.productId;
+    const product = products.find((item) =&gt; item.id === productId);
+    addButton.addEventListener(&quot;click&quot;, () =&gt; {
+      const variant = product?.variants.find((item) =&gt; item.sku === selector.value);
+      addToBag(variant, feedback);
+    });
+  } catch {
+    addButton.disabled = true;
+    if (feedback) feedback.textContent = &quot;The catalog could not load. Refresh the page to try again.&quot;;
+  }
+}
+
+function makeBagRow(product, variant, quantity, onChange) {
+  const row = document.createElement(&quot;article&quot;);
+  row.className = &quot;bag-row&quot;;
+  const photo = productPhoto(product, &quot;bag-product-photo&quot;);
+  const details = document.createElement(&quot;div&quot;);
+  details.className = &quot;bag-item-detail&quot;;
+  const brand = document.createElement(&quot;p&quot;);
+  brand.className = &quot;product-brand&quot;;
+  brand.textContent = product.brand;
+  const name = document.createElement(&quot;a&quot;);
+  name.href = `/product/${encodeURIComponent(product.id)}`;
+  name.textContent = product.name;
+  const config = document.createElement(&quot;p&quot;);
+  config.className = &quot;bag-configuration&quot;;
+  config.textContent = configurationLabel(variant);
+  details.append(brand, name, config);
+
+  const controls = document.createElement(&quot;div&quot;);
+  controls.className = &quot;quantity-controls&quot;;
+  const decrease = document.createElement(&quot;button&quot;);
+  decrease.type = &quot;button&quot;;
+  decrease.setAttribute(&quot;aria-label&quot;, `Remove one ${product.name}`);
+  decrease.textContent = &quot;−&quot;;
+  const count = document.createElement(&quot;span&quot;);
+  count.textContent = String(quantity);
+  const increase = document.createElement(&quot;button&quot;);
+  increase.type = &quot;button&quot;;
+  increase.setAttribute(&quot;aria-label&quot;, `Add one ${product.name}`);
+  increase.textContent = &quot;+&quot;;
+  increase.disabled = quantity &gt;= Math.min(20, variant.stock);
+  decrease.addEventListener(&quot;click&quot;, () =&gt; onChange(variant.sku, -1));
+  increase.addEventListener(&quot;click&quot;, () =&gt; onChange(variant.sku, 1));
+  controls.append(decrease, count, increase);
+  const linePrice = document.createElement(&quot;strong&quot;);
+  linePrice.className = &quot;bag-line-total&quot;;
+  linePrice.textContent = moneyFromCents(variant.pricePLN * quantity);
+  const remove = document.createElement(&quot;button&quot;);
+  remove.className = &quot;remove-item&quot;;
+  remove.type = &quot;button&quot;;
+  remove.textContent = &quot;Remove&quot;;
+  remove.addEventListener(&quot;click&quot;, () =&gt; onChange(variant.sku, -quantity));
+  row.append(photo, details, controls, linePrice, remove);
+  return row;
+}
+
+function changeQuantity(sku, amount) {
+  const next = (bag[sku] || 0) + amount;
+  if (next &lt;= 0) delete bag[sku];
+  else bag[sku] = Math.min(20, next);
+  saveBag();
+  setupBag();
+}
+
+async function setupBag() {
+  const container = document.querySelector(&quot;#bag-items&quot;);
+  if (!container) return;
+  const empty = document.querySelector(&quot;#bag-empty&quot;);
+  const subtotalNode = document.querySelector(&quot;#bag-subtotal&quot;);
+  const totalNode = document.querySelector(&quot;#bag-total&quot;);
+  const checkoutLink = document.querySelector(&quot;#checkout-link&quot;);
+  try {
+    const products = await getCatalog();
+    normalizeBag(products);
+    const variants = new Map(products.flatMap((product) =&gt; product.variants.map((variant) =&gt; [variant.sku, { product, variant }])));
+    container.replaceChildren();
+    let subtotal = 0;
+    for (const [sku, quantity] of Object.entries(bag)) {
+      const entry = variants.get(sku);
+      if (!entry) continue;
+      subtotal += entry.variant.pricePLN * quantity;
+      container.append(makeBagRow(entry.product, entry.variant, quantity, changeQuantity));
+    }
+    const isEmpty = container.childElementCount === 0;
+    if (empty) empty.hidden = !isEmpty;
+    if (subtotalNode) subtotalNode.textContent = moneyFromCents(subtotal);
+    if (totalNode) totalNode.textContent = moneyFromCents(subtotal);
+    if (checkoutLink) {
+      checkoutLink.setAttribute(&quot;aria-disabled&quot;, String(isEmpty));
+      checkoutLink.tabIndex = isEmpty ? -1 : 0;
+    }
+  } catch {
+    container.textContent = &quot;The shopping bag could not load. Refresh the page to try again.&quot;;
+  }
+}
+
+function makePayRow(product, variant, quantity) {
+  const row = document.createElement(&quot;article&quot;);
+  row.className = &quot;pay-item&quot;;
+  const photo = productPhoto(product, &quot;pay-item-photo&quot;);
+  const details = document.createElement(&quot;div&quot;);
+  details.className = &quot;pay-item-detail&quot;;
+  const brand = document.createElement(&quot;p&quot;);
+  brand.className = &quot;pay-item-brand&quot;;
+  brand.textContent = product.brand;
+  const name = document.createElement(&quot;p&quot;);
+  name.className = &quot;pay-item-name&quot;;
+  name.textContent = product.name;
+  const config = document.createElement(&quot;p&quot;);
+  config.className = &quot;pay-item-config&quot;;
+  config.textContent = `${configurationLabel(variant)} · Qty ${quantity}`;
+  details.append(brand, name, config);
+  const price = document.createElement(&quot;strong&quot;);
+  price.className = &quot;pay-item-price&quot;;
+  price.textContent = moneyFromCents(variant.pricePLN * quantity);
+  row.append(photo, details, price);
+  return row;
+}
+
+async function postJson(url, body, csrfToken) {
+  const response = await fetch(url, {
+    method: &quot;POST&quot;,
+    headers: { &quot;Content-Type&quot;: &quot;application/json&quot;, &quot;X-CSRF-Token&quot;: csrfToken || &quot;&quot; },
+    body: JSON.stringify(body),
+  });
+  if (response.status === 401) {
+    window.location.href = &quot;/login&quot;;
+    return null;
+  }
+  const data = await response.json().catch(() =&gt; ({}));
+  return { ok: response.ok, status: response.status, data };
+}
+
+function readCardForm() {
+  const value = (id) =&gt; (document.querySelector(id)?.value || &quot;&quot;).trim();
+  const card = {
+    cardNumber: value(&quot;#card-number&quot;),
+    expiryMonth: Number.parseInt(value(&quot;#card-month&quot;), 10),
+    expiryYear: Number.parseInt(value(&quot;#card-year&quot;), 10),
+    cvv: value(&quot;#card-cvv&quot;),
+  };
+  const digits = card.cardNumber.replaceAll(&quot; &quot;, &quot;&quot;);
+  if (!/^[0-9]{13,19}$/.test(digits)) return { error: &quot;Enter a card number with 13 to 19 digits.&quot; };
+  if (!(card.expiryMonth &gt;= 1 &amp;&amp; card.expiryMonth &lt;= 12)) return { error: &quot;Enter the expiry month as a number from 1 to 12.&quot; };
+  if (!(card.expiryYear &gt;= 2000 &amp;&amp; card.expiryYear &lt;= 2099)) return { error: &quot;Enter the expiry year with four digits, for example 2030.&quot; };
+  if (!/^[0-9]{3,4}$/.test(card.cvv)) return { error: &quot;Enter the 3 or 4 digit CVV.&quot; };
+  return { card };
+}
+
+function clearCardForm() {
+  for (const id of [&quot;#card-number&quot;, &quot;#card-month&quot;, &quot;#card-year&quot;, &quot;#card-cvv&quot;]) {
+    const input = document.querySelector(id);
+    if (input) input.value = &quot;&quot;;
+  }
+}
+
+function setText(id, text) {
+  const node = document.querySelector(id);
+  if (node) node.textContent = text;
+}
+
+async function setupCheckout() {
+  const container = document.querySelector(&quot;#checkout-items&quot;);
+  if (!container) return;
+  const form = document.querySelector(&quot;#payment-form&quot;);
+  const payButton = document.querySelector(&quot;#pay-button&quot;);
+  const message = document.querySelector(&quot;#payment-message&quot;);
+  const checkoutView = document.querySelector(&quot;#checkout-view&quot;);
+  const approvedPanel = document.querySelector(&quot;#payment-approved&quot;);
+  const declinedPanel = document.querySelector(&quot;#payment-declined&quot;);
+  let orderId = null; // created once; a declined order can be paid again with another card
+
+  const showMessage = (text) =&gt; {
+    if (!message) return;
+    message.textContent = text;
+    message.hidden = !text;
+  };
+  const showView = (view) =&gt; {
+    if (checkoutView) checkoutView.hidden = view !== &quot;checkout&quot;;
+    if (approvedPanel) approvedPanel.hidden = view !== &quot;approved&quot;;
+    if (declinedPanel) declinedPanel.hidden = view !== &quot;declined&quot;;
+    window.scrollTo({ top: 0 });
+  };
+
+  try {
+    const products = await getCatalog();
+    normalizeBag(products);
+    const variants = new Map(products.flatMap((product) =&gt; product.variants.map((variant) =&gt; [variant.sku, { product, variant }])));
+    container.replaceChildren();
+    let total = 0;
+    for (const [sku, quantity] of Object.entries(bag)) {
+      const entry = variants.get(sku);
+      if (!entry) continue;
+      total += entry.variant.pricePLN * quantity;
+      container.append(makePayRow(entry.product, entry.variant, quantity));
+    }
+    if (!container.childElementCount) container.textContent = &quot;Your bag is empty. Add a phone from the shop first.&quot;;
+    if (container.childElementCount === 0) {
+      const note = document.createElement(&quot;p&quot;);
+      note.className = &quot;pay-empty&quot;;
+      note.textContent = &quot;Your bag is empty. Add a phone before checking out.&quot;;
+      container.append(note);
+    }
+    setText(&quot;#checkout-subtotal&quot;, moneyFromCents(total));
+    setText(&quot;#checkout-total&quot;, moneyFromCents(total));
+    setText(&quot;#pay-amount&quot;, moneyFromCents(total));
+    if (payButton) payButton.disabled = total === 0;
+  } catch {
+    container.textContent = &quot;Checkout could not load. Refresh the page to try again.&quot;;
+    if (payButton) payButton.disabled = true;
+    return;
+  }
+
+  document.querySelector(&quot;#retry-payment&quot;)?.addEventListener(&quot;click&quot;, () =&gt; {
+    showMessage(&quot;&quot;);
+    showView(&quot;checkout&quot;);
+    document.querySelector(&quot;#card-number&quot;)?.focus();
+  });
+
+  form?.addEventListener(&quot;submit&quot;, async (event) =&gt; {
+    event.preventDefault();
+    const { card, error } = readCardForm();
+    if (error) {
+      showMessage(error);
+      return;
+    }
+    showMessage(&quot;&quot;);
+    payButton.disabled = true;
+    const csrfToken = payButton.dataset.csrf;
+    try {
+      // 1. Create the order once (Juan&#39;s endpoint). The server checks the prices.
+      if (!orderId) {
+        const items = Object.entries(bag).map(([sku, qty]) =&gt; ({ sku, qty }));
+        const placed = await postJson(&quot;/api/orders&quot;, { items }, csrfToken);
+        if (!placed) return;
+        if (!placed.ok) {
+          showMessage(placed.data.detail || &quot;The order could not be placed. Please try again.&quot;);
+          return;
+        }
+        orderId = placed.data.id;
+        bag = {}; // the order is saved, so the bag is no longer needed
+        saveBag();
+      }
+
+      // 2. Pay the order. The amount comes from the saved order on the server.
+      const paid = await postJson(`/api/orders/${encodeURIComponent(orderId)}/pay`, card, csrfToken);
+      if (!paid) return;
+      if (!paid.ok) {
+        showMessage(paid.data.detail || &quot;The payment could not be processed. Please try again.&quot;);
+        return;
+      }
+      const result = paid.data;
+      if (result.approved) {
+        setText(&quot;#approved-order&quot;, orderId);
+        setText(&quot;#approved-auth&quot;, result.authCode || &quot;&quot;);
+        setText(&quot;#approved-card&quot;, result.panMasked || &quot;&quot;);
+        setText(&quot;#approved-amount&quot;, moneyFromCents(result.amount || 0));
+        document.querySelector(&quot;#approved-order-link&quot;)?.setAttribute(&quot;href&quot;, `/orders/${encodeURIComponent(orderId)}`);
+        showView(&quot;approved&quot;);
+      } else {
+        setText(&quot;#declined-reason&quot;, result.message || &quot;Payment declined&quot;);
+        setText(&quot;#declined-code&quot;, `Response code ${result.responseCode || &quot;-&quot;}`);
+        setText(&quot;#declined-card&quot;, result.panMasked || &quot;&quot;);
+        setText(&quot;#declined-amount&quot;, moneyFromCents(result.amount || 0));
+        showView(&quot;declined&quot;);
+      }
+    } catch {
+      showMessage(&quot;The payment could not be sent. Check your connection and try again.&quot;);
+    } finally {
+      clearCardForm(); // never leave card details on the page
+      if (payButton) payButton.disabled = false;
+    }
+  });
+}
+
+function setupContact() {
+  const form = document.querySelector(&quot;#contact-form&quot;);
+  form?.addEventListener(&quot;submit&quot;, (event) =&gt; {
+    event.preventDefault();
+    form.reset();
+    const response = document.querySelector(&quot;#contact-response&quot;);
+    if (response) response.textContent = &quot;Preview only: your message was cleared and was not sent or saved.&quot;;
+  });
+}
+
+updateBagCount();
+function setupAssistant() {
+  const form = document.querySelector(&quot;#chat-form&quot;);
+  if (!form) return;
+  const log = document.querySelector(&quot;#chat-log&quot;);
+  const input = document.querySelector(&quot;#chat-input&quot;);
+  const send = document.querySelector(&quot;#chat-send&quot;);
+  const reset = document.querySelector(&quot;#chat-reset&quot;);
+  const csrf = form.dataset.csrf || &quot;&quot;;
+  const add = (who, text) =&gt; {
+    const bubble = document.createElement(&quot;p&quot;);
+    bubble.className = `chat-bubble chat-${who}`;
+    bubble.textContent = text;
+    log.append(bubble);
+    log.scrollTop = log.scrollHeight;
+    return bubble;
+  };
+  const post = (url, body) =&gt; fetch(url, {
+    method: &quot;POST&quot;,
+    headers: { &quot;Content-Type&quot;: &quot;application/json&quot;, &quot;X-CSRF-Token&quot;: csrf },
+    body: JSON.stringify(body),
+  });
+  add(&quot;bot&quot;, &quot;Hi, I&#39;m EkoAgent. Ask me about phones, how the shop works or where your order is.&quot;);
+  form.addEventListener(&quot;submit&quot;, async (event) =&gt; {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    input.value = &quot;&quot;;
+    add(&quot;user&quot;, message);
+    const waiting = add(&quot;bot&quot;, &quot;Thinking…&quot;);
+    send.disabled = true;
+    try {
+      const response = await post(&quot;/api/chat&quot;, { message });
+      const data = await response.json().catch(() =&gt; ({}));
+      if (response.status === 401) {
+        waiting.textContent = &quot;Your session expired. &quot;;
+        const link = document.createElement(&quot;a&quot;);
+        link.href = &quot;/login&quot;;
+        link.textContent = &quot;Sign in again&quot;;
+        waiting.append(link);
+        return;
+      }
+      waiting.textContent = response.ok ? data.reply : (data.detail || &quot;Something went wrong. Please try again.&quot;);
+      if (response.ok &amp;&amp; data.tools &amp;&amp; data.tools.length) {
+        const note = document.createElement(&quot;span&quot;);
+        note.className = &quot;chat-tools&quot;;
+        note.textContent = ` (looked up: ${[...new Set(data.tools)].join(&quot;, &quot;)})`;
+        waiting.append(note);
+      }
+    } catch {
+      waiting.textContent = &quot;I could not reach the server. Please try again.&quot;;
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  });
+  reset?.addEventListener(&quot;click&quot;, async () =&gt; {
+    await post(&quot;/api/chat/reset&quot;, {}).catch(() =&gt; {});
+    log.replaceChildren();
+    add(&quot;bot&quot;, &quot;Conversation cleared. What would you like to know?&quot;);
+  });
+}
+
+setupHome();
+setupShop();
+setupProductDetail();
+setupBag();
+setupCheckout();
+setupContact();
+setupAssistant();
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>r. The amount comes from the saved order on </code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-1">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">Low</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:8000</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-1">Cookie Poisoning</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST http://127.0.0.1:8000/login</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/2025/A05_2025-Injection/">OWASP_2025_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/565.html">CWE-565</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/2021/A03_2021-Injection/">OWASP_2021_A03</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A1_2017-Injection.html">OWASP_2017_A01</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_DEV_STD = </span>
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>This check looks at user-supplied input in query string parameters and POST data to identify where cookie parameters might be controlled. This is called a cookie poisoning attack, and becomes exploitable when an attacker can manipulate the cookie in various ways. In some cases this will not be exploitable, however, allowing URL parameters to set cookie values is generally considered a bug.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>An attacker may be able to poison cookie values through POST parameters. To test if this is a more serious issue, you should try resending that request as a GET, with the POST parameter included as a query string parameter. For example: https://nottrusted.com/page?value=maliciousInput.</p>
+
+<p>This was identified at:</p>
+
+<p>http://127.0.0.1:8000/login</p>
+
+<p>User-input was found in the following cookie:</p>
+
+<p>csrf=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE; HttpOnly; Max-Age=7200; Path=/; SameSite=lax</p>
+
+<p>The user input was:</p>
+
+<p>csrf_token=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (400 bytes)</summary>
+				
+				<pre><code>POST http://127.0.0.1:8000/login HTTP/1.1
+host: 127.0.0.1:8000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+content-type: application/x-www-form-urlencoded
+referer: http://127.0.0.1:8000/login
+content-length: 95
+Cookie: csrf=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (95 bytes)</summary>
+				
+				<pre><code>csrf_token=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE&amp;email=zaproxy%40example.com&amp;password=ZAP</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (632 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 401 Unauthorized
+date: Sun, 13 Dec 2026 09:19:08 GMT
+server: uvicorn
+content-length: 3078
+content-type: text/html; charset=utf-8
+set-cookie: csrf=93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE; HttpOnly; Max-Age=7200; Path=/; SameSite=lax
+cache-control: no-store
+content-security-policy: default-src &#39;self&#39;; style-src &#39;self&#39;; script-src &#39;self&#39;; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (3078 bytes)</summary>
+				
+				<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;meta name=&quot;theme-color&quot; content=&quot;#f5f5f2&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;A phone shop built by students. Real photos, prices in zloty, every color and storage size.&quot;&gt;
+    &lt;title&gt;Sign in — Eko-Webs&lt;/title&gt;
+    &lt;link rel=&quot;icon&quot; href=&quot;/static/logo.svg&quot; type=&quot;image/svg+xml&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+    &lt;script src=&quot;/static/app.js&quot; defer&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body class=&quot;&quot;&gt;
+    &lt;div class=&quot;announcement&quot;&gt;Student project. Pay with test cards, nothing real is charged.&lt;/div&gt;
+    &lt;header class=&quot;site-header&quot;&gt;
+      &lt;a class=&quot;wordmark&quot; href=&quot;/&quot; aria-label=&quot;Eko-Webs home&quot;&gt;&lt;span class=&quot;wordmark-mark&quot;&gt;&lt;img src=&quot;/static/logo.svg&quot; alt=&quot;&quot; width=&quot;30&quot; height=&quot;30&quot;&gt;&lt;/span&gt; eko&lt;span class=&quot;wordmark-light&quot;&gt;webs&lt;/span&gt;&lt;/a&gt;
+      &lt;nav class=&quot;main-nav&quot; aria-label=&quot;Main navigation&quot;&gt;
+        &lt;a href=&quot;/shop&quot; &gt;Shop&lt;/a&gt;
+        &lt;a href=&quot;/approach&quot; &gt;About&lt;/a&gt;
+        &lt;a href=&quot;/contact&quot; &gt;Contact&lt;/a&gt;
+        
+          &lt;a href=&quot;/login&quot; aria-current=&quot;page&quot;&gt;Sign in&lt;/a&gt;
+        
+      &lt;/nav&gt;
+      &lt;a class=&quot;bag-link&quot; href=&quot;/bag&quot; aria-label=&quot;Shopping bag, 0 items&quot; &gt;Bag &lt;span id=&quot;bag-count&quot;&gt;0&lt;/span&gt;&lt;/a&gt;
+    &lt;/header&gt;
+
+    &lt;main id=&quot;main-content&quot;&gt;
+      
+  &lt;section class=&quot;page-intro&quot; aria-labelledby=&quot;login-title&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;Account&lt;/p&gt;&lt;h1 id=&quot;login-title&quot;&gt;Sign in.&lt;/h1&gt;&lt;p&gt;Sign in to place orders and follow them.&lt;/p&gt;&lt;/section&gt;
+  &lt;section class=&quot;contact-layout&quot;&gt;
+    &lt;div class=&quot;contact-copy&quot;&gt;&lt;h2&gt;New here?&lt;/h2&gt;&lt;p&gt;Create a free account in less than a minute.&lt;/p&gt;&lt;a class=&quot;button button-outline&quot; href=&quot;/register&quot;&gt;Create account&lt;/a&gt;&lt;/div&gt;
+    &lt;form class=&quot;contact-form&quot; method=&quot;post&quot; action=&quot;/login&quot;&gt;
+      &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;93Zmqxn8gDc2DspaRye93VEUiahQVcuYM4OZN6pj8eE&quot;&gt;
+      &lt;p class=&quot;form-error&quot; role=&quot;alert&quot;&gt;Incorrect email or password.&lt;/p&gt;
+      &lt;label for=&quot;login-email&quot;&gt;Email&lt;/label&gt;&lt;input id=&quot;login-email&quot; name=&quot;email&quot; type=&quot;email&quot; maxlength=&quot;254&quot; autocomplete=&quot;username&quot; required&gt;
+      &lt;label for=&quot;login-password&quot;&gt;Password&lt;/label&gt;&lt;input id=&quot;login-password&quot; name=&quot;password&quot; type=&quot;password&quot; maxlength=&quot;128&quot; autocomplete=&quot;current-password&quot; required&gt;
+      &lt;button class=&quot;button button-primary&quot; type=&quot;submit&quot;&gt;Sign in &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+
+    &lt;/main&gt;
+
+    
+    &lt;a class=&quot;agent-fab&quot; href=&quot;/assistant&quot; aria-label=&quot;Ask EkoAgent&quot; title=&quot;Ask EkoAgent&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;30&quot; height=&quot;30&quot; aria-hidden=&quot;true&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3A7,7 0 0,1 10,7H11V5.73C10.4,5.39 10,4.74 10,4A2,2 0 0,1 12,2M7.5,13A2.5,2.5 0 0,0 5,15.5A2.5,2.5 0 0,0 7.5,18A2.5,2.5 0 0,0 10,15.5A2.5,2.5 0 0,0 7.5,13M16.5,13A2.5,2.5 0 0,0 14,15.5A2.5,2.5 0 0,0 16.5,18A2.5,2.5 0 0,0 19,15.5A2.5,2.5 0 0,0 16.5,13Z&quot;/&gt;&lt;/svg&gt;
+    &lt;/a&gt;
+    
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>csrf_token</code></pre></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Do not allow user input to control cookie names and values. If some query string parameters must be set in cookie values, be sure to filter out semicolon&#39;s that can serve as name/value pair delimiters.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				  
+			</ol>
+		</section>
+
+		<section id="appendix" class="appendix">
+			<h2>Appendix</h2>
+
+			<section id="alert-types" class="alert-types">
+				<h3>Alert Types</h3>
+				<p class="alert-types-intro">This section contains additional information on the types of alerts in the report.</p>
+				<ol>
+					<li
+						id="alert-type-0">
+						<h4>Authentication Request Identified</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10111/">Authentication Request Identified</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-1">
+						<h4>Cookie Poisoning</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10029/">Cookie Poisoning</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/565.html">565</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>20</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://en.wikipedia.org/wiki/HTTP_cookie">https://en.wikipedia.org/wiki/HTTP_cookie</a></li>
+										<li><a
+											href="https://cwe.mitre.org/data/definitions/565.html">https://cwe.mitre.org/data/definitions/565.html</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-2">
+						<h4>Information Disclosure - Sensitive Information in URL</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10024/">Information Disclosure - Sensitive Information in URL</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/598.html">598</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							
+						</table>
+					</li>
+					<li
+						id="alert-type-3">
+						<h4>Information Disclosure - Suspicious Comments</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10027/">Information Disclosure - Suspicious Comments</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/615.html">615</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							
+						</table>
+					</li>
+					<li
+						id="alert-type-4">
+						<h4>Session Management Response Identified</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10112/">Session Management Response Identified</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+				</ol>
+			</section>
+		</section>
+		 
+	</main>
+</body>
+</html>
+
+
+

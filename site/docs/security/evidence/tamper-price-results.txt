@@ -1,0 +1,17 @@
+Price tampering test, 2026-12-13 09:05 UTC, target http://127.0.0.1:8000
+Logged in as tester-c@example.com
+Using phone sku APL-IP18P-256-BLA
+
+Orders (the total must be the same as the honest one, or the request must be refused):
+  1 honest order: status 201, totalPLN 479600
+  2 extra price fields on the item: status 201, totalPLN 479600
+  3 extra price fields at the top level: status 201, totalPLN 479600
+  4 both of the above together: status 201, totalPLN 479600
+
+Quantity tampering (these must be refused with a 4xx status):
+  5 quantity -1: status 422, totalPLN None
+  6 quantity 0: status 422, totalPLN None
+  7 quantity 21 (limit is 20): status 422, totalPLN None
+
+PRICE TAMPERING: PASS. All tampered orders got the honest total (or were refused).
+QUANTITY TAMPERING: PASS. All bad quantities were refused.

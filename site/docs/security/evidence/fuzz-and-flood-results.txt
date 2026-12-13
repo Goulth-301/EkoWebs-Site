@@ -1,0 +1,15 @@
+Fuzzing and flood test, 2026-12-12 19:50 UTC, target http://127.0.0.1:8000
+Logged in as tester-a@example.com
+
+PART 1: fuzzing order ids, GET /orders/<id>
+Sent 201 requests (the victim's real id plus 200 random ones).
+  status 404, body size 28 bytes: 201 requests
+The victim's real order id gave: status 404, body size 28 bytes
+RESULT: PASS. Every id got the same status and the same size, so the victim's order looks like a missing one.
+
+PART 2: flood test, 30 x POST /api/orders
+Sent 30 requests in 0.1 seconds.
+  status codes in order: 201 201 201 201 201 201 201 201 201 201 429 429 429 429 429 429 429 429 429 429 429 429 429 429 429 429 429 429 429 429
+  created (201): 10, blocked (429): 20, other: 0
+RESULT: PASS. The first 429 came at request number 11, so a rate limit works.
+(The limit stays active until the shop is restarted. Restart it before other tests.)
